@@ -182,7 +182,7 @@ def money(code, amount):
 
 def number(code, n):
     s = str(n)
-    if len(s) <= 3 or (code == 'es' and len(s) == 4):  # Spanish leaves four-digit numbers ungrouped
+    if len(s) <= 3 or (code in ('es', 'pl') and len(s) == 4):  # Spanish and Polish leave four-digit numbers ungrouped
         return s
     groups = []
     while len(s) > 3:
@@ -551,7 +551,7 @@ class Page:
         <h2 class="reveal">{h['tools']['title']}</h2>
         <p class="lede reveal">{h['tools']['lede']}</p>
       </header>
-      <ul class="tools">{tools}</ul>
+      <ul class="tools" tabindex="0" aria-label="{attr(h['tools']['title'])}">{tools}</ul>
     </div>
   </section>
 
