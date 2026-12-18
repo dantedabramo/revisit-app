@@ -1,0 +1,351 @@
+{
+ "meta": {
+  "home_title": "Revisit — Bewaar alles. Het komt terug als het ertoe doet.",
+  "home_description": "Revisit is een privéplek voor de links, plekken, ideeën, schermafbeeldingen en spraaknotities die je bewaart. Het sorteert ze voor je en brengt er elke dag een paar terug, met de reden erbij. Voor iPhone, iPad en Mac. Geen account, geen advertenties.",
+  "ld_description": "Een privé-app om later te lezen en ideeën te bewaren op iPhone, iPad en Mac, die sorteert wat je bewaart en het op het juiste moment terugbrengt.",
+  "og_alt": "Revisit op iPhone: Vandaag toont een paar bewaarde dingen, elk met de reden waarom het terug is.",
+  "support_title": "Support — Revisit",
+  "support_description": "Hulp bij Revisit: bewaren vanuit andere apps, Vandaag, herinneringen, iCloud-synchronisatie, spraaknotities, credits en abonnementen. Stuur ons een bericht.",
+  "privacy_title": "Privacybeleid — Revisit",
+  "privacy_description": "Hoe Revisit met je gegevens omgaat: je bibliotheek blijft op je apparaten en in je eigen iCloud. Geen account, geen advertenties, geen tracking.",
+  "terms_title": "Gebruiksvoorwaarden — Revisit",
+  "terms_description": "De voorwaarden voor het gebruik van Revisit, de abonnementen, AI-credits en deze website."
+ },
+ "common": {
+  "skip": "Naar de inhoud",
+  "home_label": "Revisit-home",
+  "sections": "Onderdelen",
+  "nav_features": "Functies",
+  "nav_privacy": "Privacy",
+  "nav_pricing": "Prijzen",
+  "nav_faq": "Vragen",
+  "nav_support": "Support",
+  "menu": "Menu",
+  "language": "Taal",
+  "get": "Download Revisit",
+  "cta": "Vroege toegang",
+  "cta_short": "Binnenkort",
+  "back": "Terug naar Revisit",
+  "on_this_page": "Op deze pagina",
+  "updated": "Laatst bijgewerkt op 18 december 2026",
+  "foot_tagline": "Bewaar alles. Het komt terug <mark>als het ertoe doet.</mark>",
+  "foot_nav": "Voettekst",
+  "foot_beta": "Vroege toegang",
+  "foot_privacy": "Privacybeleid",
+  "foot_terms": "Gebruiksvoorwaarden",
+  "rights": "Alle rechten voorbehouden.",
+  "trademarks": "Apple, iPhone, iPad, Mac, iCloud, Siri, Apple Intelligence en de App Store zijn handelsmerken van Apple Inc. Google en Gemini zijn handelsmerken van Google LLC.",
+  "legal_note": "Deze vertaling is er voor het gemak. Als ze afwijkt van de <a href=\"{en_page}\">Engelse versie</a>, geldt de Engelse versie."
+ },
+ "home": {
+  "eyebrow": "Binnenkort voor iPhone, iPad en Mac",
+  "title": "Bewaar alles. Het komt terug <mark>als het ertoe doet.</mark>",
+  "lede": "Revisit bewaart de links, plekken, ideeën en schermafbeeldingen die je opslaat, sorteert ze voor je en brengt er elke ochtend een paar terug, elk met de reden erbij.",
+  "how_link": "Zo werkt het",
+  "hero_chips": ["3 weken geleden bewaard", "Joe’s Ramen is ongeveer 5 minuten hiervandaan.", "Voor de 3e keer terug"],
+  "hero_facts": ["Gratis", "Geen account", "Je bibliotheek blijft in je iCloud"],
+  "how_title": "Hoe Revisit werkt",
+  "steps": [
+   {"title": "Bewaar het met één tik", "text": "Deel vanuit elke app of tik op + in Revisit. Een link, een foto, een gedachte, een spraaknotitie."},
+   {"title": "Revisit sorteert het", "text": "Het snapt wat je ermee wilt, voegt een paar tags toe en kiest een goede dag om het terug te brengen."},
+   {"title": "Het komt terug", "text": "Elke ochtend laat Vandaag een paar dingen zien, elk met de reden waarom het terug is. Dan ben je klaar."}
+  ],
+  "alt": {
+   "today": "Het Vandaag-scherm van Revisit met een artikel dat 3 weken geleden is bewaard, en knoppen om het te doen, te bewaren, te snoozen of los te laten.",
+   "capture": "Snel bewaren in Revisit: er wordt een notitie getypt, met knoppen voor een foto, een spraaknotitie, een geplakte link en een herinnering.",
+   "library": "De bibliotheek van Revisit, gesorteerd op doel: Te lezen, Te proberen, Te kopen, Ideeën en Naslag.",
+   "themes": "Thema’s in de bibliotheek van Revisit: items gegroepeerd in Reis naar Lissabon, Cadeaus voor Sam en meer.",
+   "search": "Zoeken in Revisit vindt cadeau-ideeën, plus items die qua betekenis in de buurt komen.",
+   "item": "Een bewaard artikel in Revisit met samenvatting, doel en knoppen om het te openen of in leesweergave te lezen.",
+   "recap": "Het weekoverzicht van Revisit: je bewaarde 4 dingen, bekeek er 7 opnieuw en deed er 3.",
+   "ipad": "Revisit op iPad met een navigatiekolom en de kaarten van Vandaag naast elkaar."
+  },
+  "intents": {"read": "Lezen", "try": "Proberen", "buy": "Kopen", "idea": "Idee", "reference": "Naslag"},
+  "save": {
+   "kicker": "Bewaren",
+   "title": "Bewaar het nu. Denk er later over na.",
+   "lede": "Als iets je opvalt, hoort bewaren één seconde te kosten. Revisit neemt het overal vandaan aan en gaat dan uit de weg.",
+   "points": [
+    {"title": "Vanuit elke app", "text": "Tik op Deel en dan op Revisit. Links, tekst en tot 10 foto’s tegelijk. Voeg een notitie toe als je wilt, en je ziet meteen hoe het is gesorteerd."},
+    {"title": "Snel bewaren", "text": "Tik op + om een idee te typen, een link te plakken of een herinnering toe te voegen. Het is meteen bewaard en sorteert zich daarna zelf."},
+    {"title": "Spraaknotities", "text": "Praat in plaats van typen. Revisit zet je stem om in tekst op je apparaat, zodat je hem later terugvindt."},
+    {"title": "Foto’s en schermafbeeldingen", "text": "Bewaar een schermafbeelding en Revisit leest de tekst erin, zodat het recept of adres erop doorzoekbaar is."},
+    {"title": "Neem mee wat je al had", "text": "Importeer een bladwijzerbestand, een export uit Pocket of Raindrop, of je recente schermafbeeldingen. Ze komen een paar tegelijk terug, zonder haast."}
+   ]
+  },
+  "today": {
+   "kicker": "Vandaag",
+   "title": "Een paar dingen per dag. <mark>Dan ben je klaar.</mark>",
+   "lede": "Revisit toont je geen eindeloze lijst. Elke ochtend brengt Vandaag 3 tot 5 dingen terug, op het tijdstip dat jij kiest, en elke kaart zegt waarom hij juist nu terug is.",
+   "points": [
+    {"title": "Een reden op elke kaart", "text": "3 weken geleden bewaard. Voor de 3e keer terug. De plek die je bewaarde is vlakbij. Je weet altijd waarom iets terug is."},
+    {"title": "Bewaren, snoozen of loslaten", "text": "Bewaren brengt het later terug. Snoozen kiest een dag. Loslaten ruimt het op, en je kunt het altijd terughalen."},
+    {"title": "Doe het", "text": "Open de link, vraag een route, voeg een gedachte toe of laat je herinneren vóór een verjaardag. De volgende stap is één tik."},
+    {"title": "Een duidelijk einde", "text": "Als de kaarten op zijn, ben jij ook klaar. Geen reeksen, geen schuldgevoel, alleen één melding per dag als er iets klaarstaat."}
+   ]
+  },
+  "deck": {
+   "count": "3 dingen voor je vandaag",
+   "left": "Nog {n} vandaag",
+   "do": "Doe het",
+   "keep": "Bewaar",
+   "snooze": "Snooze",
+   "letgo": "Laat los",
+   "toast_snooze": "Gesnoozed. Morgen terug.",
+   "toast_letgo": "Losgelaten. Lekker.",
+   "toast_done": "Geopend. Veel plezier.",
+   "done_title": "Je bent klaar voor vandaag.",
+   "done_text": "Tot morgenochtend.",
+   "again": "Laat ze opnieuw zien",
+   "hint": "Probeer het: veeg een kaart weg of gebruik de knoppen.",
+   "cards": [
+    {"intent": "read", "img": "winter", "title": "Waarom we in de winter slechter slapen", "summary": "Minder daglicht verschuift je biologische klok. Een ochtendwandeling helpt meer dan vroeger naar bed gaan.", "why": "3 weken geleden bewaard", "why_icon": "clock", "kept": "Bewaard. Tot over 2 dagen."},
+    {"intent": "try", "img": "ramen", "title": "Joe’s Ramen", "summary": "Piepklein bartje, bekend om de pittige miso. Alleen contant, maandag gesloten.", "why": "Vorige maand bewaard", "why_icon": "clock", "kept": "Bewaard. Tot over 2 weken."},
+    {"intent": "idea", "title": "Een wekelijkse nieuwsbrief over kleine, vreemde musea. Eén per editie.", "summary": "Beginnen met het knopenmuseum. Kan ook een podcast worden.", "why": "Voor de 3e keer terug", "why_icon": "loop", "kept": "Bewaard. Tot over 3 maanden."}
+   ]
+  },
+  "sorted": {
+   "kicker": "Voor je gesorteerd",
+   "title": "Jij bewaart. Revisit ordent.",
+   "lede": "Alles wat je bewaart krijgt een doel, een paar tags en een dag om terug te komen. Revisit groepeert wat bij elkaar hoort in thema’s, zoals een reis of cadeaus voor iemand.",
+   "when_title": "Het kiest een goede dag om het terug te brengen",
+   "when": [
+    {"intent": "read", "what": "Een artikel", "when": "Over een paar dagen"},
+    {"intent": "try", "what": "Een restaurant", "when": "Vóór het weekend"},
+    {"intent": "buy", "what": "Een cadeau-idee", "when": "Op tijd om te bestellen"},
+    {"intent": "idea", "what": "Een idee", "when": "Over ongeveer een week"}
+   ],
+   "when_note": "Zeg je zelf wanneer (morgen, volgende maand, vóór de reis), dan geldt dat.",
+   "points": [
+    {"title": "Eerst op je apparaat", "text": "Sorteren gebeurt met Apple Intelligence op je apparaat als dat beschikbaar is. Bewaren en sorteren kosten nooit credits."},
+    {"title": "Het vraagt het als het twijfelt", "text": "Kan iets twee kanten op, dan vraagt de kaart of het klopt. Verbeter het één keer en Revisit sorteert vergelijkbare dingen voortaan net zo."},
+    {"title": "Thema’s vormen zich vanzelf", "text": "Eén keer per dag groepeert Revisit losse items in thema’s. Geef er een naam aan of maak er een project van."}
+   ]
+  },
+  "search": {
+   "kicker": "Zoeken",
+   "title": "Vind het op wat je bedoelde.",
+   "lede": "Je herinnert je het idee, niet de woorden. Zoek op betekenis, en Revisit laat ook items zien die dicht bij je vraag liggen.",
+   "points": [
+    {"title": "Zoeken op betekenis", "text": "Zoek op ‘cadeau’ en vind de pour-over-set die je bewaarde voor de verjaardag van Sam."},
+    {"title": "Het kijkt erin", "text": "Titels, notities, je gedachten, tekst in schermafbeeldingen, transcripties van spraaknotities en tags."},
+    {"title": "Vraag het met je stem", "text": "Tik op de microfoon en zeg wat je zoekt. Filters voor doel, type, tijd en tags zijn één tik verwijderd."}
+   ]
+  },
+  "detail": {
+   "kicker": "Elk item",
+   "title": "Meer dan een bladwijzer.",
+   "lede": "Open een item en zie waar het over gaat, wanneer het terugkomt en wat je ervan vond.",
+   "points": [
+    {"title": "Een korte samenvatting", "text": "Voor de meeste pagina’s op je apparaat gemaakt. Lange stukken, video’s en podcasts kunnen een diepe samenvatting krijgen."},
+    {"title": "Een kopie die blijft", "text": "Revisit bewaart een leesbare kopie van elke pagina. Verdwijnt de pagina, dan is jouw kopie er nog."},
+    {"title": "Plekken, klaar voor vertrek", "text": "Bewaarde plekken krijgen een speld op de kaart, adres, telefoonnummer en openingstijden, en de route is één tik verwijderd."},
+    {"title": "Herinner me als…", "text": "Haal het dit weekend terug, of als je in de buurt bent van de plek die je bewaarde. Voeg gedachten toe wanneer ze opkomen, getypt of ingesproken."}
+   ]
+  },
+  "everywhere": {
+   "kicker": "Overal waar je kijkt",
+   "title": "Sorteer je dag zonder de app te openen.",
+   "lede": "Vandaag gaat mee naar je beginscherm, je toegangsscherm en Siri, en de knoppen werken precies waar je ze ziet.",
+   "w_today": "Vandaag",
+   "w_count": "3 dingen",
+   "w_save": "Snel bewaren",
+   "la_title": "Vandaag",
+   "la_left": "Nog 2",
+   "la_snooze": "Snooze",
+   "items": [
+    {"title": "Widgets", "text": "Zie de kaarten van vandaag op je beginscherm en bewaar of laat los, rechtstreeks in de widget. Snel bewaren opent met één tik een nieuw item."},
+    {"title": "Toegangsscherm", "text": "Houd Vandaag op je toegangsscherm als Live Activity, met Bewaar, Snooze en Laat los. Widgets op het toegangsscherm tonen je volgende kaart."},
+    {"title": "Dynamic Island", "text": "Je volgende kaart wacht in het Dynamic Island. Houd hem ingedrukt om hem te zien en handel hem af zonder te stoppen met wat je doet."},
+    {"title": "Slimme seintjes", "text": "Eén melding per dag op jouw tijdstip, alleen als er iets klaarstaat. Optioneel een seintje als je in de buurt van een bewaarde plek bent, en vóór een verjaardag waarvoor je cadeau-ideeën bewaarde."},
+    {"title": "Bedieningspaneel", "text": "Voeg regelaars toe voor Snel bewaren, Spraaknotitie, Klembord bewaren en Volgende kaart, of zet er een op de actieknop."},
+    {"title": "Siri en Opdrachten", "text": "‘Bewaar in Revisit.’ ‘Wat staat er vandaag in Revisit?’ ‘Bewaar mijn volgende kaart in Revisit.’ Werkt ook met Opdrachten."}
+   ]
+  },
+  "recap": {
+   "kicker": "Op zondag",
+   "title": "Je week, in vijf snelle schermen.",
+   "lede": "Op zondag heeft Vandaag een korte terugblik: wat je bewaarde, opnieuw bekeek en deed, je belangrijkste thema, één oud item uit het archief en een korte check van je ideeën."
+  },
+  "tools": {
+   "kicker": "Plus en Pro",
+   "title": "Meer manieren om terug te kijken.",
+   "lede": "Revisit is gratis. Plus en Pro voegen AI-credits en een paar tools toe voor wie veel bewaart.",
+   "items": [
+    {"shot": "ask", "alt": "Vraag het Revisit beantwoordt ‘Welke cadeau-ideeën heb ik voor Sam bewaard?’ met de items waar het antwoord vandaan komt.", "plan": "Free", "plan_label": "Alle abonnementen", "icon": "spark", "title": "Vraag het Revisit", "text": "Vraag alles over wat je bewaarde en krijg een antwoord met de items waar het vandaan komt. 1 credit per vraag."},
+    {"shot": "brief", "alt": "De ochtendbriefing van Revisit leest de items van vandaag voor.", "plan": "Plus", "plan_label": "Plus", "icon": "headphones", "title": "Ochtendbriefing", "text": "De items van vandaag, in een paar minuten voorgelezen. Lekker bij de koffie of onderweg naar je werk."},
+    {"shot": "garden", "alt": "De ideeëntuin van Revisit, met cirkels die groeien telkens als een idee terugkomt.", "plan": "Plus", "plan_label": "Plus", "icon": "leaf", "title": "Ideeëntuin", "text": "Zie bij welke ideeën je steeds weer uitkomt. Die klaar zijn om te groeien, kunnen projecten worden."},
+    {"shot": "trip", "alt": "Reismodus in Revisit: je bent in Lissabon en hebt daar 4 plekken bewaard.", "plan": "Pro", "plan_label": "Pro", "icon": "plane", "title": "Reismodus", "text": "Alle plekken die je voor een stad bewaarde, op een kaart en verdeeld over dagen. Het weet wanneer je er bent."}
+   ]
+  },
+  "devices": {
+   "kicker": "iPhone, iPad en Mac",
+   "title": "Dezelfde bibliotheek op elk scherm.",
+   "lede": "Revisit is voor elk apparaat gemaakt, en iCloud houdt je bibliotheek overal gelijk.",
+   "points": [
+    {"title": "iPad", "text": "Een navigatiekolom met Vandaag, je bibliotheek en thema’s, en ruimte voor kaarten naast elkaar."},
+    {"title": "Vandaag in de menubalk", "text": "Op de Mac staan de kaarten van vandaag in de menubalk, één klik verwijderd."},
+    {"title": "⌥⇧Spatie om te bewaren", "text": "Druk overal op je Mac op Option-Shift-Spatie om iets te bewaren. In de app werkt ⌘N."},
+    {"title": "Gesynchroniseerd via iCloud", "text": "Je items synchroniseren via je eigen privé-iCloud, zodat ze op al je apparaten staan en een herinstallatie overleven."}
+   ]
+  },
+  "privacy": {
+   "kicker": "Privacy",
+   "title": "Je bibliotheek is van jou.",
+   "lede": "Wat je bewaart zegt veel over je. Revisit houdt het op je apparaten en in je eigen iCloud, en vraagt niets wat het niet nodig heeft.",
+   "link": "Lees het privacybeleid",
+   "points": [
+    {"title": "Geen account, geen advertenties, geen tracking", "text": "Je hoeft je nergens voor aan te melden. Revisit heeft geen advertenties en geen analyses, en volgt je niet via andere apps of websites."},
+    {"title": "Eerst op je apparaat", "text": "Sorteren, samenvattingen, tekst in schermafbeeldingen en spraaknotities gebruiken Apples tools op het apparaat zodra je apparaat dat ondersteunt."},
+    {"title": "Alleen wat een functie nodig heeft", "text": "Heeft een functie een cloud-AI nodig, dan gaat alleen de benodigde tekst via de relay van Revisit naar Gemini van Google. De relay bewaart niet wat je stuurt."},
+    {"title": "Neem hem mee of verwijder hem", "text": "Exporteer alles wanneer je wilt naar een bestand. Verwijder alles haalt hem van je apparaat en uit je iCloud."}
+   ]
+  },
+  "pricing": {
+   "kicker": "Prijzen",
+   "title": "Gratis te gebruiken. Abonnementen als je meer wilt.",
+   "lede": "Bewaren, sorteren, Vandaag, zoeken, herinneringen en widgets zijn gratis. Abonnementen voegen AI-credits en extra tools toe.",
+   "billing": "Facturering",
+   "yearly": "Jaarlijks",
+   "monthly": "Maandelijks",
+   "save": "Bespaar 37%",
+   "popular": "Populairst",
+   "free_per": "Voor altijd",
+   "per_year": "/ jaar",
+   "per_month": "/ maand",
+   "once": "eenmalig",
+   "billed_yearly": "{monthly} per maand, jaarlijks gefactureerd",
+   "billed_monthly": "Maandelijks gefactureerd",
+   "lifetime_per": "Eén keer betalen. Voor altijd van jou via je Apple Account.",
+   "trial": "Probeer Pro 7 dagen gratis, met 100 credits.",
+   "plans": {
+    "free": {"name": "Free", "credits": "10 AI-credits per maand, plus 50 om te beginnen", "features": ["Overal vandaan bewaren", "Vandaag, zoeken en herinneringen", "Widgets, toegangsscherm en Siri", "Vraag het Revisit", "3 appsymbolen"]},
+    "plus": {"name": "Plus", "credits": "300 AI-credits per maand", "features": ["~Alles van Free", "Ochtendbriefing: je dag, voorgelezen", "Ideeëntuin", "10 appsymbolen"]},
+    "pro": {"name": "Pro", "credits": "1.500 AI-credits per maand; ongebruikte credits schuiven door tot 3.000", "features": ["~Alles van Plus", "Reismodus: je bewaarde plekken per stad", "Gedeelde ruimtes met maximaal 5 mensen", "Langere, diepere antwoorden in Vraag het Revisit", "Vroege toegang tot nieuwe functies"]},
+    "lifetime": {"name": "Lifetime", "credits": "1.000 AI-credits per maand, levenslang. Ongebruikte credits schuiven door tot 2.000", "features": ["~Alles van Pro, voor altijd", "Alle toekomstige functies inbegrepen", "Geen abonnement te beheren"]}
+   },
+   "credits_title": "Wat credits kost",
+   "credits_text": "Credits betalen voor Vraag het Revisit, de ochtendbriefing, diepe samenvattingen en reisplannen. <b>Bewaren, ordenen, zoeken, herinneringen en samenvattingen die op je apparaat worden gemaakt, zijn altijd gratis.</b> Met 0 credits blijft al het andere gewoon werken.",
+   "packs": "Meer nodig? {n250} credits voor {pack_250} of {n1000} voor {pack_1000}. Pakketten verlopen nooit.",
+   "costs": [
+    {"title": "Vraag het Revisit", "text": "Eén vraag en het antwoord", "cost": "1"},
+    {"title": "Ochtendbriefing", "text": "Je dag, voorgelezen", "cost": "3"},
+    {"title": "Diepe samenvatting", "text": "Video’s, podcasts en lange pdf’s", "cost": "2"},
+    {"title": "Reisplan", "text": "Een dagplanning met je bewaarde plekken", "cost": "5"}
+   ],
+   "fine": "Prijzen in Amerikaanse dollars. De App Store toont de prijs voor jouw land en regelt de betaling. Abonnementen worden automatisch verlengd tot je ze opzegt in Instellingen. <a href=\"{terms}\">Gebruiksvoorwaarden</a>."
+  },
+  "faq": {
+   "title": "Vragen",
+   "lede": "Nog iets anders? Kijk bij <a href=\"{support}\">Support</a> of stuur ons een bericht.",
+   "items": [
+    {"q": "Wanneer kan ik Revisit krijgen?", "a": "Revisit is in ontwikkeling en staat nog niet in de App Store. <a href=\"{beta}\">Laat je e-mailadres achter</a> en we mailen je één keer, zodra je het kunt downloaden."},
+    {"q": "Is Revisit echt gratis?", "a": "Ja. Bewaren, sorteren, Vandaag, zoeken, herinneringen, widgets en synchronisatie zijn gratis, zonder limiet op hoeveel je bewaart. Het Free-abonnement krijgt ook 10 AI-credits per maand. Plus, Pro en Lifetime voegen meer credits en tools toe."},
+    {"q": "Heb ik een account nodig?", "a": "Nee. Revisit werkt zodra je het opent. Je bibliotheek synchroniseert via het iCloud-account dat al op je apparaat staat."},
+    {"q": "Waar wordt mijn bibliotheek opgeslagen?", "a": "Op je apparaten en in je eigen privé-iCloud, die wij niet kunnen lezen. Alle details staan in het <a href=\"{privacy}\">privacybeleid</a>."},
+    {"q": "Hoe bepaalt Revisit wanneer iets terugkomt?", "a": "Als je iets bewaart, kiest Revisit een dag op basis van wat het is en wat je erbij schreef: artikelen over een paar dagen, restaurants vóór het weekend, cadeau-ideeën op tijd om ze te bestellen, ideeën over ongeveer een week. Elke keer dat je een kaart bewaart, komt het volgende bezoek verder weg te liggen."},
+    {"q": "Wat zijn AI-credits?", "a": "Credits betalen voor een paar AI-functies, of die nu op je apparaat of in de cloud draaien: 1 voor een vraag aan Vraag het Revisit, 2 voor een diepe samenvatting, 3 voor de ochtendbriefing en 5 voor een reisplan. Bewaren, sorteren, zoeken, herinneringen en korte samenvattingen kosten nooit credits."},
+    {"q": "Op welke apparaten werkt Revisit?", "a": "iPhone en iPad met iOS 17 of nieuwer, en Mac met macOS 14 of nieuwer. Functies die Apple Intelligence op het apparaat gebruiken, hebben een apparaat nodig dat dat ondersteunt; op andere apparaten gebruikt Revisit zijn relay."},
+    {"q": "Kan ik mijn oude bladwijzers meenemen?", "a": "Ja. Importeer een bladwijzerbestand uit je browser, een export uit Pocket of Raindrop, of je recente schermafbeeldingen. Revisit brengt ze een paar tegelijk terug, in het tempo dat jij kiest."},
+    {"q": "Welke talen spreekt Revisit?", "a": "Revisit is beschikbaar in 20 talen, dezelfde als deze website."}
+   ]
+  },
+  "beta": {
+   "title": "Probeer het als een van de eersten.",
+   "lede": "Revisit komt naar de App Store. Laat je e-mailadres achter en we mailen je één keer, zodra je het kunt downloaden. Verder niets.",
+   "email": "Je e-mailadres",
+   "placeholder": "jij@voorbeeld.nl",
+   "button": "Houd me op de hoogte",
+   "note": "Wat zou je als eerste bewaren? (optioneel)",
+   "sending": "Versturen…",
+   "fail": "Dat lukte niet. Controleer je verbinding en probeer het opnieuw.",
+   "local": "Dit formulier werkt zodra de site online staat.",
+   "fine": "We gebruiken je e-mailadres alleen om je te laten weten wanneer Revisit uitkomt. Zie het <a href=\"{privacy}\">privacybeleid</a>.",
+   "done_title": "Je staat op de lijst.",
+   "done_text": "We laten het je weten als Revisit klaar is voor je. Bedankt."
+  }
+ },
+ "support": {
+  "title": "Waarmee kunnen we helpen?",
+  "lede": "Antwoorden op de meestgestelde vragen over bewaren, Vandaag, synchronisatie en abonnementen. Staat jouw vraag er niet bij? Stuur ons hieronder een bericht.",
+  "topics": "Onderwerpen",
+  "fixes": [
+   {"q": "Revisit staat niet in het deelmenu", "steps": ["Open Revisit één keer na de installatie.", "Tik in een willekeurige app op Deel, scrol de rij apps naar het einde en tik op <b>Meer</b>.", "Zoek <b>Revisit</b> en zet het aan. Je kunt het naar het begin van de rij slepen."]},
+   {"q": "Iets is op de verkeerde plek gesorteerd", "steps": ["Open het item en tik op het doel (Lezen, Proberen, Kopen, Idee of Naslag) om het te wijzigen.", "Vraagt een kaart in Vandaag of het klopt, tik dan op het juiste doel.", "Revisit onthoudt het en sorteert vergelijkbare dingen de volgende keer net zo."]},
+   {"q": "Items komen niet terug in Vandaag", "steps": ["Nieuwe items komen terug op de dag die Revisit ervoor koos, dus Vandaag kan de eerste dagen rustig zijn.", "Open in Revisit <b>Instellingen</b> om je <b>Dagelijks tijdstip</b> en het aantal <b>Kaarten per dag</b> (3 tot 5) te kiezen.", "Geïmporteerde items komen terug in het <b>Tempo voor geïmporteerde items</b> dat je koos. Je kunt het wijzigen in Instellingen."]},
+   {"q": "Ik krijg de dagelijkse melding niet", "steps": ["Open in Revisit <b>Instellingen</b> en zet <b>Dagelijkse herinnering</b> aan.", "Open in de app Instellingen <b>Berichtgeving → Revisit</b> en sta meldingen toe.", "De melding komt alleen als er iets klaarstaat, en een focus kan hem tegenhouden."]},
+   {"q": "Mijn bibliotheek staat niet op mijn andere apparaat", "steps": ["Log op beide apparaten in bij iCloud met dezelfde Apple Account.", "Tik in de app Instellingen op je naam en dan op <b>iCloud</b>, en controleer of Revisit iCloud mag gebruiken.", "Open Revisit op elk apparaat. Is iCloud vol, dan meldt Revisit dat in Instellingen, en blijven nieuwe items op dat apparaat tot er weer ruimte is."]},
+   {"q": "Spraaknotities of zoeken met je stem werken niet", "steps": ["Open in de app Instellingen <b>Privacy en beveiliging</b> en sta <b>Microfoon</b> en <b>Spraakherkenning</b> toe voor Revisit.", "Je stem wordt op je apparaat omgezet in tekst. Wordt je taal op je apparaat nog niet ondersteund, dan wordt de opname toch bewaard."]},
+   {"q": "Widgets en het toegangsscherm", "steps": ["Om een widget toe te voegen, houd je het beginscherm ingedrukt, tik je op <b>Wijzig</b> en dan op <b>Voeg widget toe</b>, en zoek je Revisit.", "Om Vandaag op je toegangsscherm te houden, gebruik je de optie voor het toegangsscherm in <b>Vandaag</b>. Live Activities moeten voor Revisit aan staan in de app Instellingen.", "Regelaars voor Snel bewaren, Spraaknotitie, Klembord bewaren en Volgende kaart vind je in de galerie van het bedieningspaneel."]},
+   {"q": "Mijn AI-credits zijn op", "steps": ["Bewaren, sorteren, zoeken en herinneringen blijven werken met 0 credits.", "Credits van je abonnement worden elke maand aangevuld. Free krijgt er 10 per maand bij.", "In <b>Instellingen</b> kun je een creditpakket kopen. Pakketten verlopen nooit."]},
+   {"q": "Ik heb een abonnement gekocht, maar ik zie het niet", "steps": ["Open in Revisit <b>Instellingen</b> en tik op <b>Aankopen herstellen</b>.", "Controleer of je in de App Store bent ingelogd met de Apple Account waarmee je kocht."]},
+   {"q": "Hoe zeg ik een abonnement op?", "steps": ["Open de app Instellingen, tik op je naam, dan op <b>Abonnementen</b>, en kies Revisit.", "Zeg ten minste 24 uur vóór de verlengdatum op, zodat de volgende periode niet in rekening wordt gebracht. Je abonnement loopt door tot het einde van de betaalde periode.", "Terugbetalingen regelt Apple via reportaproblem.apple.com."]},
+   {"q": "Hoe exporteer of verwijder ik mijn bibliotheek?", "steps": ["Open in Revisit <b>Instellingen</b> en tik op <b>Exporteer alles</b> om je bibliotheek als bestand te bewaren.", "<b>Verwijder alles</b> haalt al je items van dit apparaat en uit je iCloud. Dat kan niet ongedaan worden gemaakt, dus exporteer eerst als je een kopie wilt."]}
+  ],
+  "form": {
+   "title": "Stuur ons een bericht",
+   "lede": "Vragen, bugs, ideeën of iets wat Revisit volgens jou zou moeten kunnen. We lezen elk bericht. In de app kan het ook via <b>Instellingen → Stuur feedback</b>.",
+   "message": "Wat wil je kwijt?",
+   "reply": "E-mailadres voor een antwoord (optioneel)",
+   "button": "Verstuur",
+   "sending": "Versturen…",
+   "fail": "Dat lukte niet. Controleer je verbinding en probeer het opnieuw.",
+   "local": "Dit formulier werkt zodra de site online staat.",
+   "fine": "Je bericht en e-mailadres gaan naar de relay van Revisit en worden maximaal een jaar bewaard. Zie het <a href=\"{privacy}\">privacybeleid</a>.",
+   "done_title": "Bedankt. Je bericht is aangekomen.",
+   "done_text": "Als je een e-mailadres hebt achtergelaten, antwoorden we daar."
+  },
+  "more_faq": "Vragen",
+  "more_privacy": "Privacybeleid",
+  "more_terms": "Gebruiksvoorwaarden"
+ },
+ "privacy": {
+  "title": "Privacybeleid",
+  "lede": "Kort gezegd: je bibliotheek woont op je apparaten en in je eigen iCloud. Geen account, geen advertenties, geen tracking.",
+  "summary": [
+   "Wat je bewaart, blijft op je apparaten en in je privé-iCloud, die wij niet kunnen lezen.",
+   "Heeft een functie een cloud-AI nodig, dan wordt alleen de benodigde tekst via onze relay naar Gemini van Google gestuurd. De relay bewaart die niet.",
+   "Geen account, geen advertenties, geen analyses en geen tracking, in de app noch op deze website."
+  ],
+  "sections": [
+   {"h": "Wie we zijn", "p": ["Revisit wordt gemaakt door Dante D’Abramo, een onafhankelijke ontwikkelaar (‘wij’). Dit beleid geldt voor de app Revisit voor iPhone, iPad en Mac, de widgets en de deelextensie, de relaydienst die de app gebruikt en deze website. Neem contact op via het formulier op de <a href=\"{support}\">supportpagina</a> of via <b>Instellingen → Stuur feedback</b> in de app."]},
+   {"h": "Onze aanpak", "p": ["Revisit is gemaakt om zonder account te werken. Wat je bewaart, staat op je apparaten en, als je iCloud gebruikt, in je eigen privé-iCloudopslag. We hebben geen kopie van je bibliotheek en kunnen hem niet lezen. Een paar functies hebben hulp van een cloud-AI nodig; daarvoor stuurt Revisit alleen de tekst die de functie nodig heeft, zoals hieronder beschreven."]},
+   {"h": "Wat Revisit op je apparaat opslaat", "p": ["Om zijn werk te doen, slaat Revisit op:"], "ul": ["Wat je bewaart: links, notities, foto’s, schermafbeeldingen, spraaknotities en hun transcripties, plekken en de gedachten die je toevoegt.", "Wat Revisit over elk item afleidt: doel, tags, samenvatting, een leesbare kopie van de pagina, details van de plek en wanneer het terugkomt.", "Wat je met elke kaart deed, zoals wanneer je hem bewaarde, snoozede, afrondde of losliet.", "Je instellingen, themanamen, gekozen appsymbool, abonnement en saldo aan AI-credits."], "p2": ["Op je apparaat worden deze gegevens alleen gedeeld met de eigen widgets, Live Activities, deelextensie en Siri- en Opdrachten-acties van Revisit."]},
+   {"h": "iCloud-synchronisatie", "p": ["Ben je ingelogd bij iCloud, dan synchroniseert Revisit je bibliotheek via Apples iCloud, in je privédatabase, zodat hij op je andere apparaten staat en na een herinstallatie terugkomt. Apple bewaart hem volgens zijn eigen privacybeleid; wij kunnen hem niet zien.", "Deel je een ruimte met iemand (Pro), dan worden de items in die ruimte in je iCloud bewaard en via iCloud-delen van Apple alleen gedeeld met de mensen die je uitnodigt.", "Om te stoppen met synchroniseren, zet je iCloud voor Revisit uit in de app Instellingen."]},
+   {"h": "Intelligentie op het apparaat", "p": ["Revisit gebruikt eerst Apples tools op het apparaat. Ondersteunt je apparaat Apple Intelligence, dan kunnen sorteren, korte samenvattingen, Vraag het Revisit, de ochtendbriefing en reisplannen helemaal op je apparaat draaien. Tekstherkenning in schermafbeeldingen en het omzetten van je stem in tekst gebeuren ook op je apparaat."]},
+   {"h": "Cloud-AI (Google Gemini)", "p": ["Kan een functie niet op je apparaat draaien, of heeft ze meer nodig dan je apparaat kan, dan stuurt Revisit de benodigde tekst via onze relay naar de Gemini-dienst van Google. Afhankelijk van de functie kan dat zijn:"], "ul": ["Om een item te sorteren: de tekst of de titel en link (tot 2.000 tekens), de datum van vandaag en de soorten dingen waarvan je Revisit vertelde dat je ze bewaart.", "Om geïmporteerde links of schermafbeeldingen te sorteren: hun titels en links, of de schermafbeeldingen die je wilde importeren.", "Vraag het Revisit: je vraag en korte fragmenten uit de items die erbij passen.", "Diepe samenvatting: de tekst van de pagina of de link naar een video.", "Ochtendbriefing: de titels en korte notities van de kaarten van vandaag.", "Voorlezen met een natuurlijke stem: de tekst van de briefing of het antwoord dat wordt voorgelezen.", "Reisplan: de stad en de namen en notities van de plekken die je daar bewaarde."], "p2": ["De relay stuurt het verzoek door naar Google en het antwoord terug naar jou. Google verwerkt het volgens de <a href=\"https://ai.google.dev/gemini-api/terms\">voorwaarden van de Gemini API</a>, die Google kunnen toestaan het een beperkte tijd te bewaren. We gebruiken je inhoud niet voor advertenties en verkopen hem niet."]},
+   {"h": "Onze relay en AI-credits", "p": ["De relay is een kleine dienst die we op Cloudflare draaien. Hij bewaart de tekst die je stuurt niet, en we houden geen verzoeklogboeken bij. Om je AI-credits zonder account te tellen, bewaart hij je creditsaldo, je abonnement en aankopen, en het aantal verzoeken van vandaag, bij een anonieme code die is afgeleid van Apples appbewijs. Die code is niet te herleiden tot je naam of je Apple Account.", "Zodat een herhaald verzoek nooit twee keer wordt afgerekend, bewaart de relay ook de antwoorden op je 60 meest recente AI-verzoeken bij die anonieme code, en vervangt ze zodra er nieuwe binnenkomen.", "Zoals elke webdienst ziet Cloudflare het IP-adres van je apparaat als de app verbinding maakt. De relay gebruikt het alleen voor een kortstondige limiet op het aantal verzoeken per adres, en slaat het niet op."]},
+   {"h": "Links en webpagina’s", "p": ["Als je een link bewaart, laadt Revisit de pagina van de website die je bewaarde, net als een browser, om een voorvertoning te tonen en een leesbare kopie te bewaren. Af en toe controleert het of de pagina nog bestaat. Die websites behandelen het bezoek volgens hun eigen beleid."]},
+   {"h": "Toestemmingen", "p": ["Revisit vraagt alleen om toegang als je een functie gebruikt die het nodig heeft, en je kunt je bedenken wanneer je wilt in de app Instellingen:"], "ul": ["<b>Foto’s</b>, om je recente schermafbeeldingen te importeren.", "<b>Microfoon en spraakherkenning</b>, voor spraaknotities, zoeken met je stem en gesproken vragen. Je stem wordt op je apparaat omgezet in tekst.", "<b>Meldingen</b>, voor je dagelijkse melding en de slimme seintjes die je aanzet.", "<b>Locatie</b>, voor herinneringen in de buurt van bewaarde plekken en voor de reismodus. Je locatie blijft op je apparaat.", "<b>Contacten</b>, om verjaardagen te lezen voor cadeauherinneringen. Je contacten verlaten nooit je apparaat."]},
+   {"h": "Aankopen", "p": ["Abonnementen en creditpakketten worden verkocht via Apples App Store. Apple verwerkt je betaling; wij zien nooit je naam, e-mailadres of kaart. Om je abonnement te ontgrendelen en je creditsaldo bij te houden, stuurt de app Apples ondertekende aankoopbewijzen naar de relay, die ze bij Apple controleert."]},
+   {"h": "Feedback en deze website", "p": ["Stuur je ons een bericht vanuit de app of via de <a href=\"{support}\">supportpagina</a>, of meld je je aan om te horen wanneer Revisit beschikbaar is, dan ontvangen we wat je schrijft en het e-mailadres dat je opgeeft, als je dat doet. Berichten vanuit de app bevatten ook de appversie, het apparaatmodel en de systeemversie. Ze worden maximaal een jaar op onze relay bewaard en alleen gebruikt om je te antwoorden en Revisit te verbeteren.", "Deze website heeft geen cookies, geen analyses en geen tracking. Hij onthoudt de gekozen taal in de opslag van je browser, op je apparaat. De pagina’s worden geleverd door GitHub Pages, dat zoals elke host je IP-adres ziet."]},
+   {"h": "Wat we niet doen", "p": ["Revisit heeft geen advertenties en geen tools van derden voor analyses, tracking of crashrapporten. We verkopen of verhuren je gegevens niet en volgen je niet via apps of websites van andere bedrijven."]},
+   {"h": "Je keuzes", "p": ["Je kunt elk item in de app bewerken of verwijderen, toestemmingen intrekken in de app Instellingen en iCloud-synchronisatie op elk moment stoppen. <b>Instellingen → Exporteer alles</b> geeft je een kopie van je bibliotheek. <b>Instellingen → Verwijder alles</b> haalt hem van je apparaat en uit je iCloud. Als je de app verwijdert, verdwijnen de gegevens van dat apparaat. Vragen over iets wat wij hebben, zoals een bericht dat je stuurde? Gebruik het formulier op de <a href=\"{support}\">supportpagina</a>."]},
+   {"h": "Kinderen", "p": ["Revisit is niet gemaakt voor kinderen jonger dan 13 jaar en verzamelt niet bewust gegevens van hen."]},
+   {"h": "Wijzigingen in dit beleid", "p": ["Verandert de manier waarop Revisit met gegevens omgaat, dan passen we dit beleid en de datum bovenaan deze pagina aan. Belangrijke wijzigingen noemen we ook in de versie-informatie van de app."]}
+  ]
+ },
+ "terms": {
+  "title": "Gebruiksvoorwaarden",
+  "lede": "De afspraak tussen jou en Revisit, geschreven om gelezen te worden.",
+  "sections": [
+   {"h": "Revisit gebruiken", "p": ["Deze voorwaarden gelden voor de app Revisit, de abonnementen en AI-credits, en deze website. Door Revisit te gebruiken, ga je ermee akkoord. Ga je niet akkoord, gebruik het dan niet. Je gebruik van de app valt ook onder Apples licentieovereenkomst voor eindgebruikers van gelicentieerde apps. Is er een tegenstrijdigheid, dan gelden deze voorwaarden voor zover de wet dat toestaat."]},
+   {"h": "Je inhoud", "p": ["Wat je bewaart, blijft van jou. Je geeft ons er geen rechten op, behalve dat Revisit het mag verwerken om de functies te leveren die je gebruikt, zoals beschreven in het <a href=\"{privacy}\">privacybeleid</a>. Bewaar alleen wat je mag bewaren, en houd eigen kopieën van alles wat belangrijk is: Revisit is geen back-updienst."]},
+   {"h": "AI-functies", "p": ["Sortering, tags, samenvattingen, antwoorden, briefings en reisplannen worden automatisch gemaakt, op je apparaat of door een cloud-AI. Ze kunnen onvolledig of onjuist zijn. Controleer alles wat belangrijk is, zoals openingstijden, prijzen, data of feiten, voordat je erop vertrouwt. Revisit is geen bron van medisch, juridisch, financieel of ander professioneel advies."]},
+   {"h": "Abonnementen", "p": ["Revisit is gratis te gebruiken. Plus en Pro zijn optionele, automatisch verlengende abonnementen die maandelijks of jaarlijks via je Apple Account worden afgerekend tegen de prijs die de App Store toont voordat je bevestigt. Een abonnement wordt automatisch verlengd, tenzij je het ten minste 24 uur vóór het einde van de lopende periode opzegt; de verlenging wordt binnen 24 uur vóór het einde van de periode in rekening gebracht. Beheer of zeg het op in de instellingen van je Apple Account. Wordt een gratis proefperiode aangeboden, dan vervalt het ongebruikte deel als je een abonnement koopt.", "Lifetime is een eenmalige aankoop die de Pro-functies ontgrendelt zolang Revisit wordt aangeboden, op de Apple Account waarmee je kocht. Betalingen, terugbetalingen en fooien worden door Apple afgehandeld volgens zijn voorwaarden."]},
+   {"h": "AI-credits", "p": ["Sommige functies gebruiken AI-credits. Abonnementen bevatten een maandelijkse hoeveelheid, die wordt aangevuld volgens het schema in de app; bij sommige abonnementen schuiven ongebruikte credits door tot een limiet. Creditpakketten zijn eenmalige aankopen en verlopen niet. Credits hebben geen geldwaarde, zijn niet overdraagbaar en alleen bruikbaar in Revisit. Mislukt een verzoek aan de cloud-AI, dan betaal je er niet voor. We kunnen redelijke daglimieten instellen zodat de dienst voor iedereen blijft werken."]},
+   {"h": "Gedeelde ruimtes", "p": ["Deel je een ruimte, dan kan iedereen die je uitnodigt de items erin zien en er nieuwe aan toevoegen. Nodig alleen mensen uit die je vertrouwt, en deel niets wat je niet mag delen. De eigenaar van een ruimte kan mensen verwijderen of de ruimte verwijderen."]},
+   {"h": "Aanvaardbaar gebruik", "p": ["Gebruik Revisit niet voor iets wat onwettig is, probeer de limieten of het creditsysteem niet te omzeilen, en kopieer, wijzig, decompileer of verstoor de app of de relay niet, behalve voor zover de wet dat toestaat."]},
+   {"h": "Vroege toegang en wijzigingen", "p": ["Revisit is nog in ontwikkeling. Test- en vroege versies kunnen bugs hebben of gegevens kwijtraken. We kunnen op elk moment functies wijzigen, toevoegen of verwijderen, en elk onderdeel van Revisit wijzigen of stopzetten. Aanmelden voor vroege toegang garandeert geen plek."]},
+   {"h": "Eigendom", "p": ["Revisit, de naam, het logo, het ontwerp en de software zijn van Dante D’Abramo en worden beschermd door het auteursrecht en andere wetten. Het gebruik van de app maakt je er geen eigenaar van."]},
+   {"h": "Diensten van derden", "p": ["Sommige functies zijn afhankelijk van diensten van Apple (iCloud, Apple Intelligence, meldingen, widgets, Siri en de App Store), Google (Gemini) en Cloudflare (de relay). Beschikbaarheid en voorwaarden worden door die bedrijven bepaald en kunnen veranderen, wat invloed kan hebben op hoe die functies werken."]},
+   {"h": "Uitsluitingen en aansprakelijkheid", "p": ["Revisit wordt geleverd ‘zoals het is’, zonder belofte dat het ononderbroken, foutloos of geschikt voor een bepaald doel is. Voor zover de wet het toestaat, is Dante D’Abramo niet aansprakelijk voor indirecte, incidentele of gevolgschade, of voor verlies van gegevens, die voortkomt uit je gebruik van Revisit. Niets in deze voorwaarden beperkt rechten die je volgens het consumentenrecht niet kunt opgeven."]},
+   {"h": "Wijzigingen en contact", "p": ["We kunnen deze voorwaarden af en toe bijwerken. Dan verandert de datum bovenaan deze pagina, en als je Revisit blijft gebruiken, ga je akkoord met de nieuwe voorwaarden. Vragen? Ga naar de <a href=\"{support}\">supportpagina</a>."]}
+  ]
+ },
+ "notfound": {
+  "title": "Deze pagina is niet teruggekomen.",
+  "text": "De link is misschien oud, of de pagina is verhuisd.",
+  "home": "Naar Revisit"
+ }
+}

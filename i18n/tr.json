@@ -1,0 +1,351 @@
+{
+ "meta": {
+  "home_title": "Revisit — Her şeyi kaydet. Önemli olduğunda geri gelir.",
+  "home_description": "Revisit, kaydettiğin bağlantılar, yerler, fikirler, ekran görüntüleri ve sesli notlar için özel bir alan. Onları senin için düzenler ve her gün birkaçını nedeniyle birlikte geri getirir. iPhone, iPad ve Mac için. Hesap yok, reklam yok.",
+  "ld_description": "iPhone, iPad ve Mac için kaydettiklerini düzenleyen ve doğru anda geri getiren, sonra okuma ve fikir toplama amaçlı özel bir uygulama.",
+  "og_alt": "iPhone’da Revisit: Bugün, kaydedilmiş birkaç şeyi her birinin neden geri geldiğiyle birlikte gösteriyor.",
+  "support_title": "Destek — Revisit",
+  "support_description": "Revisit yardımı: diğer uygulamalardan kaydetme, Bugün, hatırlatmalar, iCloud eşzamanlama, sesli notlar, krediler ve planlar. Bize yaz.",
+  "privacy_title": "Gizlilik politikası — Revisit",
+  "privacy_description": "Revisit bilgilerini nasıl işler: arşivin cihazlarında ve kendi iCloud’unda kalır. Hesap yok, reklam yok, izleme yok.",
+  "terms_title": "Kullanım koşulları — Revisit",
+  "terms_description": "Revisit’i, planlarını, yapay zekâ kredilerini ve bu web sitesini kullanma koşulları."
+ },
+ "common": {
+  "skip": "İçeriğe geç",
+  "home_label": "Revisit ana sayfa",
+  "sections": "Bölümler",
+  "nav_features": "Özellikler",
+  "nav_privacy": "Gizlilik",
+  "nav_pricing": "Fiyatlar",
+  "nav_faq": "SSS",
+  "nav_support": "Destek",
+  "menu": "Menü",
+  "language": "Dil",
+  "get": "Revisit’i indir",
+  "cta": "Erken erişim",
+  "cta_short": "Çok yakında",
+  "back": "Revisit’e dön",
+  "on_this_page": "Bu sayfada",
+  "updated": "Son güncelleme: 18 Aralık 2026",
+  "foot_tagline": "Her şeyi kaydet. <mark>Önemli olduğunda</mark> geri gelir.",
+  "foot_nav": "Alt bilgi",
+  "foot_beta": "Erken erişim",
+  "foot_privacy": "Gizlilik politikası",
+  "foot_terms": "Kullanım koşulları",
+  "rights": "Tüm hakları saklıdır.",
+  "trademarks": "Apple, iPhone, iPad, Mac, iCloud, Siri, Apple Intelligence ve App Store, Apple Inc.’in ticari markalarıdır. Google ve Gemini, Google LLC’nin ticari markalarıdır.",
+  "legal_note": "Bu çeviri kolaylık için sunulmuştur. <a href=\"{en_page}\">İngilizce sürümden</a> farklı olduğu durumlarda İngilizce sürüm geçerlidir."
+ },
+ "home": {
+  "eyebrow": "iPhone, iPad ve Mac için çok yakında",
+  "title": "Her şeyi kaydet. <mark>Önemli olduğunda</mark> geri gelir.",
+  "lede": "Revisit kaydettiğin bağlantıları, yerleri, fikirleri ve ekran görüntülerini saklar, senin için düzenler ve her sabah birkaçını, her birinin nedeniyle birlikte geri getirir.",
+  "how_link": "Nasıl çalıştığını gör",
+  "hero_chips": ["3 hafta önce kaydedildi", "Joe’s Ramen yaklaşık 5 dakika uzakta.", "3. kez geri geldi"],
+  "hero_facts": ["Ücretsiz", "Hesap gerekmez", "Arşivin iCloud’unda kalır"],
+  "how_title": "Revisit nasıl çalışır",
+  "steps": [
+   {"title": "Tek dokunuşla kaydet", "text": "Herhangi bir uygulamadan paylaş ya da Revisit’te + simgesine dokun. Bir bağlantı, bir fotoğraf, bir düşünce, bir sesli not."},
+   {"title": "Revisit düzenler", "text": "Onunla ne yapmak istediğini anlar, birkaç etiket ekler ve geri getirmek için iyi bir gün seçer."},
+   {"title": "Geri gelir", "text": "Her sabah Bugün birkaç şey gösterir, her birinin neden geri geldiğiyle birlikte. Sonra işin biter."}
+  ],
+  "alt": {
+   "today": "Revisit’in Bugün ekranında 3 hafta önce kaydedilmiş bir makale ve onu yapmak, tutmak, ertelemek ya da bırakmak için düğmeler.",
+   "capture": "Revisit’te hızlı kayıt: yazılan bir not ile fotoğraf, sesli not, yapıştırılmış bağlantı ve hatırlatma düğmeleri.",
+   "library": "Revisit arşivi niyete göre düzenlenmiş: Okunacaklar, Denenecekler, Alınacaklar, Fikirler ve Referans.",
+   "themes": "Revisit arşivindeki temalar: Lizbon gezisi, Sam için hediyeler ve daha fazlası altında gruplanmış kayıtlar.",
+   "search": "Revisit’te arama hediye fikirlerini ve anlamca yakın kayıtları buluyor.",
+   "item": "Revisit’te kaydedilmiş bir makale: özeti, niyeti ve açmak ya da okuyucu görünümünde okumak için düğmeler.",
+   "recap": "Revisit’in haftalık özeti: 4 şey kaydettin, 7’sine yeniden baktın ve 3’ünü yaptın.",
+   "ipad": "iPad’de Revisit: kenar çubuğu ve yan yana Bugün kartları."
+  },
+  "intents": {"read": "Okuma", "try": "Deneme", "buy": "Alışveriş", "idea": "Fikir", "reference": "Referans"},
+  "save": {
+   "kicker": "Kaydet",
+   "title": "Şimdi kaydet. Sonra düşün.",
+   "lede": "Bir şey dikkatini çektiğinde, kaydetmek bir saniye sürmeli. Revisit onu her yerden alır, sonra kenara çekilir.",
+   "points": [
+    {"title": "Her uygulamadan", "text": "Paylaş’a, sonra Revisit’e dokun. Bağlantılar, metin ve aynı anda 10 fotoğrafa kadar. İstersen not ekle; nasıl düzenlendiğini sana gösterir."},
+    {"title": "Hızlı kayıt", "text": "Bir fikir yazmak, bağlantı yapıştırmak ya da hatırlatma eklemek için + simgesine dokun. Hemen kaydedilir, sonra kendi kendine düzenlenir."},
+    {"title": "Sesli notlar", "text": "Yazmak yerine konuş. Revisit sesini cihazında metne çevirir, böylece sonra arayıp bulabilirsin."},
+    {"title": "Fotoğraflar ve ekran görüntüleri", "text": "Bir ekran görüntüsü kaydet, Revisit içindeki metni okusun; tarif ya da adres aranabilir hâle gelir."},
+    {"title": "Önceden kaydettiklerini getir", "text": "Bir yer işaretleri dosyası, Pocket ya da Raindrop dışa aktarımı veya son ekran görüntülerini içe aktar. Acele etmeden, birkaçar birkaçar geri gelirler."}
+   ]
+  },
+  "today": {
+   "kicker": "Bugün",
+   "title": "Günde birkaç şey. <mark>Sonra işin biter.</mark>",
+   "lede": "Revisit sana bitmeyen bir liste göstermez. Her sabah Bugün, seçtiğin saatte 3 ila 5 şeyi geri getirir ve her kart neden tam şimdi geri geldiğini söyler.",
+   "points": [
+    {"title": "Her kartta bir neden", "text": "3 hafta önce kaydedildi. 3. kez geri geldi. Kaydettiğin yer yakında. Bir şeyin neden geri geldiğini her zaman bilirsin."},
+    {"title": "Tut, ertele ya da bırak", "text": "Tut, onu daha sonra geri getirir. Ertele bir gün seçer. Bırak onu ortadan kaldırır; istediğin zaman geri alabilirsin."},
+    {"title": "Yap", "text": "Bağlantıyı aç, yol tarifi al, bir düşünce ekle ya da bir doğum gününden önce hatırlat. Sonraki adım tek dokunuş uzakta."},
+    {"title": "Net bir son", "text": "Kartlar bitince sen de bitirirsin. Seri tutmak yok, suçluluk yok; yalnızca vakti gelen bir şey olduğunda günde bir bildirim."}
+   ]
+  },
+  "deck": {
+   "count": "Bugün senin için 3 şey",
+   "left": "Bugün {n} kaldı",
+   "do": "Yap",
+   "keep": "Tut",
+   "snooze": "Ertele",
+   "letgo": "Bırak",
+   "toast_snooze": "Ertelendi. Yarın geri gelecek.",
+   "toast_letgo": "Bırakıldı. Güzel.",
+   "toast_done": "Açıldı. Keyfini çıkar.",
+   "done_title": "Bugünlük bitirdin.",
+   "done_text": "Yarın sabah görüşürüz.",
+   "again": "Yeniden göster",
+   "hint": "Dene: bir kartı kaydır ya da düğmeleri kullan.",
+   "cards": [
+    {"intent": "read", "img": "winter", "title": "Kışın neden daha kötü uyuyoruz", "summary": "Daha az gün ışığı vücut saatini kaydırır. Sabah yürüyüşü erken yatmaktan daha çok işe yarar.", "why": "3 hafta önce kaydedildi", "why_icon": "clock", "kept": "Tutuldu. 2 gün sonra görüşürüz."},
+    {"intent": "try", "img": "ramen", "title": "Joe’s Ramen", "summary": "Acı misosuyla bilinen minicik bir tezgâh. Yalnızca nakit, pazartesi kapalı.", "why": "Geçen ay kaydedildi", "why_icon": "clock", "kept": "Tutuldu. 2 hafta sonra görüşürüz."},
+    {"intent": "idea", "title": "Küçük, tuhaf müzeler hakkında haftalık bir bülten. Her sayıda bir tane.", "summary": "Düğme müzesiyle başla. Podcast de olabilir.", "why": "3. kez geri geldi", "why_icon": "loop", "kept": "Tutuldu. 3 ay sonra görüşürüz."}
+   ]
+  },
+  "sorted": {
+   "kicker": "Senin için düzenlendi",
+   "title": "Sen kaydet. Revisit yerleştirsin.",
+   "lede": "Her kayıt bir niyet, birkaç etiket ve geri döneceği bir gün alır. Revisit ilgili kayıtları bir gezi ya da birine alınacak hediyeler gibi temalarda toplar.",
+   "when_title": "Geri getirmek için iyi bir gün seçer",
+   "when": [
+    {"intent": "read", "what": "Bir makale", "when": "Birkaç gün içinde"},
+    {"intent": "try", "what": "Bir restoran", "when": "Hafta sonundan önce"},
+    {"intent": "buy", "what": "Bir hediye fikri", "when": "Sipariş vermeye yetişecek zamanda"},
+    {"intent": "idea", "what": "Bir fikir", "when": "Yaklaşık bir hafta içinde"}
+   ],
+   "when_note": "Ne zaman olacağını sen söylersen (yarın, gelecek ay, geziden önce), o geçerli olur.",
+   "points": [
+    {"title": "Önce cihazında", "text": "Düzenleme, varsa cihazındaki Apple Intelligence ile yapılır. Kaydetmek ve düzenlemek hiçbir zaman kredi harcamaz."},
+    {"title": "Emin olmadığında sorar", "text": "Bir kayıt iki yere de uyabiliyorsa kart doğru olup olmadığını sorar. Bir kez düzelt, Revisit benzerlerini de aynı şekilde yerleştirir."},
+    {"title": "Temalar kendiliğinden oluşur", "text": "Revisit günde bir kez dağınık kayıtları temalarda toplar. Birine ad ver ya da projeye dönüştür."}
+   ]
+  },
+  "search": {
+   "kicker": "Arama",
+   "title": "Ne demek istediğinle bul.",
+   "lede": "Kelimeleri değil, fikri hatırlarsın. Anlama göre ara; Revisit ayrıca sorduğuna yakın kayıtları da gösterir.",
+   "points": [
+    {"title": "Anlama göre arama", "text": "“Hediye” diye ara ve Sam’in doğum günü için kaydettiğin pour-over setini bul."},
+    {"title": "İçine bakar", "text": "Başlıklar, notlar, düşüncelerin, ekran görüntülerindeki metinler, sesli not dökümleri ve etiketler."},
+    {"title": "Sesinle sor", "text": "Mikrofona dokun ve ne aradığını söyle. Niyet, tür, zaman ve etiket filtreleri tek dokunuş uzakta."}
+   ]
+  },
+  "detail": {
+   "kicker": "Her kayıt",
+   "title": "Bir yer işaretinden fazlası.",
+   "lede": "Herhangi bir kaydı aç; neyle ilgili olduğunu, ne zaman geri geleceğini ve onun hakkında ne düşündüğünü gör.",
+   "points": [
+    {"title": "Kısa bir özet", "text": "Çoğu sayfa için cihazında hazırlanır. Uzun yazılar, videolar ve podcast’ler derin özet alabilir."},
+    {"title": "Kalıcı bir kopya", "text": "Revisit her sayfanın okunabilir bir kopyasını saklar. Sayfa kaybolursa kopyan yine orada."},
+    {"title": "Gitmeye hazır yerler", "text": "Kaydedilen yerler harita iğnesi, adres, telefon ve çalışma saatleri alır; yol tarifi tek dokunuş uzakta."},
+    {"title": "Şu olunca hatırlat…", "text": "Bu hafta sonu ya da kaydettiğin yerin yakınındayken geri getir. Akla geldikçe yazarak ya da konuşarak düşünce ekle."}
+   ]
+  },
+  "everywhere": {
+   "kicker": "Baktığın her yerde",
+   "title": "Uygulamayı açmadan gününü düzenle.",
+   "lede": "Bugün; ana ekranda, kilitli ekranda ve Siri’de seninle, düğmeler de tam gördüğün yerde çalışır.",
+   "w_today": "Bugün",
+   "w_count": "3 şey",
+   "w_save": "Hızlı kayıt",
+   "la_title": "Bugün",
+   "la_left": "2 kaldı",
+   "la_snooze": "Ertele",
+   "items": [
+    {"title": "Widget’lar", "text": "Bugünün kartlarını ana ekranında gör; doğrudan widget’ta tut ya da bırak. Hızlı kayıt tek dokunuşla yeni bir kayıt açar."},
+    {"title": "Kilitli ekran", "text": "Bugün’ü kilitli ekranda Canlı Etkinlik olarak tut; Tut, Ertele ve Bırak düğmeleriyle. Kilitli ekran widget’ları sıradaki kartını gösterir."},
+    {"title": "Dynamic Island", "text": "Sıradaki kartın Dynamic Island’da bekler. Görmek için dokunup basılı tut, yaptığın işi bırakmadan hallet."},
+    {"title": "Akıllı hatırlatmalar", "text": "Seçtiğin saatte, yalnızca vakti gelen bir şey olduğunda günde bir bildirim. İstersen kaydettiğin bir yerin yakınındayken ve hediye fikri kaydettiğin bir doğum gününden önce hatırlatma."},
+    {"title": "Denetim Merkezi", "text": "Hızlı kayıt, Sesli not, Panoyu kaydet ve Sonraki kart denetimlerini ekle ya da birini Eylem düğmesine ata."},
+    {"title": "Siri ve Kestirmeler", "text": "“Revisit’e kaydet.” “Bugün Revisit’te ne var?” “Sıradaki kartımı Revisit’te tut.” Kestirmeler ile de çalışır."}
+   ]
+  },
+  "recap": {
+   "kicker": "Pazar günleri",
+   "title": "Haftan, beş hızlı ekranda.",
+   "lede": "Pazar günleri Bugün’de kısa bir geriye bakış var: neler kaydettiğin, neye yeniden baktığın ve neyi yaptığın, en çok öne çıkan teman, arşivden eski bir kayıt ve fikirlerine kısa bir göz atış."
+  },
+  "tools": {
+   "kicker": "Plus ve Pro",
+   "title": "Geri dönmenin daha fazla yolu.",
+   "lede": "Revisit ücretsiz. Plus ve Pro, çok kaydedenler için yapay zekâ kredisi ve birkaç araç ekler.",
+   "items": [
+    {"shot": "ask", "alt": "Revisit’e sor, “Sam için hangi hediye fikirlerini kaydettim?” sorusunu yanıtın geldiği kayıtlarla birlikte cevaplıyor.", "plan": "Free", "plan_label": "Tüm planlar", "icon": "spark", "title": "Revisit’e sor", "text": "Kaydettiklerinle ilgili her şeyi sor; yanıtı, geldiği kayıtlarla birlikte al. Soru başına 1 kredi."},
+    {"shot": "brief", "alt": "Revisit’in sabah özeti bugünün kayıtlarını sesli okuyor.", "plan": "Plus", "plan_label": "Plus", "icon": "headphones", "title": "Sabah özeti", "text": "Bugünün kayıtları, birkaç dakikada sesli okunur. Kahveyle ya da işe yürürken birebir."},
+    {"shot": "garden", "alt": "Revisit’in fikir bahçesi; bir fikir her geri geldiğinde büyüyen dairelerle.", "plan": "Plus", "plan_label": "Plus", "icon": "leaf", "title": "Fikir bahçesi", "text": "Sürekli döndüğün fikirleri gör. Büyümeye hazır olanlar projeye dönüşebilir."},
+    {"shot": "trip", "alt": "Revisit’te seyahat modu: Lizbon’dasın ve orada 4 yer kaydetmişsin.", "plan": "Pro", "plan_label": "Pro", "icon": "plane", "title": "Seyahat modu", "text": "Bir şehir için kaydettiğin tüm yerler, haritada ve günlere bölünmüş hâlde. Orada olduğunu bilir."}
+   ]
+  },
+  "devices": {
+   "kicker": "iPhone, iPad ve Mac",
+   "title": "Her ekranda aynı arşiv.",
+   "lede": "Revisit her cihaz için ayrı tasarlandı; iCloud da arşivini hepsinde eşit tutar.",
+   "points": [
+    {"title": "iPad", "text": "Bugün, arşivin ve temaların için bir kenar çubuğu, kartlar için de yan yana yer."},
+    {"title": "Menü çubuğunda Bugün", "text": "Mac’te bugünün kartları menü çubuğunda, bir tık uzakta."},
+    {"title": "Kaydetmek için ⌥⇧Boşluk", "text": "Bir şey kaydetmek için Mac’inde herhangi bir yerde Option-Shift-Boşluk’a bas. Uygulamanın içinde ⌘N çalışır."},
+    {"title": "iCloud ile eşzamanlı", "text": "Kayıtların kendi özel iCloud’un üzerinden eşzamanlanır; tüm cihazlarında olur ve yeniden kurulumdan sonra da yerinde kalır."}
+   ]
+  },
+  "privacy": {
+   "kicker": "Gizlilik",
+   "title": "Arşivin sana ait.",
+   "lede": "Kaydettiklerin senin hakkında çok şey söyler. Revisit onları cihazlarında ve kendi iCloud’unda tutar, ihtiyacı olmayan hiçbir şeyi istemez.",
+   "link": "Gizlilik politikasını oku",
+   "points": [
+    {"title": "Hesap, reklam ve izleme yok", "text": "Kaydolman gereken hiçbir şey yok. Revisit’te reklam ve analiz yok; seni başka uygulamalarda ya da sitelerde izlemez."},
+    {"title": "Önce cihazında", "text": "Düzenleme, özetler, ekran görüntülerindeki metinler ve sesli notlar, cihazın desteklediği her durumda Apple’ın cihaz üzerindeki araçlarını kullanır."},
+    {"title": "Yalnızca gereken", "text": "Bir özellik bulut yapay zekâsına ihtiyaç duyduğunda yalnızca gereken metin Revisit’in aktarıcısı üzerinden Google’ın Gemini’sine gider. Aktarıcı gönderdiğini saklamaz."},
+    {"title": "Yanına al ya da sil", "text": "İstediğin zaman her şeyi bir dosyaya aktar. Her şeyi sil, onu cihazından ve iCloud’undan kaldırır."}
+   ]
+  },
+  "pricing": {
+   "kicker": "Fiyatlar",
+   "title": "Kullanımı ücretsiz. Daha fazlası için planlar.",
+   "lede": "Kaydetme, düzenleme, Bugün, arama, hatırlatmalar ve widget’lar ücretsiz. Planlar yapay zekâ kredisi ve ek araçlar ekler.",
+   "billing": "Faturalandırma",
+   "yearly": "Yıllık",
+   "monthly": "Aylık",
+   "save": "%37 tasarruf",
+   "popular": "En popüler",
+   "free_per": "Sonsuza dek",
+   "per_year": "/ yıl",
+   "per_month": "/ ay",
+   "once": "tek sefer",
+   "billed_yearly": "Aylık {monthly}, yıllık faturalandırılır",
+   "billed_monthly": "Aylık faturalandırılır",
+   "lifetime_per": "Bir kez öde. Apple Hesabınla sonsuza dek senin.",
+   "trial": "Pro’yu 7 gün ücretsiz dene, 100 krediyle.",
+   "plans": {
+    "free": {"name": "Free", "credits": "Ayda 10 yapay zekâ kredisi, başlangıçta 50 ek", "features": ["Her yerden kaydetme", "Bugün, arama ve hatırlatmalar", "Widget’lar, kilitli ekran ve Siri", "Revisit’e sor", "3 uygulama simgesi"]},
+    "plus": {"name": "Plus", "credits": "Her ay 300 yapay zekâ kredisi", "features": ["~Free’deki her şey", "Sabah özeti: bugünün, sesli okunur", "Fikir bahçesi", "10 uygulama simgesi"]},
+    "pro": {"name": "Pro", "credits": "Ayda 1.500 yapay zekâ kredisi, kullanılmayanlar 3.000’e kadar devreder", "features": ["~Plus’taki her şey", "Seyahat modu: her şehirde kaydettiğin yerler", "En fazla 5 kişilik ortak alanlar", "Revisit’e sor’da daha uzun, daha derin yanıtlar", "Yeni özelliklere erken erişim"]},
+    "lifetime": {"name": "Lifetime", "credits": "Ömür boyu ayda 1.000 yapay zekâ kredisi. Kullanılmayanlar 2.000’e kadar devreder", "features": ["~Pro’daki her şey, sonsuza dek", "Gelecekteki tüm özellikler dahil", "Yönetilecek abonelik yok"]}
+   },
+   "credits_title": "Kredi harcayanlar",
+   "credits_text": "Krediler Revisit’e sor, sabah özeti, derin özetler ve seyahat planları için harcanır. <b>Kaydetme, düzenleme, arama, hatırlatmalar ve cihazında hazırlanan özetler her zaman ücretsiz.</b> 0 kredide de geri kalan her şey çalışmaya devam eder.",
+   "packs": "Daha fazlası mı lazım? {pack_250} karşılığında {n250} kredi ya da {pack_1000} karşılığında {n1000}. Paketlerin süresi dolmaz.",
+   "costs": [
+    {"title": "Revisit’e sor", "text": "Bir soru ve yanıtı", "cost": "1"},
+    {"title": "Sabah özeti", "text": "Bugünün, sesli okunur", "cost": "3"},
+    {"title": "Derin özet", "text": "Videolar, podcast’ler ve uzun PDF’ler", "cost": "2"},
+    {"title": "Seyahat planı", "text": "Kaydettiğin yerlerden günlük bir plan", "cost": "5"}
+   ],
+   "fine": "Fiyatlar ABD doları cinsindendir. App Store ülkene göre fiyatı gösterir ve ödemeyi yönetir. Abonelikler, Ayarlar’dan iptal edene kadar otomatik yenilenir. <a href=\"{terms}\">Kullanım koşulları</a>."
+  },
+  "faq": {
+   "title": "Sorular",
+   "lede": "Başka bir şey mi var? <a href=\"{support}\">Destek</a> sayfasına bak ya da bize yaz.",
+   "items": [
+    {"q": "Revisit’i ne zaman alabilirim?", "a": "Revisit geliştirme aşamasında ve henüz App Store’da değil. <a href=\"{beta}\">E-posta adresini bırak</a>, indirebileceğin zaman sana bir kez yazalım."},
+    {"q": "Revisit gerçekten ücretsiz mi?", "a": "Evet. Kaydetme, düzenleme, Bugün, arama, hatırlatmalar, widget’lar ve eşzamanlama ücretsiz; ne kadar kaydettiğine bir sınır yok. Free planda ayrıca ayda 10 yapay zekâ kredisi var. Plus, Pro ve Lifetime daha fazla kredi ve araç ekler."},
+    {"q": "Hesap gerekiyor mu?", "a": "Hayır. Revisit açtığın anda çalışır. Arşivin, cihazında zaten bulunan iCloud hesabı üzerinden eşzamanlanır."},
+    {"q": "Arşivim nerede saklanıyor?", "a": "Cihazlarında ve bizim okuyamadığımız kendi özel iCloud’unda. Ayrıntılar <a href=\"{privacy}\">gizlilik politikasında</a>."},
+    {"q": "Revisit bir şeyin ne zaman geri geleceğine nasıl karar veriyor?", "a": "Bir şey kaydettiğinde Revisit, ne olduğuna ve yazdıklarına göre bir gün seçer: makaleler birkaç gün içinde, restoranlar hafta sonundan önce, hediye fikirleri sipariş vermeye yetişecek zamanda, fikirler yaklaşık bir hafta içinde. Bir kartı her tuttuğunda sonraki ziyaret daha ileri bir tarihe kayar."},
+    {"q": "Yapay zekâ kredileri nedir?", "a": "Krediler, cihazında ya da bulutta çalışan birkaç yapay zekâ özelliği için harcanır: Revisit’e sor’a bir soru için 1, derin özet için 2, sabah özeti için 3 ve seyahat planı için 5. Kaydetme, düzenleme, arama, hatırlatmalar ve kısa özetler hiçbir zaman kredi harcamaz."},
+    {"q": "Revisit hangi cihazlarda çalışıyor?", "a": "iOS 17 veya sonrası yüklü iPhone ve iPad’de, macOS 14 veya sonrası yüklü Mac’te. Cihaz üzerinde Apple Intelligence kullanan özellikler bunu destekleyen bir cihaz gerektirir; diğerlerinde Revisit kendi aktarıcısını kullanır."},
+    {"q": "Eski yer işaretlerimi getirebilir miyim?", "a": "Evet. Tarayıcından bir yer işaretleri dosyası, Pocket ya da Raindrop dışa aktarımı veya son ekran görüntülerini içe aktar. Revisit onları seçtiğin hızda, birkaçar birkaçar geri getirir."},
+    {"q": "Revisit hangi dilleri konuşuyor?", "a": "Revisit, bu web sitesiyle aynı 20 dilde kullanılabilir."}
+   ]
+  },
+  "beta": {
+   "title": "İlk deneyenlerden ol.",
+   "lede": "Revisit App Store’a geliyor. E-posta adresini bırak, indirebileceğin zaman sana yalnızca bir kez yazalım. Başka bir şey değil.",
+   "email": "E-posta adresin",
+   "placeholder": "sen@ornek.com",
+   "button": "Bana haber ver",
+   "note": "İlk olarak neyi kaydederdin? (isteğe bağlı)",
+   "sending": "Gönderiliyor…",
+   "fail": "Gönderilemedi. Bağlantını kontrol edip yeniden dene.",
+   "local": "Bu form, site yayına girince çalışır.",
+   "fine": "E-posta adresini yalnızca Revisit’in çıkışını haber vermek için kullanırız. Bkz. <a href=\"{privacy}\">gizlilik politikası</a>.",
+   "done_title": "Listedesin.",
+   "done_text": "Revisit senin için hazır olduğunda yazacağız. Teşekkürler."
+  }
+ },
+ "support": {
+  "title": "Nasıl yardımcı olabiliriz?",
+  "lede": "Kaydetme, Bugün, eşzamanlama ve planlarla ilgili en sık soruların yanıtları. Senin sorunu bulamazsan aşağıdan bize yaz.",
+  "topics": "Konular",
+  "fixes": [
+   {"q": "Revisit paylaşım sayfasında görünmüyor", "steps": ["Revisit’i kurduktan sonra bir kez aç.", "Herhangi bir uygulamada Paylaş’a dokun, uygulama sırasını sonuna kadar kaydır ve <b>Diğer</b>’e dokun.", "<b>Revisit</b>’i bul ve aç. Sıranın başına sürükleyebilirsin."]},
+   {"q": "Bir şey yanlış yere kaydedildi", "steps": ["Kaydı aç ve değiştirmek için niyetine (Okuma, Deneme, Alışveriş, Fikir ya da Referans) dokun.", "Bugün’de doğru olup olmadığını soran bir kartta doğru niyete dokun.", "Revisit bunu hatırlar ve bir dahaki sefere benzerlerini de aynı şekilde yerleştirir."]},
+   {"q": "Kayıtlar Bugün’e geri gelmiyor", "steps": ["Yeni kayıtlar Revisit’in onlar için seçtiği gün geri gelir; bu yüzden ilk birkaç gün Bugün sakin olabilir.", "Revisit’te <b>Ayarlar</b>’ı aç; <b>Günlük saat</b>’i ve <b>Günlük kart sayısı</b>’nı (3 ila 5) seç.", "İçe aktarılan kayıtlar seçtiğin <b>İçe aktarılan kayıtların hızı</b>’na göre gelir. Bunu Ayarlar’dan değiştirebilirsin."]},
+   {"q": "Günlük bildirimi almıyorum", "steps": ["Revisit’te <b>Ayarlar</b>’ı aç ve <b>Günlük hatırlatma</b>’yı aç.", "Ayarlar uygulamasında <b>Bildirimler → Revisit</b>’i aç ve bildirimlere izin ver.", "Bildirim yalnızca vakti gelen bir şey olduğunda gelir ve bir Odak modu onu bekletebilir."]},
+   {"q": "Arşivim diğer cihazımda yok", "steps": ["Her iki cihazda da aynı Apple Hesabı ile iCloud’a giriş yap.", "Ayarlar uygulamasında adına, sonra <b>iCloud</b>’a dokun ve Revisit’in iCloud’u kullanabildiğinden emin ol.", "Revisit’i her cihazda aç. iCloud doluysa Revisit bunu Ayarlar’da belirtir; yer açılana kadar yeni kayıtlar o cihazda kalır."]},
+   {"q": "Sesli notlar ya da sesli arama çalışmıyor", "steps": ["Ayarlar uygulamasında <b>Gizlilik ve Güvenlik</b>’i aç ve Revisit için <b>Mikrofon</b> ile <b>Konuşma Tanıma</b>’ya izin ver.", "Ses, cihazında metne çevrilir. Dilin cihazında henüz desteklenmiyorsa kayıt yine de saklanır."]},
+   {"q": "Widget’lar ve kilitli ekran", "steps": ["Widget eklemek için ana ekrana dokunup basılı tut, <b>Düzenle</b>’ye, sonra <b>Widget Ekle</b>’ye dokun ve Revisit’i ara.", "Bugün’ü kilitli ekranda tutmak için <b>Bugün</b>’deki kilitli ekran seçeneğini kullan. Ayarlar uygulamasında Revisit için Canlı Etkinlikler açık olmalı.", "Hızlı kayıt, Sesli not, Panoyu kaydet ve Sonraki kart denetimleri Denetim Merkezi galerisinde."]},
+   {"q": "Yapay zekâ kredilerim bitti", "steps": ["Kaydetme, düzenleme, arama ve hatırlatmalar 0 kredide de çalışmaya devam eder.", "Plan kredileri her ay yenilenir. Free ayda 10 kredi ekler.", "<b>Ayarlar</b>’dan bir kredi paketi satın alabilirsin. Paketlerin süresi dolmaz."]},
+   {"q": "Bir plan satın aldım ama görünmüyor", "steps": ["Revisit’te <b>Ayarlar</b>’ı aç ve <b>Satın almaları geri yükle</b>’ye dokun.", "App Store’a satın alırken kullandığın Apple Hesabı ile giriş yaptığından emin ol."]},
+   {"q": "Aboneliği nasıl iptal ederim?", "steps": ["Ayarlar uygulamasını aç, adına, sonra <b>Abonelikler</b>’e dokun ve Revisit’i seç.", "Bir sonraki dönem için ücret alınmaması adına yenileme tarihinden en az 24 saat önce iptal et. Planın, ödediğin dönemin sonuna kadar devam eder.", "İadeler Apple tarafından reportaproblem.apple.com üzerinden yapılır."]},
+   {"q": "Arşivimi nasıl dışa aktarır ya da silerim?", "steps": ["Revisit’te <b>Ayarlar</b>’ı aç ve arşivini bir dosyaya kaydetmek için <b>Her şeyi dışa aktar</b>’a dokun.", "<b>Her şeyi sil</b>, tüm kayıtlarını bu cihazdan ve iCloud’undan kaldırır. Geri alınamaz; bir kopya istiyorsan önce dışa aktar."]}
+  ],
+  "form": {
+   "title": "Bize yaz",
+   "lede": "Sorular, hatalar, fikirler ya da Revisit’in yapmasını istediğin bir şey. Her mesajı okuyoruz. Uygulamada <b>Ayarlar → Geri bildirim gönder</b>’i de kullanabilirsin.",
+   "message": "Aklında ne var?",
+   "reply": "Yanıt için e-posta (isteğe bağlı)",
+   "button": "Gönder",
+   "sending": "Gönderiliyor…",
+   "fail": "Gönderilemedi. Bağlantını kontrol edip yeniden dene.",
+   "local": "Bu form, site yayına girince çalışır.",
+   "fine": "Mesajın ve e-posta adresin Revisit’in aktarıcısına gider ve bir yıla kadar saklanır. Bkz. <a href=\"{privacy}\">gizlilik politikası</a>.",
+   "done_title": "Teşekkürler. Mesajın bize ulaştı.",
+   "done_text": "E-posta bıraktıysan oradan yanıtlayacağız."
+  },
+  "more_faq": "Sorular",
+  "more_privacy": "Gizlilik politikası",
+  "more_terms": "Kullanım koşulları"
+ },
+ "privacy": {
+  "title": "Gizlilik politikası",
+  "lede": "Kısaca: arşivin cihazlarında ve kendi iCloud’unda yaşar. Hesap yok, reklam yok, izleme yok.",
+  "summary": [
+   "Kaydettiklerin cihazlarında ve bizim okuyamadığımız özel iCloud’unda kalır.",
+   "Bir özellik bulut yapay zekâsına ihtiyaç duyduğunda yalnızca gereken metin, aktarıcımız üzerinden Google’ın Gemini’sine gönderilir. Aktarıcı onu saklamaz.",
+   "Ne uygulamada ne de bu web sitesinde hesap, reklam, analiz veya izleme var."
+  ],
+  "sections": [
+   {"h": "Biz kimiz", "p": ["Revisit, bağımsız bir geliştirici olan Dante D’Abramo (“biz”) tarafından geliştiriliyor. Bu politika; iPhone, iPad ve Mac için Revisit uygulamasını, widget’larını ve paylaşım uzantısını, uygulamanın kullandığı aktarıcı hizmetini ve bu web sitesini kapsar. Bize ulaşmak için <a href=\"{support}\">destek sayfasındaki</a> formu ya da uygulamada <b>Ayarlar → Geri bildirim gönder</b>’i kullan."]},
+   {"h": "Yaklaşımımız", "p": ["Revisit hesap olmadan çalışacak şekilde tasarlandı. Kaydettiklerin cihazlarında ve iCloud kullanıyorsan kendi özel iCloud depolama alanında saklanır. Arşivinin bir kopyası bizde yok ve onu okuyamayız. Birkaç özellik bulut yapay zekâsının yardımına ihtiyaç duyar; bunlar için Revisit, aşağıda açıklandığı gibi yalnızca özelliğin ihtiyaç duyduğu metni gönderir."]},
+   {"h": "Revisit cihazında neleri saklar", "p": ["İşini yapabilmek için Revisit şunları saklar:"], "ul": ["Kaydettiklerin: bağlantılar, notlar, fotoğraflar, ekran görüntüleri, sesli notlar ve dökümleri, yerler ve eklediğin düşünceler.", "Revisit’in her kayıt hakkında çıkardıkları: niyeti, etiketleri, özeti, sayfanın okunabilir bir kopyası, yer ayrıntıları ve ne zaman geri geleceği.", "Her kartla ne yaptığın; örneğin onu ne zaman tuttuğun, ertelediğin, bitirdiğin ya da bıraktığın.", "Ayarların, tema adların, seçtiğin uygulama simgesi, planın ve yapay zekâ kredi bakiyen."], "p2": ["Cihazında bu bilgiler yalnızca Revisit’in kendi widget’ları, Canlı Etkinlikleri, paylaşım uzantısı ve Siri ile Kestirmeler eylemleriyle paylaşılır."]},
+   {"h": "iCloud eşzamanlama", "p": ["iCloud’a giriş yaptıysan Revisit arşivini Apple’ın iCloud’u üzerinden, özel veritabanında eşzamanlar; böylece diğer cihazlarında olur ve yeniden kurulumdan sonra geri gelir. Apple onu kendi gizlilik politikasına göre saklar; biz göremeyiz.", "Biriyle bir alan paylaşırsan (Pro), o alandaki kayıtlar iCloud’unda saklanır ve Apple’ın iCloud paylaşımı aracılığıyla yalnızca davet ettiğin kişilerle paylaşılır.", "Eşzamanlamayı durdurmak için Ayarlar uygulamasında Revisit için iCloud’u kapat."]},
+   {"h": "Cihaz üzerinde zekâ", "p": ["Revisit önce Apple’ın cihaz üzerindeki araçlarını kullanır. Cihazın Apple Intelligence’ı destekliyorsa düzenleme, kısa özetler, Revisit’e sor, sabah özeti ve seyahat planları tamamen cihazında çalışabilir. Ekran görüntülerindeki metni tanıma ve sesini metne çevirme de cihazında yapılır."]},
+   {"h": "Bulut yapay zekâsı (Google Gemini)", "p": ["Bir özellik cihazında çalışamadığında ya da cihazının yapabileceğinden fazlasına ihtiyaç duyduğunda Revisit, gereken metni aktarıcımız üzerinden Google’ın Gemini hizmetine gönderir. Özelliğe göre bu şunlar olabilir:"], "ul": ["Bir kaydı düzenlemek için: metni ya da başlığı ve bağlantısı (2.000 karaktere kadar), bugünün tarihi ve Revisit’e kaydettiğini söylediğin türden şeyler.", "İçe aktarılan bağlantıları ya da ekran görüntülerini düzenlemek için: başlıkları ve bağlantıları ya da içe aktarmayı seçtiğin ekran görüntüleri.", "Revisit’e sor: sorun ve eşleşen kayıtlardan kısa parçalar.", "Derin özet: sayfanın metni ya da bir videonun bağlantısı.", "Sabah özeti: bugünün kartlarının başlıkları ve kısa notları.", "Doğal sesle sesli okuma: okunan özetin ya da yanıtın metni.", "Seyahat planı: şehir ve orada kaydettiğin yerlerin adları ile notları."], "p2": ["Aktarıcı isteği Google’a iletir ve yanıtı sana geri gönderir. Google bunu, Google’ın veriyi sınırlı bir süre saklamasına izin verebilecek <a href=\"https://ai.google.dev/gemini-api/terms\">Gemini API koşullarına</a> göre işler. İçeriğini reklam için kullanmayız ve satmayız."]},
+   {"h": "Aktarıcımız ve yapay zekâ kredileri", "p": ["Aktarıcı, Cloudflare üzerinde çalıştırdığımız küçük bir hizmettir. Gönderdiğin metni saklamaz ve biz istek günlüğü tutmayız. Yapay zekâ kredilerini hesap olmadan sayabilmek için kredi bakiyeni, planını ve satın alma kayıtlarını ve bugün yapılan istek sayısını, Apple’ın uygulama makbuzundan üretilen anonim bir kodla birlikte saklar. Bu kod adına ya da Apple Hesabına bağlanamaz.", "Yeniden denenen bir isteğin asla iki kez ücretlendirilmemesi için aktarıcı, son 60 yapay zekâ isteğinin yanıtlarını da bu anonim kodla saklar ve yenileri geldikçe değiştirir.", "Her web hizmetinde olduğu gibi uygulama bağlandığında Cloudflare cihazının IP adresini görür. Aktarıcı bunu yalnızca bir adresten gelebilecek istek sayısına kısa süreli bir sınır koymak için kullanır ve saklamaz."]},
+   {"h": "Bağlantılar ve web sayfaları", "p": ["Bir bağlantı kaydettiğinde Revisit, önizleme göstermek ve okunabilir bir kopya saklamak için sayfayı, bir tarayıcının yapacağı gibi kaydettiğin siteden yükler. Ara sıra sayfanın hâlâ var olup olmadığını kontrol eder. Bu siteler ziyareti kendi politikalarına göre işler."]},
+   {"h": "İzinler", "p": ["Revisit erişimi yalnızca buna ihtiyaç duyan bir özelliği kullandığında ister ve fikrini Ayarlar uygulamasından istediğin zaman değiştirebilirsin:"], "ul": ["<b>Fotoğraflar</b>, son ekran görüntülerini içe aktarmak için.", "<b>Mikrofon ve Konuşma Tanıma</b>, sesli notlar, sesli arama ve sesle soru sormak için. Sesin cihazında metne çevrilir.", "<b>Bildirimler</b>, günlük bildirimin ve açtığın akıllı hatırlatmalar için.", "<b>Konum</b>, kaydettiğin yerlerin yakınındaki hatırlatmalar ve seyahat modu için. Konumun cihazında kalır.", "<b>Kişiler</b>, hediye hatırlatmaları için doğum günlerini okumak amacıyla. Kişilerin cihazından hiç çıkmaz."]},
+   {"h": "Satın almalar", "p": ["Planlar ve kredi paketleri Apple’ın App Store’u üzerinden satılır. Ödemeyi Apple işler; adını, e-postanı ya da kartını asla görmeyiz. Planını açmak ve kredi bakiyeni tutmak için uygulama, Apple’ın imzalı satın alma kayıtlarını aktarıcıya gönderir; aktarıcı bunları Apple ile doğrular."]},
+   {"h": "Geri bildirim ve bu web sitesi", "p": ["Bize uygulamadan ya da <a href=\"{support}\">destek sayfasından</a> yazarsan veya Revisit çıktığında haber almak için kaydolursan, yazdıklarını ve girdiysen e-posta adresini alırız. Uygulamadan gönderilen mesajlar ayrıca uygulama sürümünü, cihaz modelini ve sistem sürümünü içerir. Bunlar aktarıcımızda bir yıla kadar saklanır ve yalnızca sana yanıt vermek ve Revisit’i geliştirmek için kullanılır.", "Bu web sitesinde çerez, analiz ya da izleme yok. Seçtiğin dili cihazındaki tarayıcı depolamasında hatırlar. Sayfalar, her barındırma hizmeti gibi IP adresini gören GitHub Pages tarafından sunulur."]},
+   {"h": "Yapmadıklarımız", "p": ["Revisit’te reklam ya da üçüncü taraf analiz, izleme veya çökme raporlama aracı yok. Bilgilerini satmayız ya da kiralamayız ve seni başka şirketlerin uygulamalarında veya sitelerinde izlemeyiz."]},
+   {"h": "Seçimlerin", "p": ["Uygulamada herhangi bir kaydı düzenleyebilir ya da silebilir, Ayarlar uygulamasından izinleri kapatabilir ve iCloud eşzamanlamayı istediğin zaman durdurabilirsin. <b>Ayarlar → Her şeyi dışa aktar</b> sana arşivinin bir kopyasını verir. <b>Ayarlar → Her şeyi sil</b> onu cihazından ve iCloud’undan kaldırır. Uygulamayı silmek, o cihazdaki verilerini kaldırır. Bize gönderdiğin bir mesaj gibi elimizdeki herhangi bir şeyi sormak için <a href=\"{support}\">destek sayfasındaki</a> formu kullan."]},
+   {"h": "Çocuklar", "p": ["Revisit 13 yaşından küçük çocuklar için tasarlanmadı ve onlardan bilerek bilgi toplamaz."]},
+   {"h": "Bu politikadaki değişiklikler", "p": ["Revisit bilgileri işleme biçimini değiştirirse bu politikayı ve sayfanın üstündeki tarihi güncelleriz. Önemli değişiklikler uygulamanın sürüm notlarında da belirtilir."]}
+  ]
+ },
+ "terms": {
+  "title": "Kullanım koşulları",
+  "lede": "Seninle Revisit arasındaki sözleşme, okunsun diye yazıldı.",
+  "sections": [
+   {"h": "Revisit’i kullanmak", "p": ["Bu koşullar Revisit uygulamasını, planlarını ve yapay zekâ kredilerini ve bu web sitesini kapsar. Revisit’i kullanarak bunları kabul edersin. Kabul etmiyorsan lütfen kullanma. Uygulamayı kullanman ayrıca Apple’ın Lisanslı Uygulama Son Kullanıcı Lisans Sözleşmesi’ne tabidir. Buradaki bir şey onunla çelişirse yasaların izin verdiği ölçüde bu koşullar geçerlidir."]},
+   {"h": "İçeriğin", "p": ["Kaydettiklerin senin olarak kalır. Bize bunlar üzerinde hiçbir hak vermezsin; yalnızca Revisit, <a href=\"{privacy}\">gizlilik politikasında</a> açıklandığı gibi, kullandığın özellikleri sağlamak için onları işleyebilir. Yalnızca kaydetme hakkın olanları kaydet ve önemli olan her şeyin kendi kopyalarını tut: Revisit bir yedekleme hizmeti değildir."]},
+   {"h": "Yapay zekâ özellikleri", "p": ["Düzenleme, etiketler, özetler, yanıtlar, sabah özetleri ve seyahat planları otomatik olarak, cihazında ya da bir bulut yapay zekâsı tarafından oluşturulur. Eksik ya da yanlış olabilirler. Çalışma saatleri, fiyatlar, tarihler veya bilgiler gibi önemli şeylere güvenmeden önce kontrol et. Revisit tıbbi, hukuki, mali ya da başka bir mesleki tavsiye kaynağı değildir."]},
+   {"h": "Planlar ve abonelikler", "p": ["Revisit’in kullanımı ücretsizdir. Plus ve Pro, onaylamadan önce App Store’da gösterilen fiyattan Apple Hesabına aylık ya da yıllık olarak faturalandırılan, otomatik yenilenen isteğe bağlı aboneliklerdir. Abonelik, mevcut dönemin bitiminden en az 24 saat önce iptal etmezsen otomatik olarak yenilenir ve yenileme ücreti dönemin bitiminden önceki 24 saat içinde alınır. Apple Hesabı ayarlarından yönet ya da iptal et. Ücretsiz deneme sunulursa abonelik satın aldığında kullanılmayan kısmı sona erer.", "Lifetime, Revisit sunulduğu sürece satın aldığın Apple Hesabında Pro özelliklerini açan tek seferlik bir satın almadır. Ödemeler, iadeler ve bahşişler Apple tarafından kendi koşullarına göre yönetilir."]},
+   {"h": "Yapay zekâ kredileri", "p": ["Bazı özellikler yapay zekâ kredisi harcar. Planlar, uygulamada gösterilen takvime göre yenilenen aylık bir kota içerir; bazı planlarda kullanılmayan krediler bir sınıra kadar devreder. Kredi paketleri tek seferlik satın almalardır ve süreleri dolmaz. Kredilerin nakit değeri yoktur, devredilemez ve yalnızca Revisit’te kullanılır. Bir bulut yapay zekâsı isteği başarısız olursa ücretlendirilmezsin. Hizmetin herkes için çalışması adına makul günlük sınırlar koyabiliriz."]},
+   {"h": "Ortak alanlar", "p": ["Bir alanı paylaşırsan davet ettiğin herkes oradaki kayıtları görebilir ve yeni kayıt ekleyebilir. Yalnızca güvendiğin kişileri davet et ve paylaşma hakkın olmayan şeyleri paylaşma. Alanın sahibi kişileri çıkarabilir ya da alanı silebilir."]},
+   {"h": "Kabul edilebilir kullanım", "p": ["Revisit’i yasa dışı hiçbir şey için kullanma, sınırlarını ya da kredi sistemini aşmaya çalışma; yasaların izin verdiği durumlar dışında uygulamayı ya da aktarıcıyı kopyalama, değiştirme, tersine mühendislik uygulama veya işleyişine müdahale etme."]},
+   {"h": "Erken erişim ve değişiklikler", "p": ["Revisit hâlâ geliştirme aşamasında. Test ve erken sürümlerde hatalar olabilir ya da veri kaybı yaşanabilir. Özellikleri istediğimiz zaman değiştirebilir, ekleyebilir ya da kaldırabilir ve Revisit’in herhangi bir bölümünü değiştirebilir ya da durdurabiliriz. Erken erişime kaydolmak bir yer garantisi vermez."]},
+   {"h": "Mülkiyet", "p": ["Revisit, adı, logosu, tasarımı ve yazılımı Dante D’Abramo’ya aittir ve telif hakkı ile diğer yasalarla korunur. Uygulamayı kullanmak sana bunların mülkiyetini vermez."]},
+   {"h": "Üçüncü taraf hizmetleri", "p": ["Bazı özellikler Apple (iCloud, Apple Intelligence, bildirimler, widget’lar, Siri ve App Store), Google (Gemini) ve Cloudflare (aktarıcı) hizmetlerine dayanır. Bunların kullanılabilirliği ve koşulları bu şirketlerce belirlenir ve değişebilir; bu da söz konusu özelliklerin çalışmasını etkileyebilir."]},
+   {"h": "Feragatler ve sorumluluk", "p": ["Revisit, kesintisiz, hatasız ya da belirli bir amaca uygun olacağı vaadi olmaksızın “olduğu gibi” sunulur. Yasaların izin verdiği en geniş ölçüde Dante D’Abramo, Revisit’i kullanmandan doğan dolaylı, arızi ya da sonuç olarak ortaya çıkan kayıplardan veya veri kaybından sorumlu değildir. Bu koşullardaki hiçbir şey, tüketiciyi koruma yasaları kapsamında feragat edilemeyen haklarını sınırlamaz."]},
+   {"h": "Değişiklikler ve iletişim", "p": ["Bu koşulları zaman zaman güncelleyebiliriz. Güncellediğimizde sayfanın üstündeki tarih değişir ve Revisit’i kullanmaya devam etmen yeni koşulları kabul ettiğin anlamına gelir. Soruların mı var? <a href=\"{support}\">Destek sayfasını</a> ziyaret et."]}
+  ]
+ },
+ "notfound": {
+  "title": "Bu sayfa geri gelmedi.",
+  "text": "Bağlantı eski olabilir ya da sayfa taşınmış olabilir.",
+  "home": "Revisit’e git"
+ }
+}

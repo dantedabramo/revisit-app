@@ -1,0 +1,351 @@
+{
+ "meta": {
+  "home_title": "Revisit — Sichere alles. Es kommt wieder, wenn es zählt.",
+  "home_description": "Revisit ist ein privater Ort für die Links, Orte, Ideen, Bildschirmfotos und Sprachnotizen, die du sicherst. Es sortiert sie für dich und bringt dir jeden Tag ein paar davon zurück, jeweils mit dem Grund. Für iPhone, iPad und Mac. Ohne Account, ohne Werbung.",
+  "ld_description": "Eine private App zum Später-Lesen und Ideen-Sammeln für iPhone, iPad und Mac, die sortiert, was du sicherst, und es im richtigen Moment zurückbringt.",
+  "og_alt": "Revisit auf dem iPhone: Heute zeigt ein paar gesicherte Dinge, jeweils mit dem Grund, warum sie wieder da sind.",
+  "support_title": "Support — Revisit",
+  "support_description": "Hilfe zu Revisit: aus anderen Apps sichern, Heute, Erinnerungen, iCloud-Sync, Sprachnotizen, Credits und Pläne. Schreib uns.",
+  "privacy_title": "Datenschutzerklärung — Revisit",
+  "privacy_description": "Wie Revisit mit deinen Daten umgeht: Deine Bibliothek bleibt auf deinen Geräten und in deiner eigenen iCloud. Ohne Account, ohne Werbung, ohne Tracking.",
+  "terms_title": "Nutzungsbedingungen — Revisit",
+  "terms_description": "Die Bedingungen für die Nutzung von Revisit, seiner Pläne, KI-Credits und dieser Website."
+ },
+ "common": {
+  "skip": "Zum Inhalt springen",
+  "home_label": "Revisit Startseite",
+  "sections": "Bereiche",
+  "nav_features": "Funktionen",
+  "nav_privacy": "Datenschutz",
+  "nav_pricing": "Preise",
+  "nav_faq": "FAQ",
+  "nav_support": "Support",
+  "menu": "Menü",
+  "language": "Sprache",
+  "get": "Revisit laden",
+  "cta": "Früher Zugang",
+  "cta_short": "Bald verfügbar",
+  "back": "Zurück zu Revisit",
+  "on_this_page": "Auf dieser Seite",
+  "updated": "Zuletzt aktualisiert am 18. Dezember 2026",
+  "foot_tagline": "Sichere alles. Es kommt wieder, <mark>wenn es zählt.</mark>",
+  "foot_nav": "Fußzeile",
+  "foot_beta": "Früher Zugang",
+  "foot_privacy": "Datenschutzerklärung",
+  "foot_terms": "Nutzungsbedingungen",
+  "rights": "Alle Rechte vorbehalten.",
+  "trademarks": "Apple, iPhone, iPad, Mac, iCloud, Siri, Apple Intelligence und der App Store sind Marken der Apple Inc. Google und Gemini sind Marken der Google LLC.",
+  "legal_note": "Diese Übersetzung dient deiner Bequemlichkeit. Weicht sie von der <a href=\"{en_page}\">englischen Fassung</a> ab, gilt die englische Fassung."
+ },
+ "home": {
+  "eyebrow": "Bald für iPhone, iPad und Mac",
+  "title": "Sichere alles. Es kommt wieder, <mark>wenn es zählt.</mark>",
+  "lede": "Revisit bewahrt die Links, Orte, Ideen und Bildschirmfotos auf, die du sicherst, sortiert sie für dich und bringt dir jeden Morgen ein paar davon zurück, jeweils mit dem Grund.",
+  "how_link": "So funktioniert’s",
+  "hero_chips": ["Vor 3 Wochen gesichert", "Joe’s Ramen ist etwa 5 Minuten entfernt.", "Zum 3. Mal wieder da"],
+  "hero_facts": ["Kostenlos", "Kein Account", "Deine Bibliothek bleibt in deiner iCloud"],
+  "how_title": "So funktioniert Revisit",
+  "steps": [
+   {"title": "Mit einem Tipp sichern", "text": "Teile aus jeder App oder tippe in Revisit auf +. Ein Link, ein Foto, ein Gedanke, eine Sprachnotiz."},
+   {"title": "Revisit sortiert", "text": "Es erkennt, was du damit vorhast, vergibt ein paar Tags und sucht einen guten Tag aus, um es zurückzubringen."},
+   {"title": "Es kommt wieder", "text": "Jeden Morgen zeigt Heute ein paar Dinge, jeweils mit dem Grund, warum sie wieder da sind. Dann bist du fertig."}
+  ],
+  "alt": {
+   "today": "Der Heute-Bildschirm von Revisit mit einem vor 3 Wochen gesicherten Artikel und Tasten zum Erledigen, Behalten, Verschieben oder Loslassen.",
+   "capture": "Schnell sichern in Revisit: eine Notiz wird getippt, mit Tasten für Foto, Sprachnotiz, eingesetzten Link und Erinnerung.",
+   "library": "Die Bibliothek von Revisit, sortiert nach Absicht: Zum Lesen, Zum Testen, Zum Kaufen, Ideen und Referenz.",
+   "themes": "Themen in der Bibliothek von Revisit: Gesichertes, gruppiert in Lissabon-Reise, Geschenke für Sam und mehr.",
+   "search": "Die Suche in Revisit findet Geschenkideen und dazu Gesichertes mit ähnlicher Bedeutung.",
+   "item": "Ein gesicherter Artikel in Revisit mit Zusammenfassung, Absicht und Tasten zum Öffnen oder Lesen in der Reader-Ansicht.",
+   "recap": "Der Wochenrückblick von Revisit: Du hast 4 Dinge gesichert, 7 wieder angesehen und 3 erledigt.",
+   "ipad": "Revisit auf dem iPad mit Seitenleiste und den Karten von Heute nebeneinander."
+  },
+  "intents": {"read": "Lesen", "try": "Testen", "buy": "Kaufen", "idea": "Idee", "reference": "Referenz"},
+  "save": {
+   "kicker": "Sichern",
+   "title": "Jetzt sichern. Später drüber nachdenken.",
+   "lede": "Wenn dir etwas ins Auge fällt, sollte das Sichern eine Sekunde dauern. Revisit nimmt es von überall an und hält sich dann zurück.",
+   "points": [
+    {"title": "Aus jeder App", "text": "Tippe auf Teilen und dann auf Revisit. Links, Text und bis zu 10 Fotos auf einmal. Füg eine Notiz hinzu, wenn du magst, und Revisit zeigt dir, wie es sortiert hat."},
+    {"title": "Schnell sichern", "text": "Tippe auf +, um eine Idee zu notieren, einen Link einzusetzen oder eine Erinnerung anzulegen. Es ist sofort gesichert und sortiert sich danach von selbst."},
+    {"title": "Sprachnotizen", "text": "Sprich, statt zu tippen. Revisit macht aus deiner Stimme Text, direkt auf deinem Gerät, damit du sie später findest."},
+    {"title": "Fotos und Bildschirmfotos", "text": "Sichere ein Bildschirmfoto und Revisit liest den Text darin, damit das Rezept oder die Adresse darauf durchsuchbar ist."},
+    {"title": "Hol rein, was du schon gesichert hast", "text": "Importiere eine Lesezeichen-Datei, einen Export aus Pocket oder Raindrop oder deine letzten Bildschirmfotos. Sie kommen nach und nach zurück, ganz ohne Eile."}
+   ]
+  },
+  "today": {
+   "kicker": "Heute",
+   "title": "Ein paar Dinge am Tag. <mark>Dann bist du fertig.</mark>",
+   "lede": "Revisit zeigt dir keine endlose Liste. Jeden Morgen bringt Heute 3 bis 5 Dinge zurück, zu der Uhrzeit, die du wählst, und jede Karte sagt, warum sie gerade jetzt wieder da ist.",
+   "points": [
+    {"title": "Ein Grund auf jeder Karte", "text": "Vor 3 Wochen gesichert. Zum 3. Mal wieder da. Der gesicherte Ort ist in der Nähe. Du weißt immer, warum etwas wieder da ist."},
+    {"title": "Behalten, später oder loslassen", "text": "Behalten bringt es später wieder. Später wählt einen Tag. Loslassen räumt es weg, und du kannst es jederzeit zurückholen."},
+    {"title": "Erledigen", "text": "Öffne den Link, lass dir die Route zeigen, notiere einen Gedanken oder lass dich vor einem Geburtstag erinnern. Der nächste Schritt ist ein Tipp."},
+    {"title": "Ein klares Ende", "text": "Wenn die Karten durch sind, bist du es auch. Keine Serien, kein schlechtes Gewissen, nur eine Mitteilung am Tag, wenn etwas fällig ist."}
+   ]
+  },
+  "deck": {
+   "count": "3 Dinge für dich heute",
+   "left": "Noch {n} für heute",
+   "do": "Erledigen",
+   "keep": "Behalten",
+   "snooze": "Später",
+   "letgo": "Loslassen",
+   "toast_snooze": "Verschoben. Morgen wieder da.",
+   "toast_letgo": "Losgelassen. Gut so.",
+   "toast_done": "Geöffnet. Viel Spaß.",
+   "done_title": "Für heute bist du fertig.",
+   "done_text": "Bis morgen früh.",
+   "again": "Noch mal zeigen",
+   "hint": "Probier’s aus: Wisch eine Karte oder nutze die Tasten.",
+   "cards": [
+    {"intent": "read", "img": "winter", "title": "Warum wir im Winter schlechter schlafen", "summary": "Weniger Tageslicht verschiebt die innere Uhr. Ein Spaziergang am Morgen hilft mehr als früher ins Bett zu gehen.", "why": "Vor 3 Wochen gesichert", "why_icon": "clock", "kept": "Behalten. Bis in 2 Tagen."},
+    {"intent": "try", "img": "ramen", "title": "Joe’s Ramen", "summary": "Winzige Theke, bekannt für scharfes Miso. Nur Barzahlung, montags geschlossen.", "why": "Letzten Monat gesichert", "why_icon": "clock", "kept": "Behalten. Bis in 2 Wochen."},
+    {"intent": "idea", "title": "Ein wöchentlicher Newsletter über kleine, schräge Museen. Eins pro Ausgabe.", "summary": "Mit dem Knopfmuseum anfangen. Ginge auch als Podcast.", "why": "Zum 3. Mal wieder da", "why_icon": "loop", "kept": "Behalten. Bis in 3 Monaten."}
+   ]
+  },
+  "sorted": {
+   "kicker": "Für dich sortiert",
+   "title": "Du sicherst. Revisit legt ab.",
+   "lede": "Alles Gesicherte bekommt eine Absicht, ein paar Tags und einen Tag, an dem es wiederkommt. Zusammengehöriges fasst Revisit zu Themen zusammen, etwa eine Reise oder Geschenke für jemanden.",
+   "when_title": "Es sucht einen guten Tag zum Wiederkommen aus",
+   "when": [
+    {"intent": "read", "what": "Ein Artikel", "when": "In ein paar Tagen"},
+    {"intent": "try", "what": "Ein Restaurant", "when": "Vor dem Wochenende"},
+    {"intent": "buy", "what": "Eine Geschenkidee", "when": "Rechtzeitig zum Bestellen"},
+    {"intent": "idea", "what": "Eine Idee", "when": "In etwa einer Woche"}
+   ],
+   "when_note": "Wenn du sagst, wann (morgen, nächsten Monat, vor der Reise), gilt das.",
+   "points": [
+    {"title": "Zuerst auf deinem Gerät", "text": "Sortiert wird mit Apple Intelligence auf deinem Gerät, wenn es verfügbar ist. Sichern und Sortieren kosten nie Credits."},
+    {"title": "Es fragt, wenn es unsicher ist", "text": "Wenn etwas in zwei Richtungen passen könnte, fragt die Karte nach, ob das stimmt. Korrigier es einmal, und Revisit legt Ähnliches künftig genauso ab."},
+    {"title": "Themen finden sich von selbst", "text": "Einmal am Tag fasst Revisit lose Einträge zu Themen zusammen. Gib einem einen Namen oder mach ein Projekt daraus."}
+   ]
+  },
+  "search": {
+   "kicker": "Suche",
+   "title": "Finde es über das, was du gemeint hast.",
+   "lede": "Du erinnerst dich an die Idee, nicht an die Worte. Such nach Bedeutung, und Revisit zeigt dir auch Gesichertes, das nah an deiner Frage liegt.",
+   "points": [
+    {"title": "Suche nach Bedeutung", "text": "Such nach „Geschenk“ und finde das Pour-over-Set, das du für Sams Geburtstag gesichert hast."},
+    {"title": "Es schaut hinein", "text": "Titel, Notizen, deine Gedanken, Text in Bildschirmfotos, Abschriften von Sprachnotizen und Tags."},
+    {"title": "Frag mit deiner Stimme", "text": "Tippe aufs Mikrofon und sag, was du suchst. Filter für Absicht, Typ, Zeit und Tags sind einen Tipp entfernt."}
+   ]
+  },
+  "detail": {
+   "kicker": "Jeder Eintrag",
+   "title": "Mehr als ein Lesezeichen.",
+   "lede": "Öffne einen Eintrag und sieh, worum es geht, wann er wiederkommt und was du darüber gedacht hast.",
+   "points": [
+    {"title": "Eine kurze Zusammenfassung", "text": "Für die meisten Seiten direkt auf deinem Gerät erstellt. Lange Texte, Videos und Podcasts können eine ausführliche Zusammenfassung bekommen."},
+    {"title": "Eine Kopie, die bleibt", "text": "Revisit bewahrt eine lesbare Kopie jeder Seite auf. Verschwindet die Seite, ist deine Kopie noch da."},
+    {"title": "Orte, startklar", "text": "Gesicherte Orte bekommen eine Stecknadel auf der Karte, Adresse, Telefon und Öffnungszeiten, und die Route ist einen Tipp entfernt."},
+    {"title": "Erinnere mich, wenn …", "text": "Hol es am Wochenende zurück oder wenn du in der Nähe des gesicherten Orts bist. Füg Gedanken hinzu, wie sie kommen, getippt oder gesprochen."}
+   ]
+  },
+  "everywhere": {
+   "kicker": "Überall, wo du hinschaust",
+   "title": "Sortier deinen Tag, ohne die App zu öffnen.",
+   "lede": "Heute begleitet dich auf den Home-Bildschirm, den Sperrbildschirm und zu Siri, und die Tasten funktionieren genau dort, wo du sie siehst.",
+   "w_today": "Heute",
+   "w_count": "3 Dinge",
+   "w_save": "Schnell sichern",
+   "la_title": "Heute",
+   "la_left": "Noch 2",
+   "la_snooze": "Später",
+   "items": [
+    {"title": "Widgets", "text": "Sieh die Karten von heute auf dem Home-Bildschirm und behalte oder lass direkt im Widget los. Schnell sichern öffnet mit einem Tipp einen neuen Eintrag."},
+    {"title": "Sperrbildschirm", "text": "Behalte Heute als Live-Aktivität auf dem Sperrbildschirm, mit Behalten, Später und Loslassen. Widgets auf dem Sperrbildschirm zeigen deine nächste Karte."},
+    {"title": "Dynamic Island", "text": "Deine nächste Karte wartet in der Dynamic Island. Halte sie gedrückt, um sie zu sehen, und sortier sie, ohne zu unterbrechen, was du gerade tust."},
+    {"title": "Kluge Hinweise", "text": "Eine Mitteilung am Tag zu deiner Uhrzeit, nur wenn etwas fällig ist. Optional: Hinweise, wenn du in der Nähe eines gesicherten Orts bist, und vor einem Geburtstag, für den du Geschenkideen gesichert hast."},
+    {"title": "Kontrollzentrum", "text": "Füg Steuerelemente für Schnell sichern, Sprachnotiz, Zwischenablage sichern und Nächste Karte hinzu, oder leg eins auf die Aktionstaste."},
+    {"title": "Siri und Kurzbefehle", "text": "„In Revisit sichern.“ „Was steht heute in Revisit an?“ „Behalte meine nächste Karte in Revisit.“ Funktioniert auch mit Kurzbefehlen."}
+   ]
+  },
+  "recap": {
+   "kicker": "Sonntags",
+   "title": "Deine Woche, in fünf schnellen Bildschirmen.",
+   "lede": "Sonntags gibt es in Heute einen kurzen Rückblick: was du gesichert, wieder angesehen und erledigt hast, dein Top-Thema, einen alten Fund aus dem Archiv und einen kurzen Blick auf deine Ideen."
+  },
+  "tools": {
+   "kicker": "Plus und Pro",
+   "title": "Noch mehr Wege zurück.",
+   "lede": "Revisit ist kostenlos. Plus und Pro bringen KI-Credits und ein paar Werkzeuge für alle, die viel sichern.",
+   "items": [
+    {"shot": "ask", "alt": "Frag Revisit beantwortet „Welche Geschenkideen habe ich für Sam gesichert?“ und zeigt die Einträge, aus denen die Antwort stammt.", "plan": "Free", "plan_label": "Alle Pläne", "icon": "spark", "title": "Frag Revisit", "text": "Frag alles über das, was du gesichert hast, und bekomm eine Antwort mit den Einträgen, aus denen sie stammt. 1 Credit pro Frage."},
+    {"shot": "brief", "alt": "Das Morgen-Briefing von Revisit liest die Einträge von heute vor.", "plan": "Plus", "plan_label": "Plus", "icon": "headphones", "title": "Morgen-Briefing", "text": "Deine Einträge von heute, in ein paar Minuten vorgelesen. Passt zum Kaffee oder zum Weg zur Arbeit."},
+    {"shot": "garden", "alt": "Der Ideengarten von Revisit mit Kreisen, die jedes Mal wachsen, wenn eine Idee wiederkommt.", "plan": "Plus", "plan_label": "Plus", "icon": "leaf", "title": "Ideengarten", "text": "Sieh, zu welchen Ideen du immer wieder zurückkehrst. Die, die bereit zum Wachsen sind, können Projekte werden."},
+    {"shot": "trip", "alt": "Der Reisemodus von Revisit: Du bist in Lissabon und hast dort 4 Orte gesichert.", "plan": "Pro", "plan_label": "Pro", "icon": "plane", "title": "Reisemodus", "text": "Alle Orte, die du für eine Stadt gesichert hast, auf einer Karte und auf Tage verteilt. Er weiß, wann du dort bist."}
+   ]
+  },
+  "devices": {
+   "kicker": "iPhone, iPad und Mac",
+   "title": "Dieselbe Bibliothek auf jedem Bildschirm.",
+   "lede": "Revisit ist für jedes Gerät gemacht, und iCloud hält deine Bibliothek überall auf dem gleichen Stand.",
+   "points": [
+    {"title": "iPad", "text": "Eine Seitenleiste mit Heute, deiner Bibliothek und deinen Themen, und Platz für Karten nebeneinander."},
+    {"title": "Heute in der Menüleiste", "text": "Auf dem Mac wohnen die Karten von heute in der Menüleiste, einen Klick entfernt."},
+    {"title": "⌥⇧Leertaste zum Sichern", "text": "Drück Wahl-Umschalt-Leertaste irgendwo auf deinem Mac, um etwas zu sichern. In der App funktioniert ⌘N."},
+    {"title": "Über iCloud synchronisiert", "text": "Deine Einträge werden über deine eigene private iCloud synchronisiert, damit sie auf all deinen Geräten sind und eine Neuinstallation überstehen."}
+   ]
+  },
+  "privacy": {
+   "kicker": "Datenschutz",
+   "title": "Deine Bibliothek gehört dir.",
+   "lede": "Was du sicherst, sagt viel über dich. Revisit bewahrt es auf deinen Geräten und in deiner eigenen iCloud auf und fragt nach nichts, was es nicht braucht.",
+   "link": "Datenschutzerklärung lesen",
+   "points": [
+    {"title": "Kein Account, keine Werbung, kein Tracking", "text": "Es gibt nichts, wofür du dich anmelden musst. Revisit hat keine Werbung und keine Analyse-Tools und verfolgt dich nicht über andere Apps oder Websites."},
+    {"title": "Zuerst auf deinem Gerät", "text": "Sortieren, Zusammenfassungen, Text in Bildschirmfotos und Sprachnotizen nutzen Apples Werkzeuge auf dem Gerät, wann immer dein Gerät sie unterstützt."},
+    {"title": "Nur, was eine Funktion braucht", "text": "Braucht eine Funktion eine Cloud-KI, geht nur der nötige Text über das Relay von Revisit an Googles Gemini. Das Relay speichert nicht, was du sendest."},
+    {"title": "Nimm sie mit oder lösche sie", "text": "Exportiere jederzeit alles als Datei. Alles löschen entfernt sie von deinem Gerät und aus deiner iCloud."}
+   ]
+  },
+  "pricing": {
+   "kicker": "Preise",
+   "title": "Kostenlos nutzbar. Pläne, wenn du mehr willst.",
+   "lede": "Sichern, Sortieren, Heute, Suche, Erinnerungen und Widgets sind kostenlos. Pläne bringen KI-Credits und zusätzliche Werkzeuge.",
+   "billing": "Abrechnung",
+   "yearly": "Jährlich",
+   "monthly": "Monatlich",
+   "save": "37 % sparen",
+   "popular": "Am beliebtesten",
+   "free_per": "Für immer",
+   "per_year": "/ Jahr",
+   "per_month": "/ Monat",
+   "once": "einmalig",
+   "billed_yearly": "{monthly} pro Monat, jährlich abgerechnet",
+   "billed_monthly": "Monatlich abgerechnet",
+   "lifetime_per": "Einmal zahlen. Für immer deins mit deinem Apple Account.",
+   "trial": "Teste Pro 7 Tage kostenlos, mit 100 Credits.",
+   "plans": {
+    "free": {"name": "Free", "credits": "10 KI-Credits pro Monat, plus 50 zum Start", "features": ["Sichern von überall", "Heute, Suche und Erinnerungen", "Widgets, Sperrbildschirm und Siri", "Frag Revisit", "3 App-Symbole"]},
+    "plus": {"name": "Plus", "credits": "300 KI-Credits jeden Monat", "features": ["~Alles aus Free", "Morgen-Briefing: dein Heute, vorgelesen", "Ideengarten", "10 App-Symbole"]},
+    "pro": {"name": "Pro", "credits": "1.500 KI-Credits pro Monat, ungenutzte Credits werden bis 3.000 übertragen", "features": ["~Alles aus Plus", "Reisemodus: deine gespeicherten Orte in jeder Stadt", "Geteilte Bereiche mit bis zu 5 Personen", "Längere, tiefere Antworten in Frag Revisit", "Früher Zugang zu neuen Funktionen"]},
+    "lifetime": {"name": "Lifetime", "credits": "1.000 KI-Credits pro Monat, lebenslang. Ungenutzte Credits werden bis 2.000 übertragen", "features": ["~Alles aus Pro, für immer", "Alle künftigen Funktionen inklusive", "Kein Abo zu verwalten"]}
+   },
+   "credits_title": "Was Credits kostet",
+   "credits_text": "Credits zahlen für Frag Revisit, das Morgen-Briefing, ausführliche Zusammenfassungen und Reisepläne. <b>Sichern, Ordnen, Suchen, Erinnerungen und auf dem Gerät erstellte Zusammenfassungen sind immer kostenlos.</b> Bei 0 Credits funktioniert alles andere weiter.",
+   "packs": "Brauchst du mehr? {n250} Credits für {pack_250} oder {n1000} für {pack_1000}. Pakete verfallen nie.",
+   "costs": [
+    {"title": "Frag Revisit", "text": "Eine Frage und ihre Antwort", "cost": "1"},
+    {"title": "Morgen-Briefing", "text": "Dein Heute, vorgelesen", "cost": "3"},
+    {"title": "Ausführliche Zusammenfassung", "text": "Videos, Podcasts und lange PDFs", "cost": "2"},
+    {"title": "Reiseplan", "text": "Ein Tagesplan aus deinen gesicherten Orten", "cost": "5"}
+   ],
+   "fine": "Preise in US-Dollar. Der App Store zeigt den Preis für dein Land und kümmert sich um die Abrechnung. Abos verlängern sich automatisch, bis du sie in den Einstellungen kündigst. <a href=\"{terms}\">Nutzungsbedingungen</a>."
+  },
+  "faq": {
+   "title": "Fragen",
+   "lede": "Noch etwas? Schau in den <a href=\"{support}\">Support</a> oder schreib uns.",
+   "items": [
+    {"q": "Wann kann ich Revisit bekommen?", "a": "Revisit ist in Entwicklung und noch nicht im App Store. <a href=\"{beta}\">Hinterlass deine E-Mail-Adresse</a>, und wir schreiben dir einmal, sobald du es laden kannst."},
+    {"q": "Ist Revisit wirklich kostenlos?", "a": "Ja. Sichern, Sortieren, Heute, Suche, Erinnerungen, Widgets und Sync sind kostenlos, ohne Limit, wie viel du sicherst. Der Free-Plan bekommt außerdem 10 KI-Credits pro Monat. Plus, Pro und Lifetime bringen mehr Credits und Werkzeuge."},
+    {"q": "Brauche ich einen Account?", "a": "Nein. Revisit funktioniert, sobald du es öffnest. Deine Bibliothek synchronisiert sich über den iCloud-Account, der schon auf deinem Gerät ist."},
+    {"q": "Wo wird meine Bibliothek gespeichert?", "a": "Auf deinen Geräten und in deiner eigenen privaten iCloud, die wir nicht lesen können. Die Details stehen in der <a href=\"{privacy}\">Datenschutzerklärung</a>."},
+    {"q": "Wie entscheidet Revisit, wann etwas wiederkommt?", "a": "Wenn du etwas sicherst, wählt Revisit einen Tag, je nachdem, was es ist und was du dazu geschrieben hast: Artikel in ein paar Tagen, Restaurants vor dem Wochenende, Geschenkideen rechtzeitig zum Bestellen, Ideen in etwa einer Woche. Jedes Mal, wenn du eine Karte behältst, rückt der nächste Besuch weiter weg."},
+    {"q": "Was sind KI-Credits?", "a": "Credits zahlen für ein paar KI-Funktionen, egal ob sie auf deinem Gerät oder in der Cloud laufen: 1 für eine Frage an Frag Revisit, 2 für eine ausführliche Zusammenfassung, 3 für das Morgen-Briefing und 5 für einen Reiseplan. Sichern, Sortieren, Suche, Erinnerungen und kurze Zusammenfassungen kosten nie Credits."},
+    {"q": "Auf welchen Geräten läuft Revisit?", "a": "Auf iPhone und iPad mit iOS 17 oder neuer und auf dem Mac mit macOS 14 oder neuer. Funktionen mit Apple Intelligence auf dem Gerät brauchen ein Gerät, das sie unterstützt; auf anderen Geräten nutzt Revisit stattdessen sein Relay."},
+    {"q": "Kann ich meine alten Lesezeichen mitnehmen?", "a": "Ja. Importiere eine Lesezeichen-Datei aus deinem Browser, einen Export aus Pocket oder Raindrop oder deine letzten Bildschirmfotos. Revisit bringt sie nach und nach zurück, in dem Tempo, das du wählst."},
+    {"q": "Welche Sprachen spricht Revisit?", "a": "Revisit gibt es in 20 Sprachen, denselben wie diese Website."}
+   ]
+  },
+  "beta": {
+   "title": "Sei unter den Ersten.",
+   "lede": "Revisit kommt in den App Store. Hinterlass deine E-Mail-Adresse, und wir schreiben dir ein einziges Mal, sobald du es laden kannst. Sonst nichts.",
+   "email": "Deine E-Mail-Adresse",
+   "placeholder": "du@beispiel.de",
+   "button": "Benachrichtige mich",
+   "note": "Was würdest du zuerst sichern? (optional)",
+   "sending": "Wird gesendet …",
+   "fail": "Das hat nicht geklappt. Prüf deine Verbindung und versuch es noch einmal.",
+   "local": "Dieses Formular funktioniert, sobald die Website online ist.",
+   "fine": "Wir nutzen deine E-Mail-Adresse nur, um dir den Start von Revisit mitzuteilen. Siehe <a href=\"{privacy}\">Datenschutzerklärung</a>.",
+   "done_title": "Du bist auf der Liste.",
+   "done_text": "Wir melden uns, wenn Revisit für dich bereit ist. Danke."
+  }
+ },
+ "support": {
+  "title": "Wie können wir helfen?",
+  "lede": "Antworten auf die häufigsten Fragen zu Sichern, Heute, Sync und Plänen. Ist deine nicht dabei, schreib uns unten.",
+  "topics": "Themen",
+  "fixes": [
+   {"q": "Revisit fehlt im Teilen-Menü", "steps": ["Öffne Revisit nach der Installation einmal.", "Tippe in einer beliebigen App auf Teilen, wisch die App-Reihe bis zum Ende und tippe auf <b>Mehr</b>.", "Such <b>Revisit</b> und aktivier es. Du kannst es an den Anfang der Reihe ziehen."]},
+   {"q": "Etwas wurde falsch abgelegt", "steps": ["Öffne den Eintrag und tippe auf seine Absicht (Lesen, Testen, Kaufen, Idee oder Referenz), um sie zu ändern.", "Fragt eine Karte in Heute nach, ob das stimmt, tippe auf die richtige Absicht.", "Revisit merkt sich das und legt Ähnliches künftig genauso ab."]},
+   {"q": "Gesichertes kommt nicht in Heute zurück", "steps": ["Neue Einträge kommen an dem Tag zurück, den Revisit für sie gewählt hat. Heute kann also anfangs ein paar Tage ruhig sein.", "Öffne in Revisit die <b>Einstellungen</b>, um deine <b>Tägliche Uhrzeit</b> und die Zahl der <b>Karten pro Tag</b> (3 bis 5) zu wählen.", "Importierte Einträge kommen im gewählten <b>Tempo für importierte Einträge</b> zurück. Du kannst es in den Einstellungen ändern."]},
+   {"q": "Ich bekomme die tägliche Mitteilung nicht", "steps": ["Öffne in Revisit die <b>Einstellungen</b> und schalte die <b>Tägliche Erinnerung</b> ein.", "Öffne in der App „Einstellungen“ <b>Mitteilungen → Revisit</b> und erlaube Mitteilungen.", "Die Mitteilung kommt nur, wenn etwas fällig ist, und ein Fokus kann sie zurückhalten."]},
+   {"q": "Meine Bibliothek fehlt auf meinem anderen Gerät", "steps": ["Melde dich auf beiden Geräten mit demselben Apple Account bei iCloud an.", "Tippe in der App „Einstellungen“ auf deinen Namen, dann auf <b>iCloud</b>, und stell sicher, dass Revisit iCloud nutzen darf.", "Öffne Revisit auf jedem Gerät. Ist dein iCloud-Speicher voll, zeigt Revisit das in den Einstellungen an, und neue Einträge bleiben auf dem Gerät, bis wieder Platz ist."]},
+   {"q": "Sprachnotizen oder Sprachsuche funktionieren nicht", "steps": ["Öffne in der App „Einstellungen“ <b>Datenschutz & Sicherheit</b> und erlaube <b>Mikrofon</b> und <b>Spracherkennung</b> für Revisit.", "Deine Stimme wird auf deinem Gerät zu Text. Wird deine Sprache auf deinem Gerät noch nicht unterstützt, bleibt die Aufnahme trotzdem gesichert."]},
+   {"q": "Widgets und Sperrbildschirm", "steps": ["Um ein Widget hinzuzufügen, halte den Home-Bildschirm gedrückt, tippe auf <b>Bearbeiten</b>, dann auf <b>Widget hinzufügen</b>, und such nach Revisit.", "Um Heute auf dem Sperrbildschirm zu behalten, nutze in <b>Heute</b> die Option für den Sperrbildschirm. Live-Aktivitäten müssen für Revisit in der App „Einstellungen“ aktiviert sein.", "Steuerelemente für Schnell sichern, Sprachnotiz, Zwischenablage sichern und Nächste Karte findest du in der Galerie des Kontrollzentrums."]},
+   {"q": "Meine KI-Credits sind aufgebraucht", "steps": ["Sichern, Sortieren, Suche und Erinnerungen funktionieren auch bei 0 Credits weiter.", "Plan-Credits werden jeden Monat aufgefüllt. Free bekommt 10 pro Monat dazu.", "In den <b>Einstellungen</b> kannst du ein Credit-Paket kaufen. Pakete verfallen nie."]},
+   {"q": "Ich habe einen Plan gekauft, aber er wird nicht angezeigt", "steps": ["Öffne in Revisit die <b>Einstellungen</b> und tippe auf <b>Käufe wiederherstellen</b>.", "Stell sicher, dass du im App Store mit dem Apple Account angemeldet bist, mit dem du gekauft hast."]},
+   {"q": "Wie kündige ich ein Abo?", "steps": ["Öffne die App „Einstellungen“, tippe auf deinen Namen, dann auf <b>Abonnements</b>, und wähle Revisit.", "Kündige mindestens 24 Stunden vor dem Verlängerungsdatum, damit der nächste Zeitraum nicht berechnet wird. Dein Plan bleibt bis zum Ende des bezahlten Zeitraums aktiv.", "Erstattungen laufen über Apple unter reportaproblem.apple.com."]},
+   {"q": "Wie exportiere oder lösche ich meine Bibliothek?", "steps": ["Öffne in Revisit die <b>Einstellungen</b> und tippe auf <b>Alles exportieren</b>, um deine Bibliothek als Datei zu sichern.", "<b>Alles löschen</b> entfernt alle deine Einträge von diesem Gerät und aus deiner iCloud. Das lässt sich nicht rückgängig machen, also exportiere vorher, wenn du eine Kopie willst."]}
+  ],
+  "form": {
+   "title": "Schreib uns",
+   "lede": "Fragen, Fehler, Ideen oder etwas, das Revisit deiner Meinung nach können sollte. Wir lesen jede Nachricht. In der App geht das auch über <b>Einstellungen → Feedback senden</b>.",
+   "message": "Was liegt dir auf dem Herzen?",
+   "reply": "E-Mail-Adresse für eine Antwort (optional)",
+   "button": "Senden",
+   "sending": "Wird gesendet …",
+   "fail": "Das hat nicht geklappt. Prüf deine Verbindung und versuch es noch einmal.",
+   "local": "Dieses Formular funktioniert, sobald die Website online ist.",
+   "fine": "Deine Nachricht und E-Mail-Adresse gehen an das Relay von Revisit und werden bis zu ein Jahr aufbewahrt. Siehe <a href=\"{privacy}\">Datenschutzerklärung</a>.",
+   "done_title": "Danke. Deine Nachricht ist angekommen.",
+   "done_text": "Wenn du eine E-Mail-Adresse angegeben hast, antworten wir dir dort."
+  },
+  "more_faq": "Fragen",
+  "more_privacy": "Datenschutzerklärung",
+  "more_terms": "Nutzungsbedingungen"
+ },
+ "privacy": {
+  "title": "Datenschutzerklärung",
+  "lede": "Kurz gesagt: Deine Bibliothek lebt auf deinen Geräten und in deiner eigenen iCloud. Kein Account, keine Werbung, kein Tracking.",
+  "summary": [
+   "Was du sicherst, bleibt auf deinen Geräten und in deiner privaten iCloud, die wir nicht lesen können.",
+   "Braucht eine Funktion eine Cloud-KI, wird nur der nötige Text über unser Relay an Googles Gemini gesendet. Das Relay speichert ihn nicht.",
+   "Kein Account, keine Werbung, keine Analyse-Tools und kein Tracking, weder in der App noch auf dieser Website."
+  ],
+  "sections": [
+   {"h": "Wer wir sind", "p": ["Revisit wird von Dante D’Abramo entwickelt, einem unabhängigen Entwickler („wir“). Diese Erklärung gilt für die App Revisit für iPhone, iPad und Mac, ihre Widgets und ihre Teilen-Erweiterung, den Relay-Dienst, den die App nutzt, und diese Website. Du erreichst uns über das Formular auf der <a href=\"{support}\">Support-Seite</a> oder in der App über <b>Einstellungen → Feedback senden</b>."]},
+   {"h": "Unser Ansatz", "p": ["Revisit ist so gebaut, dass es ohne Account funktioniert. Was du sicherst, wird auf deinen Geräten gespeichert und, wenn du iCloud nutzt, in deinem eigenen privaten iCloud-Speicher. Wir haben keine Kopie deiner Bibliothek und können sie nicht lesen. Einige Funktionen brauchen die Hilfe einer Cloud-KI; dafür sendet Revisit nur den Text, den die Funktion braucht, wie unten beschrieben."]},
+   {"h": "Was Revisit auf deinem Gerät speichert", "p": ["Für seine Arbeit speichert Revisit:"], "ul": ["Was du sicherst: Links, Notizen, Fotos, Bildschirmfotos, Sprachnotizen und ihre Abschriften, Orte und alle Gedanken, die du hinzufügst.", "Was Revisit über jeden Eintrag herausfindet: Absicht, Tags, Zusammenfassung, eine lesbare Kopie der Seite, Ortsdetails und wann er wiederkommt.", "Was du mit jeder Karte gemacht hast, etwa wann du sie behalten, verschoben, erledigt oder losgelassen hast.", "Deine Einstellungen, Themennamen, das gewählte App-Symbol, deinen Plan und dein KI-Credit-Guthaben."], "p2": ["Auf deinem Gerät werden diese Daten nur mit den eigenen Widgets, Live-Aktivitäten, der Teilen-Erweiterung sowie den Siri- und Kurzbefehl-Aktionen von Revisit geteilt."]},
+   {"h": "iCloud-Sync", "p": ["Wenn du bei iCloud angemeldet bist, synchronisiert Revisit deine Bibliothek über Apples iCloud in deiner privaten Datenbank, damit sie auf deinen anderen Geräten ist und nach einer Neuinstallation zurückkommt. Apple speichert sie nach seiner eigenen Datenschutzrichtlinie; wir können sie nicht sehen.", "Wenn du einen Bereich mit jemandem teilst (Pro), werden die Einträge darin in deiner iCloud gespeichert und über Apples iCloud-Freigabe nur mit den Personen geteilt, die du einlädst.", "Um die Synchronisierung zu beenden, deaktiviere iCloud für Revisit in der App „Einstellungen“."]},
+   {"h": "Intelligenz auf dem Gerät", "p": ["Revisit nutzt zuerst Apples Werkzeuge auf dem Gerät. Unterstützt dein Gerät Apple Intelligence, können Sortieren, kurze Zusammenfassungen, Frag Revisit, das Morgen-Briefing und Reisepläne komplett auf deinem Gerät laufen. Texterkennung in Bildschirmfotos und das Umwandeln deiner Stimme in Text passieren ebenfalls auf deinem Gerät."]},
+   {"h": "Cloud-KI (Google Gemini)", "p": ["Kann eine Funktion nicht auf deinem Gerät laufen oder braucht sie mehr, als dein Gerät leisten kann, sendet Revisit den nötigen Text über unser Relay an Googles Gemini-Dienst. Je nach Funktion kann das sein:"], "ul": ["Zum Sortieren eines Eintrags: sein Text oder Titel und Link (bis zu 2.000 Zeichen), das heutige Datum und die Arten von Dingen, von denen du Revisit gesagt hast, dass du sie sicherst.", "Zum Sortieren importierter Links oder Bildschirmfotos: deren Titel und Links oder die Bildschirmfotos, die du importieren wolltest.", "Frag Revisit: deine Frage und kurze Ausschnitte aus den passenden Einträgen.", "Ausführliche Zusammenfassung: der Text der Seite oder der Link zu einem Video.", "Morgen-Briefing: die Titel und kurzen Notizen der heutigen Karten.", "Vorlesen mit natürlicher Stimme: der Text des Briefings oder der Antwort, die vorgelesen wird.", "Reiseplan: die Stadt sowie Namen und Notizen der Orte, die du dort gesichert hast."], "p2": ["Das Relay leitet die Anfrage an Google weiter und schickt dir die Antwort zurück. Google verarbeitet sie gemäß den <a href=\"https://ai.google.dev/gemini-api/terms\">Nutzungsbedingungen der Gemini API</a>, die Google erlauben können, sie für begrenzte Zeit aufzubewahren. Wir nutzen deine Inhalte nicht für Werbung und verkaufen sie nicht."]},
+   {"h": "Unser Relay und KI-Credits", "p": ["Das Relay ist ein kleiner Dienst, den wir bei Cloudflare betreiben. Es speichert den Text nicht, den du sendest, und wir führen keine Anfrage-Protokolle. Um deine KI-Credits ohne Account zu zählen, speichert es dein Credit-Guthaben, deinen Plan und deine Kaufbelege sowie die Zahl der heutigen Anfragen, zusammen mit einem anonymen Code, der aus Apples App-Beleg gebildet wird. Er lässt sich nicht auf deinen Namen oder deinen Apple Account zurückführen.", "Damit eine wiederholte Anfrage nie doppelt berechnet wird, speichert das Relay außerdem die Antworten auf deine letzten 60 KI-Anfragen bei diesem anonymen Code und ersetzt sie, sobald neue kommen.", "Wie bei jedem Webdienst sieht Cloudflare die IP-Adresse deines Geräts, wenn die App sich verbindet. Das Relay nutzt sie nur für ein kurzfristiges Limit, wie viele Anfragen von einer Adresse kommen dürfen, und speichert sie nicht."]},
+   {"h": "Links und Webseiten", "p": ["Wenn du einen Link sicherst, lädt Revisit die Seite von der gesicherten Website, so wie ein Browser, um eine Vorschau zu zeigen und eine lesbare Kopie aufzubewahren. Ab und zu prüft es, ob die Seite noch existiert. Diese Websites behandeln den Besuch nach ihren eigenen Richtlinien."]},
+   {"h": "Berechtigungen", "p": ["Revisit fragt nur dann nach Zugriff, wenn du eine Funktion nutzt, die ihn braucht, und du kannst es dir in der App „Einstellungen“ jederzeit anders überlegen:"], "ul": ["<b>Fotos</b>, um deine letzten Bildschirmfotos zu importieren.", "<b>Mikrofon und Spracherkennung</b>, für Sprachnotizen, Sprachsuche und gesprochene Fragen. Deine Stimme wird auf deinem Gerät zu Text.", "<b>Mitteilungen</b>, für deine tägliche Mitteilung und die klugen Hinweise, die du einschaltest.", "<b>Standort</b>, für Erinnerungen in der Nähe gesicherter Orte und für den Reisemodus. Dein Standort bleibt auf deinem Gerät.", "<b>Kontakte</b>, um Geburtstage für Geschenk-Erinnerungen zu lesen. Deine Kontakte verlassen nie dein Gerät."]},
+   {"h": "Käufe", "p": ["Pläne und Credit-Pakete werden über Apples App Store verkauft. Apple wickelt die Zahlung ab; wir sehen nie deinen Namen, deine E-Mail-Adresse oder deine Karte. Um deinen Plan freizuschalten und dein Credit-Guthaben zu führen, sendet die App Apples signierte Kaufbelege an das Relay, das sie bei Apple prüft."]},
+   {"h": "Feedback und diese Website", "p": ["Wenn du uns aus der App oder über die <a href=\"{support}\">Support-Seite</a> schreibst oder dich anmeldest, um zu erfahren, wann Revisit verfügbar ist, erhalten wir, was du schreibst, und die E-Mail-Adresse, die du angibst, falls du eine angibst. Nachrichten aus der App enthalten außerdem App-Version, Gerätemodell und Systemversion. Sie werden bis zu ein Jahr auf unserem Relay gespeichert und nur genutzt, um dir zu antworten und Revisit zu verbessern.", "Diese Website hat keine Cookies, keine Analyse-Tools und kein Tracking. Sie merkt sich die gewählte Sprache im Speicher deines Browsers, auf deinem Gerät. Die Seiten werden von GitHub Pages ausgeliefert, das wie jeder Host deine IP-Adresse sieht."]},
+   {"h": "Was wir nicht tun", "p": ["Revisit hat keine Werbung und keine Analyse-, Tracking- oder Absturzbericht-Tools von Dritten. Wir verkaufen oder vermieten deine Daten nicht und verfolgen dich nicht über Apps oder Websites anderer Unternehmen."]},
+   {"h": "Deine Wahl", "p": ["Du kannst jeden Eintrag in der App bearbeiten oder löschen, Berechtigungen in der App „Einstellungen“ entziehen und die iCloud-Synchronisierung jederzeit beenden. <b>Einstellungen → Alles exportieren</b> gibt dir eine Kopie deiner Bibliothek. <b>Einstellungen → Alles löschen</b> entfernt sie von deinem Gerät und aus deiner iCloud. Wenn du die App löschst, werden ihre Daten auf diesem Gerät entfernt. Fragen zu allem, was wir haben, etwa zu einer Nachricht von dir, stellst du über das Formular auf der <a href=\"{support}\">Support-Seite</a>."]},
+   {"h": "Kinder", "p": ["Revisit ist nicht für Kinder unter 13 Jahren gemacht und erhebt nicht wissentlich Daten von ihnen."]},
+   {"h": "Änderungen dieser Erklärung", "p": ["Ändert sich, wie Revisit mit Daten umgeht, aktualisieren wir diese Erklärung und das Datum oben auf dieser Seite. Wichtige Änderungen erwähnen wir auch in den Versionshinweisen der App."]}
+  ]
+ },
+ "terms": {
+  "title": "Nutzungsbedingungen",
+  "lede": "Die Vereinbarung zwischen dir und Revisit, geschrieben, um gelesen zu werden.",
+  "sections": [
+   {"h": "Revisit nutzen", "p": ["Diese Bedingungen gelten für die App Revisit, ihre Pläne und KI-Credits sowie diese Website. Mit der Nutzung von Revisit stimmst du ihnen zu. Wenn du nicht zustimmst, nutze Revisit bitte nicht. Für die Nutzung der App gilt außerdem Apples Endbenutzer-Lizenzvertrag für lizenzierte Apps. Widerspricht etwas hier diesem Vertrag, gelten diese Bedingungen, soweit das Gesetz es erlaubt."]},
+   {"h": "Deine Inhalte", "p": ["Was du sicherst, bleibt deins. Du räumst uns keine Rechte daran ein, außer dass Revisit es verarbeiten darf, um die Funktionen bereitzustellen, die du nutzt, wie in der <a href=\"{privacy}\">Datenschutzerklärung</a> beschrieben. Sichere nur, wozu du berechtigt bist, und bewahre eigene Kopien von allem Wichtigen auf: Revisit ist kein Backup-Dienst."]},
+   {"h": "KI-Funktionen", "p": ["Sortierung, Tags, Zusammenfassungen, Antworten, Briefings und Reisepläne entstehen automatisch, auf deinem Gerät oder durch eine Cloud-KI. Sie können unvollständig oder falsch sein. Prüfe alles Wichtige, etwa Öffnungszeiten, Preise, Daten oder Fakten, bevor du dich darauf verlässt. Revisit ist keine Quelle für medizinische, rechtliche, finanzielle oder andere fachliche Beratung."]},
+   {"h": "Pläne und Abos", "p": ["Revisit ist kostenlos nutzbar. Plus und Pro sind optionale, sich automatisch verlängernde Abos, die monatlich oder jährlich über deinen Apple Account zu dem Preis abgerechnet werden, den der App Store vor deiner Bestätigung zeigt. Ein Abo verlängert sich automatisch, wenn du es nicht mindestens 24 Stunden vor Ende des laufenden Zeitraums kündigst; die Verlängerung wird innerhalb von 24 Stunden vor Ende des Zeitraums berechnet. Verwalte oder kündige es in den Einstellungen deines Apple Accounts. Wird ein kostenloser Testzeitraum angeboten, verfällt sein ungenutzter Teil, wenn du ein Abo kaufst.", "Lifetime ist ein einmaliger Kauf, der die Pro-Funktionen freischaltet, solange Revisit angeboten wird, und zwar für den Apple Account, mit dem du gekauft hast. Zahlungen, Erstattungen und Trinkgelder wickelt Apple nach seinen Bedingungen ab."]},
+   {"h": "KI-Credits", "p": ["Manche Funktionen verbrauchen KI-Credits. Pläne enthalten ein monatliches Kontingent, das nach dem in der App angezeigten Zeitplan aufgefüllt wird; bei manchen Plänen werden ungenutzte Credits bis zu einer Grenze übertragen. Credit-Pakete sind einmalige Käufe und verfallen nicht. Credits haben keinen Geldwert, sind nicht übertragbar und nur in Revisit nutzbar. Schlägt eine Anfrage an die Cloud-KI fehl, wird sie dir nicht berechnet. Wir können faire Tageslimits festlegen, damit der Dienst für alle funktioniert."]},
+   {"h": "Geteilte Bereiche", "p": ["Wenn du einen Bereich teilst, können alle, die du einlädst, die Einträge darin sehen und neue hinzufügen. Lade nur Menschen ein, denen du vertraust, und teile nichts, wozu du nicht berechtigt bist. Wer einen Bereich besitzt, kann Personen entfernen oder den Bereich löschen."]},
+   {"h": "Zulässige Nutzung", "p": ["Nutze Revisit für nichts Rechtswidriges, versuche nicht, seine Limits oder das Credit-System zu umgehen, und kopiere, verändere, dekompiliere oder störe die App oder das Relay nicht, außer soweit das Gesetz es erlaubt."]},
+   {"h": "Früher Zugang und Änderungen", "p": ["Revisit ist noch in Entwicklung. Test- und frühe Versionen können Fehler haben oder Daten verlieren. Wir können jederzeit Funktionen ändern, hinzufügen oder entfernen und jeden Teil von Revisit ändern oder einstellen. Eine Anmeldung für den frühen Zugang garantiert keinen Platz."]},
+   {"h": "Eigentum", "p": ["Revisit, sein Name, Logo, Design und seine Software gehören Dante D’Abramo und sind urheberrechtlich und durch andere Gesetze geschützt. Die Nutzung der App macht dich nicht zu ihrem Eigentümer."]},
+   {"h": "Dienste Dritter", "p": ["Manche Funktionen beruhen auf Diensten von Apple (iCloud, Apple Intelligence, Mitteilungen, Widgets, Siri und App Store), Google (Gemini) und Cloudflare (das Relay). Verfügbarkeit und Bedingungen legen diese Unternehmen fest; sie können sich ändern und damit beeinflussen, wie diese Funktionen arbeiten."]},
+   {"h": "Gewährleistung und Haftung", "p": ["Revisit wird „wie besehen“ bereitgestellt, ohne Zusage, dass es unterbrechungsfrei, fehlerfrei oder für einen bestimmten Zweck geeignet ist. Soweit gesetzlich zulässig, haftet Dante D’Abramo nicht für mittelbare, zufällige oder Folgeschäden oder für Datenverlust aus der Nutzung von Revisit. Nichts in diesen Bedingungen schränkt Rechte ein, die dir nach Verbraucherschutzgesetzen unabdingbar zustehen."]},
+   {"h": "Änderungen und Kontakt", "p": ["Wir können diese Bedingungen von Zeit zu Zeit aktualisieren. Dann ändert sich das Datum oben auf dieser Seite, und wenn du Revisit weiter nutzt, akzeptierst du die neuen Bedingungen. Fragen? Besuch die <a href=\"{support}\">Support-Seite</a>."]}
+  ]
+ },
+ "notfound": {
+  "title": "Diese Seite ist nicht wiedergekommen.",
+  "text": "Der Link ist vielleicht alt, oder die Seite ist umgezogen.",
+  "home": "Zu Revisit"
+ }
+}

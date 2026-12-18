@@ -1,0 +1,351 @@
+{
+ "meta": {
+  "home_title": "Revisit — Simpan apa saja. Ia kembali saat dibutuhkan.",
+  "home_description": "Revisit adalah tempat pribadi untuk tautan, tempat, ide, tangkapan layar, dan catatan suara yang kamu simpan. Revisit merapikannya untukmu dan mengembalikan beberapa setiap hari, lengkap dengan alasannya. Untuk iPhone, iPad, dan Mac. Tanpa akun, tanpa iklan.",
+  "ld_description": "App pribadi untuk baca nanti dan menyimpan ide di iPhone, iPad, dan Mac yang merapikan simpananmu dan mengembalikannya di saat yang tepat.",
+  "og_alt": "Revisit di iPhone: Hari Ini menampilkan beberapa simpanan, masing-masing dengan alasan kenapa kembali.",
+  "support_title": "Dukungan — Revisit",
+  "support_description": "Bantuan untuk Revisit: menyimpan dari app lain, Hari Ini, pengingat, sinkronisasi iCloud, catatan suara, kredit, dan paket. Kirimi kami pesan.",
+  "privacy_title": "Kebijakan privasi — Revisit",
+  "privacy_description": "Cara Revisit menangani informasimu: perpustakaanmu tetap di perangkatmu dan di iCloud milikmu sendiri. Tanpa akun, tanpa iklan, tanpa pelacakan.",
+  "terms_title": "Ketentuan penggunaan — Revisit",
+  "terms_description": "Ketentuan untuk menggunakan Revisit, paketnya, kredit AI, dan situs web ini."
+ },
+ "common": {
+  "skip": "Langsung ke konten",
+  "home_label": "Beranda Revisit",
+  "sections": "Bagian",
+  "nav_features": "Fitur",
+  "nav_privacy": "Privasi",
+  "nav_pricing": "Harga",
+  "nav_faq": "FAQ",
+  "nav_support": "Dukungan",
+  "menu": "Menu",
+  "language": "Bahasa",
+  "get": "Dapatkan Revisit",
+  "cta": "Dapatkan akses awal",
+  "cta_short": "Segera hadir",
+  "back": "Kembali ke Revisit",
+  "on_this_page": "Di halaman ini",
+  "updated": "Terakhir diperbarui 18 Desember 2026",
+  "foot_tagline": "Simpan apa saja. Ia kembali <mark>saat dibutuhkan.</mark>",
+  "foot_nav": "Footer",
+  "foot_beta": "Akses awal",
+  "foot_privacy": "Kebijakan privasi",
+  "foot_terms": "Ketentuan penggunaan",
+  "rights": "Semua hak dilindungi.",
+  "trademarks": "Apple, iPhone, iPad, Mac, iCloud, Siri, Apple Intelligence, dan App Store adalah merek dagang Apple Inc. Google dan Gemini adalah merek dagang Google LLC.",
+  "legal_note": "Terjemahan ini disediakan untuk kemudahan. Jika berbeda dari <a href=\"{en_page}\">versi bahasa Inggris</a>, versi bahasa Inggris yang berlaku."
+ },
+ "home": {
+  "eyebrow": "Segera hadir untuk iPhone, iPad, dan Mac",
+  "title": "Simpan apa saja. Ia kembali <mark>saat dibutuhkan.</mark>",
+  "lede": "Revisit menyimpan tautan, tempat, ide, dan tangkapan layar yang kamu simpan, merapikannya untukmu, dan mengembalikan beberapa setiap pagi, masing-masing dengan alasannya.",
+  "how_link": "Lihat cara kerjanya",
+  "hero_chips": ["Disimpan 3 minggu lalu", "Joe's Ramen sekitar 5 menit dari sini.", "Kembali untuk ketiga kalinya"],
+  "hero_facts": ["Gratis dipakai", "Tanpa akun", "Perpustakaanmu tetap di iCloud-mu"],
+  "how_title": "Cara kerja Revisit",
+  "steps": [
+   {"title": "Simpan dengan sekali ketuk", "text": "Bagikan dari app mana pun, atau ketuk + di Revisit. Tautan, foto, pikiran, catatan suara."},
+   {"title": "Revisit merapikannya", "text": "Revisit memahami apa yang ingin kamu lakukan dengannya, menambahkan beberapa tag, dan memilih hari yang pas untuk mengembalikannya."},
+   {"title": "Ia kembali", "text": "Setiap pagi, Hari Ini menampilkan beberapa hal, masing-masing dengan alasan kenapa kembali. Lalu selesai."}
+  ],
+  "alt": {
+   "today": "Layar Hari Ini di Revisit dengan artikel yang disimpan 3 minggu lalu, serta tombol untuk melakukannya, menyimpannya, menundanya, atau melepasnya.",
+   "capture": "Simpan cepat di Revisit dengan catatan yang sedang diketik, serta tombol untuk foto, catatan suara, tempel tautan, dan pengingat.",
+   "library": "Perpustakaan Revisit yang diurutkan menurut tujuan: Untuk Dibaca, Untuk Dicoba, Untuk Dibeli, Ide, dan Referensi.",
+   "themes": "Tema di Perpustakaan Revisit: simpanan dikelompokkan menjadi Perjalanan ke Lisbon, Hadiah untuk Sam, dan lainnya.",
+   "search": "Pencarian di Revisit menemukan ide hadiah, plus simpanan terkait yang maknanya mirip.",
+   "item": "Artikel tersimpan di Revisit dengan ringkasan, tujuan, dan tombol untuk membukanya atau membacanya di tampilan pembaca.",
+   "recap": "Rangkuman mingguan Revisit: kamu menyimpan 4 hal, membuka kembali 7, dan menindaklanjuti 3.",
+   "ipad": "Revisit di iPad dengan bar samping dan kartu Hari Ini berdampingan."
+  },
+  "intents": {"read": "Baca", "try": "Coba", "buy": "Beli", "idea": "Ide", "reference": "Referensi"},
+  "save": {
+   "kicker": "Simpan",
+   "title": "Simpan sekarang. Pikirkan nanti.",
+   "lede": "Saat sesuatu menarik perhatianmu, menyimpannya cukup sedetik. Revisit menerimanya dari mana saja, lalu tidak mengganggu.",
+   "points": [
+    {"title": "Dari app mana pun", "text": "Ketuk Bagikan, lalu Revisit. Tautan, teks, dan hingga 10 foto sekaligus. Tambahkan catatan kalau mau, dan kamu bisa lihat bagaimana ia dirapikan."},
+    {"title": "Simpan cepat", "text": "Ketuk + untuk mengetik ide, menempel tautan, atau menambahkan pengingat. Langsung tersimpan dan merapikan diri sesudahnya."},
+    {"title": "Catatan suara", "text": "Bicara saja, tidak perlu mengetik. Revisit mengubah suaramu menjadi teks di perangkatmu, jadi bisa kamu cari nanti."},
+    {"title": "Foto dan tangkapan layar", "text": "Simpan tangkapan layar dan Revisit membaca teks di dalamnya, jadi resep atau alamat di dalamnya bisa dicari."},
+    {"title": "Bawa yang sudah kamu simpan", "text": "Impor file bookmark, ekspor dari Pocket atau Raindrop, atau tangkapan layar terbarumu. Semuanya kembali sedikit demi sedikit, tanpa terburu-buru."}
+   ]
+  },
+  "today": {
+   "kicker": "Hari Ini",
+   "title": "Beberapa hal sehari. <mark>Lalu selesai.</mark>",
+   "lede": "Revisit tidak menampilkan daftar tanpa ujung. Setiap pagi, pada jam yang kamu pilih, Hari Ini mengembalikan 3 sampai 5 hal, dan setiap kartu menjelaskan kenapa ia kembali sekarang.",
+   "points": [
+    {"title": "Alasan di setiap kartu", "text": "Disimpan 3 minggu lalu. Kembali untuk ketiga kalinya. Tempat yang kamu simpan ada di dekat sini. Kamu selalu tahu kenapa ia kembali."},
+    {"title": "Simpan, tunda, atau lepas", "text": "Simpan mengembalikannya nanti. Tunda memilih harinya. Lepas menyingkirkannya, dan kamu selalu bisa memanggilnya kembali."},
+    {"title": "Lakukan", "text": "Buka tautannya, dapatkan petunjuk arah, tambahkan pikiran, atau ingatkan dirimu sebelum ulang tahun. Langkah berikutnya cukup sekali ketuk."},
+    {"title": "Ada akhirnya", "text": "Saat kartunya habis, kamu pun selesai. Tanpa streak dan tanpa rasa bersalah, hanya satu notifikasi sehari saat ada yang jatuh tempo."}
+   ]
+  },
+  "deck": {
+   "count": "3 hal untukmu hari ini",
+   "left": "{n} tersisa hari ini",
+   "do": "Lakukan",
+   "keep": "Simpan",
+   "snooze": "Tunda",
+   "letgo": "Lepas",
+   "toast_snooze": "Ditunda. Kembali besok.",
+   "toast_letgo": "Dilepas. Mantap.",
+   "toast_done": "Dibuka. Selamat menikmati.",
+   "done_title": "Selesai untuk hari ini.",
+   "done_text": "Sampai jumpa besok pagi.",
+   "again": "Tampilkan lagi",
+   "hint": "Coba: geser kartu, atau pakai tombolnya.",
+   "cards": [
+    {"intent": "read", "img": "winter", "title": "Kenapa tidur kita lebih buruk di musim dingin", "summary": "Cahaya siang yang lebih sedikit menggeser jam biologis. Jalan pagi lebih membantu daripada tidur lebih awal.", "why": "Disimpan 3 minggu lalu", "why_icon": "clock", "kept": "Disimpan. Sampai jumpa 2 hari lagi."},
+    {"intent": "try", "img": "ramen", "title": "Joe's Ramen", "summary": "Kedai mungil dengan meja konter, terkenal dengan miso pedasnya. Hanya tunai, tutup hari Senin.", "why": "Disimpan bulan lalu", "why_icon": "clock", "kept": "Disimpan. Sampai jumpa 2 minggu lagi."},
+    {"intent": "idea", "title": "Newsletter mingguan tentang museum kecil yang unik. Satu museum per edisi.", "summary": "Mulai dari museum kancing. Bisa jadi podcast juga.", "why": "Kembali untuk ketiga kalinya", "why_icon": "loop", "kept": "Disimpan. Sampai jumpa 3 bulan lagi."}
+   ]
+  },
+  "sorted": {
+   "kicker": "Dirapikan untukmu",
+   "title": "Kamu menyimpan. Revisit merapikan.",
+   "lede": "Setiap simpanan mendapat tujuan, beberapa tag, dan hari untuk kembali. Revisit mengelompokkan simpanan yang berkaitan ke dalam tema, seperti perjalanan atau hadiah untuk seseorang.",
+   "when_title": "Revisit memilih hari yang pas untuk mengembalikannya",
+   "when": [
+    {"intent": "read", "what": "Artikel", "when": "Dalam beberapa hari"},
+    {"intent": "try", "what": "Restoran", "when": "Sebelum akhir pekan"},
+    {"intent": "buy", "what": "Ide hadiah", "when": "Tepat waktu untuk memesannya"},
+    {"intent": "idea", "what": "Ide", "when": "Sekitar seminggu lagi"}
+   ],
+   "when_note": "Kalau kamu menyebut kapan (besok, bulan depan, sebelum perjalanan), itu yang dipakai.",
+   "points": [
+    {"title": "Di perangkatmu dulu", "text": "Perapian memakai Apple Intelligence di perangkatmu saat tersedia. Menyimpan dan merapikan tidak pernah memakai kredit."},
+    {"title": "Bertanya saat ragu", "text": "Kalau sebuah simpanan bisa berarti dua hal, kartunya bertanya “Sudah benar?” Perbaiki sekali dan Revisit merapikan hal serupa dengan cara yang sama."},
+    {"title": "Tema muncul sendiri", "text": "Sekali sehari, Revisit mengelompokkan simpanan yang tercecer ke dalam tema. Beri nama, atau jadikan proyek."}
+   ]
+  },
+  "search": {
+   "kicker": "Cari",
+   "title": "Temukan dari maksudmu.",
+   "lede": "Kamu ingat idenya, bukan kata-katanya. Cari berdasarkan makna, dan Revisit juga menampilkan simpanan yang mirip dengan yang kamu cari.",
+   "points": [
+    {"title": "Cari berdasarkan makna", "text": "Cari “hadiah” dan temukan set pour-over yang kamu simpan untuk ulang tahun Sam."},
+    {"title": "Melihat ke dalam", "text": "Judul, catatan, pikiranmu, teks di tangkapan layar, transkrip catatan suara, dan tag."},
+    {"title": "Tanya dengan suara", "text": "Ketuk mikrofon dan sebutkan yang kamu cari. Filter tujuan, jenis, waktu, dan tag cukup sekali ketuk."}
+   ]
+  },
+  "detail": {
+   "kicker": "Setiap simpanan",
+   "title": "Lebih dari sekadar bookmark.",
+   "lede": "Buka simpanan mana pun untuk melihat isinya, kapan ia kembali, dan apa pendapatmu tentangnya.",
+   "points": [
+    {"title": "Ringkasan singkat", "text": "Dibuat di perangkatmu untuk sebagian besar halaman. Bacaan panjang, video, dan podcast bisa mendapat ringkasan yang lebih mendalam."},
+    {"title": "Salinan yang tetap ada", "text": "Revisit menyimpan salinan yang mudah dibaca dari setiap halaman. Kalau halamannya hilang, salinanmu tetap ada."},
+    {"title": "Tempat, siap didatangi", "text": "Tempat yang disimpan mendapat pin peta, alamat, telepon, dan jam buka, dan petunjuk arah cukup sekali ketuk."},
+    {"title": "Ingatkan saya saat…", "text": "Kembalikan akhir pekan ini, atau saat kamu dekat tempat yang kamu simpan. Tambahkan pikiran kapan pun muncul, lewat ketikan atau suara."}
+   ]
+  },
+  "everywhere": {
+   "kicker": "Di mana pun kamu melihat",
+   "title": "Rapikan harimu tanpa membuka app.",
+   "lede": "Hari Ini ikut ke Layar Utama, Layar Terkunci, dan Siri, dan tombolnya berfungsi tepat di tempat kamu melihatnya.",
+   "w_today": "Hari Ini",
+   "w_count": "3 hal",
+   "w_save": "Simpan cepat",
+   "la_title": "Hari Ini",
+   "la_left": "2 tersisa",
+   "la_snooze": "Tunda",
+   "items": [
+    {"title": "Widget", "text": "Lihat kartu hari ini di Layar Utama, lalu simpan atau lepas langsung dari widget. Simpan cepat membuka simpanan baru dengan sekali ketuk."},
+    {"title": "Layar Terkunci", "text": "Tampilkan Hari Ini di Layar Terkunci sebagai Aktivitas Langsung, dengan Simpan, Tunda, dan Lepas. Widget Layar Terkunci menampilkan kartu berikutnya."},
+    {"title": "Dynamic Island", "text": "Kartu berikutnya menunggu di Dynamic Island. Sentuh dan tahan untuk melihatnya, lalu rapikan tanpa meninggalkan yang sedang kamu kerjakan."},
+    {"title": "Pengingat pintar", "text": "Satu notifikasi sehari di jam pilihanmu, hanya saat ada yang jatuh tempo. Pengingat opsional saat kamu dekat tempat yang kamu simpan, dan sebelum ulang tahun yang ide hadiahnya kamu simpan."},
+    {"title": "Pusat Kontrol", "text": "Tambahkan kontrol untuk Simpan cepat, Catatan suara, Simpan papan klip, dan Kartu berikutnya, atau pasang salah satunya di tombol Tindakan."},
+    {"title": "Siri dan Pintasan", "text": "“Simpan ke Revisit.” “Ada apa di Revisit hari ini?” “Simpan kartu berikutnya di Revisit.” Juga berfungsi dengan Pintasan."}
+   ]
+  },
+  "recap": {
+   "kicker": "Hari Minggu",
+   "title": "Minggumu, dalam lima layar singkat.",
+   "lede": "Setiap hari Minggu, Hari Ini menampilkan kilas balik singkat: yang kamu simpan, yang kamu buka kembali, dan yang kamu tindak lanjuti, tema teratasmu, satu simpanan lama dari arsip, dan cek singkat ide-idemu."
+  },
+  "tools": {
+   "kicker": "Plus dan Pro",
+   "title": "Lebih banyak cara untuk kembali.",
+   "lede": "Revisit gratis dipakai. Plus dan Pro menambahkan kredit AI dan beberapa alat untuk orang yang banyak menyimpan.",
+   "items": [
+    {"shot": "ask", "alt": "Tanya Revisit menjawab “Ide hadiah apa yang kusimpan untuk Sam?” beserta simpanan sumber jawabannya.", "plan": "Free", "plan_label": "Semua paket", "icon": "spark", "title": "Tanya Revisit", "text": "Tanyakan apa saja tentang simpananmu dan dapatkan jawaban beserta simpanan sumbernya. 1 kredit per pertanyaan."},
+    {"shot": "brief", "alt": "Ringkasan pagi di Revisit membacakan simpanan hari ini.", "plan": "Plus", "plan_label": "Plus", "icon": "headphones", "title": "Ringkasan pagi", "text": "Simpanan hari ini, dibacakan dalam beberapa menit. Cocok sambil ngopi, atau di jalan ke kantor."},
+    {"shot": "garden", "alt": "Taman ide Revisit dengan lingkaran yang tumbuh setiap kali sebuah ide kembali.", "plan": "Plus", "plan_label": "Plus", "icon": "leaf", "title": "Taman ide", "text": "Lihat ide mana yang terus kamu datangi lagi. Yang sudah siap tumbuh bisa dijadikan proyek."},
+    {"shot": "trip", "alt": "Mode perjalanan di layar Hari Ini Revisit: kamu menyimpan 4 tempat untuk Lisbon.", "plan": "Pro", "plan_label": "Pro", "icon": "plane", "title": "Mode perjalanan", "text": "Semua tempat yang kamu simpan untuk sebuah kota, di peta dan disusun per hari. Revisit tahu saat kamu sampai di sana."}
+   ]
+  },
+  "devices": {
+   "kicker": "iPhone, iPad, dan Mac",
+   "title": "Perpustakaan yang sama di setiap layar.",
+   "lede": "Revisit dibuat untuk setiap perangkat, dan iCloud menjaga perpustakaanmu tetap selaras di semuanya.",
+   "points": [
+    {"title": "iPad", "text": "Bar samping dengan Hari Ini, perpustakaan, dan tema, plus ruang untuk kartu berdampingan."},
+    {"title": "Hari Ini di bar menu", "text": "Di Mac, kartu hari ini ada di bar menu, cukup sekali klik."},
+    {"title": "⌥⇧Spasi untuk menyimpan", "text": "Tekan Option-Shift-Spasi di mana saja di Mac untuk menyimpan sesuatu. ⌘N berfungsi di dalam app."},
+    {"title": "Sinkron lewat iCloud", "text": "Simpananmu disinkronkan lewat iCloud pribadimu, jadi ada di semua perangkatmu dan aman setelah instal ulang."}
+   ]
+  },
+  "privacy": {
+   "kicker": "Privasi",
+   "title": "Perpustakaanmu milikmu.",
+   "lede": "Yang kamu simpan banyak bercerita tentang dirimu. Revisit menyimpannya di perangkatmu dan di iCloud milikmu, dan tidak meminta apa pun yang tidak diperlukan.",
+   "link": "Baca kebijakan privasi",
+   "points": [
+    {"title": "Tanpa akun, iklan, atau pelacakan", "text": "Tidak ada yang perlu didaftarkan. Revisit tidak punya iklan dan analitik, dan tidak mengikutimu di app atau situs lain."},
+    {"title": "Di perangkatmu dulu", "text": "Perapian, ringkasan, teks di tangkapan layar, dan catatan suara memakai alat Apple di perangkat setiap kali perangkatmu mendukungnya."},
+    {"title": "Hanya yang dibutuhkan fitur", "text": "Saat sebuah fitur butuh AI cloud, hanya teks yang diperlukan yang dikirim lewat relay Revisit ke Gemini milik Google. Relay tidak menyimpan yang kamu kirim."},
+    {"title": "Bawa pergi, atau hapus", "text": "Ekspor semuanya sebagai file kapan saja. Hapus semuanya menghapusnya dari perangkatmu dan iCloud-mu."}
+   ]
+  },
+  "pricing": {
+   "kicker": "Harga",
+   "title": "Gratis dipakai. Paket saat kamu ingin lebih.",
+   "lede": "Menyimpan, merapikan, Hari Ini, pencarian, pengingat, dan widget gratis. Paket menambahkan kredit AI dan alat ekstra.",
+   "billing": "Penagihan",
+   "yearly": "Tahunan",
+   "monthly": "Bulanan",
+   "save": "Hemat 37%",
+   "popular": "Paling populer",
+   "free_per": "Selamanya",
+   "per_year": "/ tahun",
+   "per_month": "/ bulan",
+   "once": "sekali",
+   "billed_yearly": "{monthly} per bulan, ditagih tahunan",
+   "billed_monthly": "Ditagih bulanan",
+   "lifetime_per": "Bayar sekali. Milikmu selamanya dengan Akun Apple.",
+   "trial": "Coba Pro gratis 7 hari, dengan 100 kredit.",
+   "plans": {
+    "free": {"name": "Free", "credits": "10 kredit AI per bulan, plus 50 untuk memulai", "features": ["Simpan dari mana saja", "Hari Ini, pencarian, dan pengingat", "Widget, Layar Terkunci, dan Siri", "Tanya Revisit", "3 ikon app"]},
+    "plus": {"name": "Plus", "credits": "300 kredit AI setiap bulan", "features": ["~Semua yang ada di Free", "Ringkasan pagi: harimu, dibacakan", "Taman ide", "10 ikon app"]},
+    "pro": {"name": "Pro", "credits": "1.500 kredit AI per bulan, sisa kredit terbawa hingga 3.000", "features": ["~Semua yang ada di Plus", "Mode perjalanan: tempat yang kamu simpan di tiap kota", "Ruang bersama hingga 5 orang", "Jawaban lebih panjang dan mendalam di Tanya Revisit", "Akses awal ke fitur baru"]},
+    "lifetime": {"name": "Lifetime", "credits": "1.000 kredit AI per bulan, seumur hidup. Sisa kredit terbawa hingga 2.000", "features": ["~Semua yang ada di Pro, selamanya", "Semua fitur mendatang termasuk", "Tidak ada langganan untuk dikelola"]}
+   },
+   "credits_title": "Yang memakai kredit",
+   "credits_text": "Kredit dipakai untuk Tanya Revisit, Ringkasan pagi, ringkasan mendalam, dan rencana perjalanan. <b>Menyimpan, mengatur, pencarian, pengingat, dan ringkasan yang dibuat di perangkatmu selalu gratis.</b> Di 0 kredit, semua yang lain tetap berfungsi.",
+   "packs": "Butuh lebih? {n250} kredit seharga {pack_250} atau {n1000} seharga {pack_1000}. Paket tidak pernah kedaluwarsa.",
+   "costs": [
+    {"title": "Tanya Revisit", "text": "Satu pertanyaan dan jawabannya", "cost": "1"},
+    {"title": "Ringkasan pagi", "text": "Harimu, dibacakan", "cost": "3"},
+    {"title": "Ringkasan mendalam", "text": "Video, podcast, dan PDF panjang", "cost": "2"},
+    {"title": "Rencana perjalanan", "text": "Rencana harian dari tempat yang kamu simpan", "cost": "5"}
+   ],
+   "fine": "Harga dalam dolar AS. App Store menampilkan harga untuk negaramu dan mengurus penagihan. Langganan diperpanjang otomatis sampai kamu membatalkannya di Pengaturan. <a href=\"{terms}\">Ketentuan penggunaan</a>."
+  },
+  "faq": {
+   "title": "Pertanyaan",
+   "lede": "Ada yang lain? Lihat <a href=\"{support}\">Dukungan</a> atau kirimi kami pesan.",
+   "items": [
+    {"q": "Kapan saya bisa mendapatkan Revisit?", "a": "Revisit masih dikembangkan dan belum ada di App Store. <a href=\"{beta}\">Tinggalkan emailmu</a> dan kami akan menulis sekali saat kamu bisa mendapatkannya."},
+    {"q": "Apakah Revisit benar-benar gratis?", "a": "Ya. Menyimpan, merapikan, Hari Ini, pencarian, pengingat, widget, dan sinkronisasi gratis, tanpa batas jumlah simpanan. Paket Free juga mendapat 10 kredit AI per bulan. Plus, Pro, dan Lifetime menambahkan lebih banyak kredit dan alat."},
+    {"q": "Apakah saya perlu akun?", "a": "Tidak. Revisit langsung berfungsi begitu dibuka. Perpustakaanmu disinkronkan lewat akun iCloud yang sudah ada di perangkatmu."},
+    {"q": "Di mana perpustakaan saya disimpan?", "a": "Di perangkatmu dan di iCloud pribadimu, yang tidak bisa kami baca. Lihat <a href=\"{privacy}\">kebijakan privasi</a> untuk detailnya."},
+    {"q": "Bagaimana Revisit memutuskan kapan sesuatu kembali?", "a": "Saat kamu menyimpan sesuatu, Revisit memilih hari berdasarkan jenisnya dan apa pun yang kamu tulis: artikel dalam beberapa hari, restoran sebelum akhir pekan, ide hadiah tepat waktu untuk memesannya, ide sekitar seminggu lagi. Setiap kali kamu menyimpan sebuah kartu, kunjungan berikutnya makin jauh."},
+    {"q": "Apa itu kredit AI?", "a": "Kredit dipakai untuk beberapa fitur AI, baik yang berjalan di perangkatmu maupun di cloud: 1 untuk pertanyaan ke Tanya Revisit, 2 untuk ringkasan mendalam, 3 untuk Ringkasan pagi, dan 5 untuk rencana perjalanan. Menyimpan, merapikan, pencarian, pengingat, dan ringkasan singkat tidak pernah memakai kredit."},
+    {"q": "Revisit berjalan di perangkat apa saja?", "a": "iPhone dan iPad dengan iOS 17 atau lebih baru, dan Mac dengan macOS 14 atau lebih baru. Fitur yang memakai Apple Intelligence di perangkat butuh perangkat yang mendukungnya; di perangkat lain, Revisit memakai relay-nya."},
+    {"q": "Bisakah saya membawa bookmark lama?", "a": "Bisa. Impor file bookmark dari browsermu, ekspor dari Pocket atau Raindrop, atau tangkapan layar terbarumu. Revisit mengembalikannya sedikit demi sedikit, dengan kecepatan yang kamu pilih."},
+    {"q": "Revisit tersedia dalam bahasa apa saja?", "a": "Revisit tersedia dalam 20 bahasa, sama dengan situs web ini."}
+   ]
+  },
+  "beta": {
+   "title": "Jadilah yang pertama mencobanya.",
+   "lede": "Revisit akan hadir di App Store. Tinggalkan emailmu dan kami akan menulis sekali, saat kamu bisa mendapatkannya. Tidak lebih.",
+   "email": "Emailmu",
+   "placeholder": "kamu@contoh.com",
+   "button": "Kabari saya",
+   "note": "Apa yang pertama akan kamu simpan? (opsional)",
+   "sending": "Mengirim…",
+   "fail": "Gagal terkirim. Periksa koneksimu dan coba lagi.",
+   "local": "Formulir ini berfungsi setelah situs online.",
+   "fine": "Kami memakai emailmu hanya untuk memberi tahu peluncuran Revisit. Lihat <a href=\"{privacy}\">kebijakan privasi</a>.",
+   "done_title": "Kamu sudah terdaftar.",
+   "done_text": "Kami akan menulis saat Revisit siap untukmu. Terima kasih."
+  }
+ },
+ "support": {
+  "title": "Ada yang bisa kami bantu?",
+  "lede": "Jawaban untuk pertanyaan paling umum tentang menyimpan, Hari Ini, sinkronisasi, dan paket. Kalau pertanyaanmu tidak ada, kirimi kami pesan di bawah.",
+  "topics": "Topik",
+  "fixes": [
+   {"q": "Revisit tidak ada di lembar berbagi", "steps": ["Buka Revisit sekali setelah menginstalnya.", "Di app mana pun, ketuk Bagikan, gulir baris app sampai ujung, lalu ketuk <b>Lainnya</b>.", "Cari <b>Revisit</b> dan nyalakan. Kamu bisa menyeretnya ke depan baris."]},
+   {"q": "Sesuatu dirapikan ke tempat yang salah", "steps": ["Buka simpanannya dan ketuk tujuannya (Baca, Coba, Beli, Ide, atau Referensi) untuk mengubahnya.", "Di kartu Hari Ini yang bertanya “Sudah benar?”, ketuk tujuan yang tepat.", "Revisit mengingatnya dan merapikan hal serupa dengan cara yang sama lain kali."]},
+   {"q": "Simpanan tidak kembali di Hari Ini", "steps": ["Simpanan baru kembali pada hari yang dipilih Revisit, jadi Hari Ini bisa sepi selama beberapa hari pertama.", "Di Revisit, buka <b>Pengaturan</b> untuk memilih <b>Waktu harian</b> dan berapa <b>Kartu per hari</b> yang kamu mau (3 sampai 5).", "Simpanan impor kembali sesuai <b>Kecepatan item impor</b> yang kamu pilih. Ubah di Pengaturan."]},
+   {"q": "Saya tidak menerima notifikasi harian", "steps": ["Di Revisit, buka <b>Pengaturan</b> dan nyalakan <b>Pengingat harian</b>.", "Di app Pengaturan, buka <b>Notifikasi → Revisit</b> dan izinkan notifikasi.", "Notifikasi hanya datang saat ada yang jatuh tempo, dan mode Fokus bisa menahannya."]},
+   {"q": "Perpustakaan saya tidak ada di perangkat lain", "steps": ["Masuk ke iCloud dengan Akun Apple yang sama di kedua perangkat.", "Di app Pengaturan, ketuk namamu, lalu <b>iCloud</b>, dan pastikan Revisit boleh memakai iCloud.", "Buka Revisit di setiap perangkat. Kalau iCloud penuh, Revisit memberi tahu di Pengaturan, dan simpanan baru tetap di perangkat itu sampai ada ruang."]},
+   {"q": "Catatan suara atau pencarian suara tidak berfungsi", "steps": ["Di app Pengaturan, buka <b>Privasi & Keamanan</b> dan izinkan <b>Mikrofon</b> dan <b>Pengenalan Ucapan</b> untuk Revisit.", "Suara diubah menjadi teks di perangkatmu. Kalau bahasamu belum didukung di perangkatmu, rekamannya tetap tersimpan."]},
+   {"q": "Widget dan Layar Terkunci", "steps": ["Untuk menambahkan widget, sentuh dan tahan Layar Utama, ketuk <b>Edit</b>, lalu <b>Tambah Widget</b>, dan cari Revisit.", "Untuk menampilkan Hari Ini di Layar Terkunci, ketuk <b>Tampilkan hari ini di Layar Terkunci</b> di Hari Ini. Aktivitas Langsung harus menyala untuk Revisit di app Pengaturan.", "Kontrol untuk Simpan cepat, Catatan suara, Simpan papan klip, dan Kartu berikutnya ada di galeri Pusat Kontrol."]},
+   {"q": "Kredit AI saya habis", "steps": ["Menyimpan, merapikan, pencarian, dan pengingat tetap berfungsi di 0 kredit.", "Kredit paket terisi ulang setiap bulan. Free menambahkan 10 per bulan.", "Di <b>Pengaturan</b>, kamu bisa membeli paket kredit. Paket tidak pernah kedaluwarsa."]},
+   {"q": "Saya sudah membeli paket, tapi tidak muncul", "steps": ["Di Revisit, buka <b>Pengaturan</b> dan ketuk <b>Pulihkan pembelian</b>.", "Pastikan kamu masuk ke App Store dengan Akun Apple yang dipakai untuk membeli."]},
+   {"q": "Bagaimana cara membatalkan langganan?", "steps": ["Buka app Pengaturan, ketuk namamu, lalu <b>Langganan</b>, dan pilih Revisit.", "Batalkan setidaknya 24 jam sebelum tanggal perpanjangan agar tidak ditagih untuk periode berikutnya. Paketmu tetap aktif sampai akhir periode yang sudah dibayar.", "Pengembalian dana diurus oleh Apple di reportaproblem.apple.com."]},
+   {"q": "Bagaimana cara mengekspor atau menghapus perpustakaan?", "steps": ["Di Revisit, buka <b>Pengaturan</b> dan ketuk <b>Ekspor semuanya</b> untuk menyimpan perpustakaanmu sebagai file.", "<b>Hapus semuanya</b> menghapus semua simpananmu dari perangkat ini dan iCloud-mu. Ini tidak bisa dibatalkan, jadi ekspor dulu kalau kamu ingin salinannya."]}
+  ],
+  "form": {
+   "title": "Kirimi kami pesan",
+   "lede": "Pertanyaan, bug, ide, atau sesuatu yang kamu harap bisa dilakukan Revisit. Kami membaca setiap pesan. Di app, kamu juga bisa memakai <b>Pengaturan → Kirim masukan</b>.",
+   "message": "Apa yang ingin kamu sampaikan?",
+   "reply": "Email untuk balasan (opsional)",
+   "button": "Kirim",
+   "sending": "Mengirim…",
+   "fail": "Gagal terkirim. Periksa koneksimu dan coba lagi.",
+   "local": "Formulir ini berfungsi setelah situs online.",
+   "fine": "Pesan dan emailmu dikirim ke relay Revisit dan disimpan hingga setahun. Lihat <a href=\"{privacy}\">kebijakan privasi</a>.",
+   "done_title": "Terima kasih. Pesanmu sudah sampai.",
+   "done_text": "Kalau kamu meninggalkan email, kami akan membalas ke sana."
+  },
+  "more_faq": "Pertanyaan",
+  "more_privacy": "Kebijakan privasi",
+  "more_terms": "Ketentuan penggunaan"
+ },
+ "privacy": {
+  "title": "Kebijakan privasi",
+  "lede": "Versi singkatnya: perpustakaanmu ada di perangkatmu dan di iCloud milikmu. Tanpa akun, tanpa iklan, tanpa pelacakan.",
+  "summary": [
+   "Yang kamu simpan tetap di perangkatmu dan di iCloud pribadimu, yang tidak bisa kami baca.",
+   "Saat sebuah fitur butuh AI cloud, hanya teks yang diperlukan yang dikirim, lewat relay kami, ke Gemini milik Google. Relay tidak menyimpannya.",
+   "Tanpa akun, tanpa iklan, tanpa analitik, dan tanpa pelacakan, di app maupun di situs web ini."
+  ],
+  "sections": [
+   {"h": "Siapa kami", "p": ["Revisit dibuat oleh Dante D’Abramo, pengembang independen (“kami”). Kebijakan ini mencakup app Revisit untuk iPhone, iPad, dan Mac, widget dan ekstensi berbaginya, layanan relay yang dipakai app, dan situs web ini. Untuk menghubungi kami, gunakan formulir di <a href=\"{support}\">halaman dukungan</a> atau <b>Pengaturan → Kirim masukan</b> di app."]},
+   {"h": "Pendekatan kami", "p": ["Revisit dibuat untuk berfungsi tanpa akun. Yang kamu simpan disimpan di perangkatmu dan, jika kamu memakai iCloud, di penyimpanan iCloud pribadimu. Kami tidak punya salinan perpustakaanmu dan tidak bisa membacanya. Beberapa fitur butuh bantuan AI cloud; untuk itu, Revisit hanya mengirim teks yang dibutuhkan fitur tersebut, seperti dijelaskan di bawah."]},
+   {"h": "Yang disimpan Revisit di perangkatmu", "p": ["Agar bisa bekerja, Revisit menyimpan:"], "ul": ["Yang kamu simpan: tautan, catatan, foto, tangkapan layar, catatan suara beserta transkripnya, tempat, dan pikiran yang kamu tambahkan.", "Yang disimpulkan Revisit tentang setiap simpanan: tujuannya, tag, ringkasan, salinan halaman yang mudah dibaca, detail tempat, dan kapan ia kembali.", "Apa yang kamu lakukan dengan setiap kartu, misalnya kapan kamu menyimpan, menunda, menyelesaikan, atau melepasnya.", "Pengaturanmu, nama tema, pilihan ikon app, paket, dan saldo kredit AI."], "p2": ["Di perangkatmu, informasi ini hanya dibagikan dengan widget, Aktivitas Langsung, ekstensi berbagi, serta tindakan Siri dan Pintasan milik Revisit sendiri."]},
+   {"h": "Sinkronisasi iCloud", "p": ["Jika kamu masuk ke iCloud, Revisit menyinkronkan perpustakaanmu lewat iCloud milik Apple, di basis data pribadimu, agar ada di perangkatmu yang lain dan kembali setelah instal ulang. Apple menyimpannya di bawah kebijakan privasinya sendiri; kami tidak bisa melihatnya.", "Jika kamu berbagi ruang dengan seseorang (Pro), simpanan di ruang itu disimpan di iCloud-mu dan dibagikan, lewat berbagi iCloud milik Apple, hanya dengan orang yang kamu undang.", "Untuk menghentikan sinkronisasi, matikan iCloud untuk Revisit di app Pengaturan."]},
+   {"h": "Kecerdasan di perangkat", "p": ["Revisit mengutamakan alat Apple di perangkat. Jika perangkatmu mendukung Apple Intelligence, perapian, ringkasan singkat, Tanya Revisit, Ringkasan pagi, dan rencana perjalanan bisa berjalan sepenuhnya di perangkatmu. Pengenalan teks di tangkapan layar dan pengubahan suara menjadi teks juga berjalan di perangkatmu."]},
+   {"h": "AI cloud (Google Gemini)", "p": ["Saat sebuah fitur tidak bisa berjalan di perangkatmu, atau butuh lebih dari yang bisa dilakukan perangkatmu, Revisit mengirim teks yang diperlukan ke layanan Gemini milik Google lewat relay kami. Tergantung fiturnya, itu bisa berupa:"], "ul": ["Untuk merapikan simpanan: teks atau judul dan tautannya (hingga 2.000 karakter), tanggal hari ini, dan jenis hal yang kamu bilang biasa kamu simpan.", "Untuk merapikan tautan atau tangkapan layar impor: judul dan tautannya, atau gambar tangkapan layar yang kamu pilih untuk dibawa masuk.", "Tanya Revisit: pertanyaanmu dan cuplikan singkat dari simpanan yang cocok.", "Ringkasan mendalam: teks halaman, atau tautan ke video.", "Ringkasan pagi: judul dan catatan singkat kartu hari ini.", "Membacakan dengan suara alami: teks ringkasan atau jawaban yang dibacakan.", "Rencana perjalanan: kotanya serta nama dan catatan tempat yang kamu simpan di sana."], "p2": ["Relay meneruskan permintaan ke Google dan mengirim jawabannya kembali kepadamu. Google memprosesnya berdasarkan <a href=\"https://ai.google.dev/gemini-api/terms\">ketentuan Gemini API</a>, yang mungkin mengizinkan Google menyimpannya untuk waktu terbatas. Kami tidak memakai kontenmu untuk iklan, dan kami tidak menjualnya."]},
+   {"h": "Relay kami dan kredit AI", "p": ["Relay adalah layanan kecil yang kami jalankan di Cloudflare. Relay tidak menyimpan teks yang kamu kirim, dan kami tidak menyimpan log permintaan. Untuk menghitung kredit AI tanpa akun, relay menyimpan saldo kredit, paket, dan catatan pembelianmu, serta jumlah permintaan hari ini, bersama kode anonim yang dibuat dari tanda terima app Apple. Kode itu tidak bisa dilacak ke nama atau Akun Apple-mu.", "Agar permintaan yang diulang tidak pernah ditagih dua kali, relay juga menyimpan jawaban untuk 60 permintaan AI terakhirmu bersama kode anonim itu, dan menggantinya saat ada yang baru.", "Seperti layanan web mana pun, Cloudflare melihat alamat IP perangkatmu saat app terhubung. Relay memakainya hanya untuk batas jangka pendek jumlah permintaan dari satu alamat, dan tidak menyimpannya."]},
+   {"h": "Tautan dan halaman web", "p": ["Saat kamu menyimpan tautan, Revisit memuat halaman dari situs yang kamu simpan, seperti browser, untuk menampilkan pratinjau dan menyimpan salinan yang mudah dibaca. Sesekali Revisit memeriksa apakah halaman itu masih ada. Situs-situs itu menangani kunjungan berdasarkan kebijakan mereka sendiri."]},
+   {"h": "Izin", "p": ["Revisit meminta akses hanya saat kamu memakai fitur yang membutuhkannya, dan kamu bisa berubah pikiran di app Pengaturan kapan saja:"], "ul": ["<b>Foto</b>, untuk membawa masuk tangkapan layar terbarumu.", "<b>Mikrofon dan Pengenalan Ucapan</b>, untuk catatan suara, pencarian suara, dan bertanya dengan suara. Suaramu diubah menjadi teks di perangkatmu.", "<b>Notifikasi</b>, untuk notifikasi harian dan pengingat pintar yang kamu nyalakan.", "<b>Lokasi</b>, untuk pengingat di dekat tempat yang kamu simpan dan untuk Mode perjalanan. Lokasimu tetap di perangkatmu.", "<b>Kontak</b>, untuk membaca ulang tahun bagi pengingat hadiah. Kontakmu tidak pernah meninggalkan perangkatmu."]},
+   {"h": "Pembelian", "p": ["Paket dan paket kredit dijual lewat App Store milik Apple. Apple memproses pembayaranmu; kami tidak pernah melihat nama, email, atau kartumu. Untuk membuka paketmu dan menjaga saldo kreditmu, app mengirim catatan pembelian bertanda tangan Apple ke relay, yang memeriksanya ke Apple."]},
+   {"h": "Masukan dan situs web ini", "p": ["Jika kamu mengirimi kami pesan dari app atau dari <a href=\"{support}\">halaman dukungan</a>, atau mendaftar untuk diberi tahu saat Revisit tersedia, kami menerima yang kamu tulis dan email yang kamu masukkan, jika ada. Pesan dari app juga menyertakan versi app, model perangkat, dan versi sistem. Semuanya disimpan di relay kami hingga setahun dan hanya dipakai untuk membalas dan memperbaiki Revisit.", "Situs web ini tidak memakai cookie, analitik, atau pelacakan. Situs ini mengingat bahasa yang kamu pilih di penyimpanan browsermu, di perangkatmu. Halaman disajikan oleh GitHub Pages, yang, seperti host mana pun, melihat alamat IP-mu."]},
+   {"h": "Yang tidak kami lakukan", "p": ["Revisit tidak punya iklan, dan tidak memakai alat analitik, pelacakan, atau pelaporan kerusakan pihak ketiga. Kami tidak menjual atau menyewakan informasimu, dan kami tidak melacakmu di app atau situs web perusahaan lain."]},
+   {"h": "Pilihanmu", "p": ["Kamu bisa mengedit atau menghapus simpanan apa pun di app, mematikan izin di app Pengaturan, dan menghentikan sinkronisasi iCloud kapan saja. <b>Pengaturan → Ekspor semuanya</b> memberimu salinan perpustakaanmu. <b>Pengaturan → Hapus semuanya</b> menghapusnya dari perangkatmu dan iCloud-mu. Menghapus app menghapus datanya dari perangkat itu. Untuk menanyakan apa pun yang kami simpan, seperti pesan yang kamu kirim, gunakan formulir di <a href=\"{support}\">halaman dukungan</a>."]},
+   {"h": "Anak-anak", "p": ["Revisit tidak dibuat untuk anak di bawah 13 tahun dan tidak dengan sengaja mengumpulkan informasi dari mereka."]},
+   {"h": "Perubahan kebijakan ini", "p": ["Jika Revisit mengubah cara menangani informasi, kami akan memperbarui kebijakan ini dan tanggal di bagian atas halaman ini. Perubahan penting juga akan disebutkan di catatan rilis app."]}
+  ]
+ },
+ "terms": {
+  "title": "Ketentuan penggunaan",
+  "lede": "Perjanjian antara kamu dan Revisit, ditulis agar mudah dibaca.",
+  "sections": [
+   {"h": "Menggunakan Revisit", "p": ["Ketentuan ini mencakup app Revisit, paket dan kredit AI-nya, serta situs web ini. Dengan menggunakan Revisit, kamu menyetujuinya. Jika tidak setuju, mohon jangan gunakan. Penggunaan app juga diatur oleh Perjanjian Lisensi Pengguna Akhir Aplikasi Berlisensi dari Apple. Jika ada yang bertentangan dengannya, ketentuan ini berlaku sejauh diizinkan hukum."]},
+   {"h": "Kontenmu", "p": ["Yang kamu simpan tetap milikmu. Kamu tidak memberi kami hak apa pun atasnya, kecuali bahwa Revisit boleh memprosesnya untuk menjalankan fitur yang kamu pakai, seperti dijelaskan di <a href=\"{privacy}\">kebijakan privasi</a>. Simpan hanya hal yang berhak kamu simpan, dan simpan salinanmu sendiri untuk apa pun yang penting: Revisit bukan layanan cadangan."]},
+   {"h": "Fitur AI", "p": ["Perapian, tag, ringkasan, jawaban, ringkasan pagi, dan rencana perjalanan dibuat otomatis, di perangkatmu atau oleh AI cloud. Hasilnya bisa tidak lengkap atau salah. Periksa apa pun yang penting, seperti jam buka, harga, tanggal, atau fakta, sebelum mengandalkannya. Revisit bukan sumber nasihat medis, hukum, keuangan, atau profesional lainnya."]},
+   {"h": "Paket dan langganan", "p": ["Revisit gratis dipakai. Plus dan Pro adalah langganan opsional yang diperpanjang otomatis, ditagih bulanan atau tahunan ke Akun Apple-mu dengan harga yang ditampilkan di App Store sebelum kamu mengonfirmasi. Langganan diperpanjang otomatis kecuali kamu membatalkannya setidaknya 24 jam sebelum periode berjalan berakhir, dan akunmu ditagih untuk perpanjangan dalam 24 jam sebelum periode berakhir. Kelola atau batalkan di pengaturan Akun Apple-mu. Jika ada uji coba gratis, sisa yang belum terpakai berakhir saat kamu membeli langganan.", "Lifetime adalah pembelian sekali bayar yang membuka fitur Pro selama Revisit ditawarkan, di Akun Apple yang dipakai untuk membelinya. Pembayaran, pengembalian dana, dan tip diurus oleh Apple berdasarkan ketentuannya."]},
+   {"h": "Kredit AI", "p": ["Beberapa fitur memakai kredit AI. Paket mencakup jatah bulanan yang terisi ulang sesuai jadwal yang ditampilkan di app; beberapa paket membiarkan sisa kredit terbawa hingga batas tertentu. Paket kredit adalah pembelian sekali bayar dan tidak kedaluwarsa. Kredit tidak bernilai uang, tidak bisa dipindahkan, dan hanya dipakai di Revisit. Jika permintaan AI cloud gagal, kamu tidak ditagih. Kami bisa menetapkan batas harian yang wajar agar layanan tetap berjalan untuk semua orang."]},
+   {"h": "Ruang bersama", "p": ["Jika kamu berbagi ruang, semua orang yang kamu undang bisa melihat dan menambahkan simpanan di dalamnya. Undang hanya orang yang kamu percaya, dan jangan bagikan hal yang tidak berhak kamu bagikan. Pemilik ruang bisa mengeluarkan orang atau menghapus ruang."]},
+   {"h": "Penggunaan yang diperbolehkan", "p": ["Jangan gunakan Revisit untuk hal yang melanggar hukum, jangan mencoba mengakali batas atau sistem kreditnya, dan jangan menyalin, mengubah, merekayasa balik, atau mengganggu app atau relay, kecuali jika diizinkan hukum."]},
+   {"h": "Akses awal dan perubahan", "p": ["Revisit masih dalam pengembangan. Versi uji dan versi awal bisa mengandung bug atau kehilangan data. Kami bisa mengubah, menambah, atau menghapus fitur, serta mengubah atau menghentikan bagian mana pun dari Revisit, kapan saja. Mendaftar untuk akses awal tidak menjamin tempat."]},
+   {"h": "Kepemilikan", "p": ["Revisit, nama, logo, desain, dan perangkat lunaknya milik Dante D’Abramo dan dilindungi hak cipta serta hukum lainnya. Menggunakan app tidak memberimu kepemilikan atas semua itu."]},
+   {"h": "Layanan pihak ketiga", "p": ["Beberapa fitur bergantung pada layanan dari Apple (iCloud, Apple Intelligence, notifikasi, widget, Siri, dan App Store), Google (Gemini), dan Cloudflare (relay). Ketersediaan dan ketentuannya ditentukan oleh perusahaan-perusahaan tersebut dan bisa berubah, yang dapat memengaruhi cara kerja fitur-fitur itu."]},
+   {"h": "Penafian dan tanggung jawab", "p": ["Revisit disediakan “sebagaimana adanya”, tanpa janji bahwa ia akan berjalan tanpa gangguan, bebas kesalahan, atau cocok untuk tujuan tertentu. Sejauh diizinkan hukum, Dante D’Abramo tidak bertanggung jawab atas kerugian tidak langsung, insidental, atau konsekuensial, atau atas data yang hilang, akibat penggunaan Revisit. Tidak ada dalam ketentuan ini yang membatasi hakmu berdasarkan hukum perlindungan konsumen yang tidak dapat dikesampingkan."]},
+   {"h": "Perubahan dan kontak", "p": ["Kami bisa memperbarui ketentuan ini dari waktu ke waktu. Jika begitu, tanggal di bagian atas halaman ini berubah, dan terus menggunakan Revisit berarti kamu menerima ketentuan baru. Ada pertanyaan? Kunjungi <a href=\"{support}\">halaman dukungan</a>."]}
+  ]
+ },
+ "notfound": {
+  "title": "Halaman ini tidak kembali.",
+  "text": "Tautannya mungkin sudah lama, atau halamannya sudah pindah.",
+  "home": "Ke Revisit"
+ }
+}
