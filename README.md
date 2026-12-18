@@ -143,11 +143,11 @@ The scratch copy added a launch argument that loads demo content and opens a giv
 | --- | --- | --- |
 | `today.webp` | Today, with a card's reason and its buttons (hero) | all 20 |
 | `library.webp` | Library by intent | all 20 |
-| `themes.webp` | Library themes (Lisbon trip, Gifts for Sam) | all except Russian |
+| `themes.webp` | Library themes (Lisbon trip, Gifts for Sam) | all 20 |
 | `item.webp` | A saved article | all 20 |
 | `capture.webp` | Quick capture with a note being typed | all 20 |
 | `recap.webp` | The Sunday recap | all 20 |
-| `brief.webp` | Morning brief | English, German, Spanish (both), Italian, Polish, Indonesian (and others where the on-device model answered in the right language; see below) |
+| `brief.webp` | Morning brief | English, German, Spanish (both), Italian, Polish, Indonesian, Hindi, Arabic, Japanese |
 | `search.webp` | Search for "gift" | English |
 | `ask.webp` | Ask Revisit | English |
 | `garden.webp` | Idea garden | English |
@@ -159,6 +159,19 @@ Pages in other languages fall back to the English file for the screens in the la
 - **Search, Idea garden and Trip mode.** These screens show strings that aren't translated in the app yet, such as "Has a thought", "Close in meaning", "Came back 4 time", "You're in Lissabon" and "Near you".
 - **Ask Revisit.** The on-device answer included raw item IDs.
 - **iPad.** The sidebar and "Coming up" row show more demo items and tags than were translated.
-- **Morning brief.** In some languages the on-device model wrote its opening line in English.
+- **Morning brief.** In French, Portuguese, Dutch, Swedish, Turkish, Russian, Korean and Chinese, the on-device model wrote the brief's opening line in English (and once printed `(itemIds)`). Those pages use the English shot.
 
 The deck photos and demo images are public-domain (CC0) photos found through Openverse and Wikimedia Commons.
+
+## Found in the app
+
+These turned up while taking the screenshots. The app wasn't changed. Most are worth fixing before launch:
+
+- **Raw inflection markup.** Idea garden and Trip mode showed `^[4 place](inflect: true)` instead of "4 places". The string is passed through as plain text, not through `AttributedString(localized:)`. The scratch copy patched this only for the screenshots.
+- **Missing translations.** Some strings show in English in every other language, for example:
+  - Search: "Has a thought" and "Close in meaning"
+  - Idea garden: "Came back 4 time", which also loses its plural
+  - Trip mode: "You're in Lissabon", "Trip mode shows the places you saved nearby", "Near you" and "You saved 4 place here"
+- **Ask Revisit (on device).** In German, the answer included the raw item IDs it cited, such as `[FBC0C03D-…]`.
+- **Morning brief (on device).** In several languages the opening line came out in English, and once (Portuguese) as `(itemIds):..`.
+- **Themes with non-Latin tags.** This one is unconfirmed and may come from the demo data. A pinned theme whose tag was in Cyrillic, Devanagari, Arabic, Japanese, Korean or Chinese script didn't appear in Library → Themes, while the same theme with a Latin-script tag did.
