@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dantedabramo.github.io/revisit-app/sitemap.xml
