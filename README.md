@@ -4,19 +4,22 @@ The marketing site for Revisit, the read-it-later and idea app for iPhone, iPad 
 
 The home page runs like a morning in the app:
 
-- **Hero.** The headline and a real Today screen.
-- **How it works.** Three steps.
+- **Hero.** A big headline over a lit-up Today screen, with things people save (a photo, a place, a voice note, an idea) floating around it. As you scroll they're pulled into the phone; with a mouse, the phone turns toward the pointer.
+- **How it works.** A pinned scroll story: the phone stays put while one article is saved from the share sheet, gets sorted, waits (2 days, then a week, then 3 weeks, from the app's resurfacing ladder) and comes back on Today.
 - **Save.** Capture from any app.
-- **Today.** A deck you can actually swipe, with Keep, Snooze, Let go and Do it.
+- **Today.** A deck you can actually swipe, with Keep, Snooze, Let go and Do it. Cards follow your finger, tilt up to 12° like the app's, fly off at the speed you throw them, or spring back.
 - **Sorted for you.** Intents and when things come back.
-- **Search and every save.** What a saved item looks like.
-- **Everywhere.** Widgets, Lock Screen, Dynamic Island, Control Center and Siri.
-- **The Sunday recap.**
+- **Search.** A search box that works: type, or tap a sample query, and it shows best matches and saves that are close in meaning.
+- **Every save.** What a saved item looks like.
+- **Everywhere.** A Lock Screen you can use: the Live Activity's Keep, Snooze and Let go work, the Dynamic Island opens when you tap it, and the clock shows your time. Then widgets, Control Center and Siri.
+- **The Sunday recap.** The five recap screens play like stories, with your week's numbers counting up. Tap to go forward or back; Pause stops it.
 - **Plus and Pro tools.** Ask Revisit, Morning brief, Idea garden and Trip mode.
-- **Devices.** iPad and Mac.
+- **Devices.** A Mac, iPad and iPhone lineup. The Mac shows the menu bar's Today panel.
 - **Privacy.**
-- **Pricing.** With a yearly/monthly switch.
+- **Pricing.** A yearly/monthly switch, and an estimator: move the sliders for questions, briefs, deep summaries and trip plans, and it adds up the credits and names the plan that covers them.
 - **FAQ and early access.** Followed by the early-access sign-up.
+
+The demo screens in the story, search, Lock Screen, recap and Mac are drawn in HTML, not screenshots, so they're in every language and never show an empty frame. With reduced motion turned on, nothing moves: the story still changes step as you scroll, the recap waits for a tap, and the search shows its results straight away.
 
 The design comes from the app's design handoff: paper `#F2F2EF`, ink `#111`, and the lime marker `#E2F24A`, used like a highlighter. The icon is the Marker app icon.
 
@@ -28,7 +31,7 @@ Every page is generated. Don't edit the `.html` files by hand. Change the text o
 python3 tools/build.py
 ```
 
-It needs nothing but Python 3. It writes 4 pages × 20 languages, `404.html`, `sitemap.xml` and `robots.txt`, and it stops with an error if a translation is missing a key, a `{placeholder}` or an HTML tag.
+It needs nothing but Python 3. It writes 4 pages × 20 languages, `404.html`, `sitemap.xml` and `robots.txt`, and it stops with an error if a translation is missing a key, a `{placeholder}` or an HTML tag. `python3 tools/build.py --force` builds anyway, with English standing in for missing strings, which helps while a new string waits for its translations.
 
 To preview, serve the folder and open http://localhost:8000:
 
@@ -57,7 +60,9 @@ All settings are at the top of `tools/build.py`. Rebuild after changing them.
 
 The early-access sign-up and the support form post to the app's relay, `POST /feedback` (`Relay/worker.js`). Each post is form-encoded with `message`, `reply` (the email) and `app` (`website · beta · <lang>` or `website · support · <lang>`), and the relay keeps it in KV for a year.
 
-The relay doesn't send CORS headers, so the page posts with `mode: 'no-cors'`. It can't read the reply, so the form shows "sent" when the request goes out, and shows an error only when the network fails. If you add `Access-Control-Allow-Origin` for the site's address to `/feedback`, the form can check the reply properly.
+The forms first post with CORS and read the relay's answer, so a refusal (no message, too many notes) shows an error. This works once the relay sends `Access-Control-Allow-Origin` for `https://dantedabramo.github.io` on `/feedback`; for posts from the site's script it answers with JSON (`{"ok":true}`) instead of its thank-you page.
+
+When the relay doesn't allow the site yet, the browser still delivers the post but hides the answer. The form doesn't post again, since that would make a duplicate. It loads the relay's front page in `no-cors` mode instead: if the relay can be reached, the note got there too and the form shows "sent", as it always did. If the device is offline, the form shows the error.
 
 ## Languages
 
@@ -105,7 +110,7 @@ The relay doesn't send CORS headers, so the page posts with `mode: 'no-cors'`. I
 | `sitemap.xml`, `robots.txt` | Generated |
 | `assets/css/site.css` | All styles |
 | `assets/js/core.js` | Every page: the bar, the phone menu, languages, forms and reveals |
-| `assets/js/home.js` | The swipeable Today deck and the price switch |
+| `assets/js/home.js` | The home page's motion and demos: hero, scroll story, deck, search, Lock Screen, recap, price switch and credit estimator |
 | `assets/js/doc.js` | Support and legal pages: jumping to a section |
 | `assets/img/shots/<lang>/` | Real app screenshots (WebP). A language without its own file uses `en/` |
 | `assets/img/deck/` | Photos on the demo deck cards |
@@ -146,17 +151,15 @@ The scratch copy added a launch argument that loads demo content and opens a giv
 | `themes.webp` | Library themes (Lisbon trip, Gifts for Sam) | all 20 |
 | `item.webp` | A saved article | all 20 |
 | `capture.webp` | Quick capture with a note being typed | all 20 |
-| `recap.webp` | The Sunday recap | all 20 |
 | `brief.webp` | Morning brief | English, German, Spanish (both), Italian, Polish, Indonesian, Hindi, Arabic, Japanese |
-| `search.webp` | Search for "gift" | English |
 | `ask.webp` | Ask Revisit | English |
 | `garden.webp` | Idea garden | English |
 | `trip.webp` | Trip mode | English |
 | `ipad.webp` | Today on iPad | English |
 
-Pages in other languages fall back to the English file for the screens in the last rows. The reasons:
+Search and the Sunday recap aren't screenshots any more: the home page draws them in HTML, in every language. Pages in other languages fall back to the English file for the screens in the last rows. The reasons:
 
-- **Search, Idea garden and Trip mode.** These screens show strings that aren't translated in the app yet, such as "Has a thought", "Close in meaning", "Came back 4 time", "You're in Lissabon" and "Near you".
+- **Idea garden and Trip mode.** These screens show strings that aren't translated in the app yet, such as "Came back 4 time", "You're in Lissabon" and "Near you".
 - **Ask Revisit.** The on-device answer included raw item IDs.
 - **iPad.** The sidebar and "Coming up" row show more demo items and tags than were translated.
 - **Morning brief.** In French, Portuguese, Dutch, Swedish, Turkish, Russian, Korean and Chinese, the on-device model wrote the brief's opening line in English (and once printed `(itemIds)`). Those pages use the English shot.

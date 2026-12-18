@@ -11,6 +11,7 @@ the JSON and rebuild.
 """
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -89,7 +90,31 @@ THOUSANDS = {'en': ',', 'fr-CA': '\u202f', 'fr': '\u202f', 'es': '.', 'es-419': 
 
 # Screens taken from the app. A language without its own copy of a screen uses
 # the English one, so a missing file never breaks a page.
-SHOTS = ['today', 'capture', 'library', 'themes', 'search', 'item', 'recap', 'ask', 'brief', 'garden', 'trip']
+# Dates shown inside the demos: the recap's week, the Lock Screen's date and the Mac's menu bar clock.
+DATES = {
+    'en': ('Dec 11', 'Dec 17', 'Friday, December 18', 'Fri 9:41 AM'),
+    'fr-CA': ('11 déc.', '17 déc.', 'vendredi 18 décembre', 'ven. 09 h 41'),
+    'fr': ('11 déc.', '17 déc.', 'vendredi 18 décembre', 'ven. 09:41'),
+    'es': ('11 dic', '17 dic', 'viernes, 18 de diciembre', 'vie 9:41'),
+    'es-419': ('11 dic', '17 dic', 'viernes, 18 de diciembre', 'vie 9:41 a.m.'),
+    'pt-BR': ('11 de dez.', '17 de dez.', 'sexta-feira, 18 de dezembro', 'sex. 09:41'),
+    'de': ('11. Dez.', '17. Dez.', 'Freitag, 18. Dezember', 'Fr. 09:41'),
+    'it': ('11 dic', '17 dic', 'venerdì 18 dicembre', 'ven 09:41'),
+    'nl': ('11 dec', '17 dec', 'vrijdag 18 december', 'vr 09:41'),
+    'sv': ('11 dec.', '17 dec.', 'fredag 18 december', 'fre 09:41'),
+    'pl': ('11 gru', '17 gru', 'piątek, 18 grudnia', 'pt. 09:41'),
+    'tr': ('11 Ara', '17 Ara', '18 Aralık Cuma', 'Cum 09:41'),
+    'ru': ('11 дек.', '17 дек.', 'пятница, 18 декабря', 'пт 09:41'),
+    'id': ('11 Des', '17 Des', 'Jumat, 18 Desember', 'Jum 09.41'),
+    'hi': ('11 दिस॰', '17 दिस॰', 'शुक्रवार, 18 दिसंबर', 'शुक्र 9:41 am'),
+    'ar': ('11 ديسمبر', '17 ديسمبر', 'الجمعة، 18 ديسمبر', 'الجمعة 9:41 ص'),
+    'ja': ('12月11日', '12月17日', '12月18日 金曜日', '12月18日(金) 9:41'),
+    'ko': ('12월 11일', '12월 17일', '12월 18일 금요일', '12월 18일 (금) 오전 9:41'),
+    'zh-Hans': ('12月11日', '12月17日', '12月18日 星期五', '12月18日 周五 上午9:41'),
+    'zh-Hant': ('12月11日', '12月17日', '12月18日 星期五', '12月18日 週五 上午9:41'),
+}
+
+SHOTS = ['today', 'capture', 'library', 'themes', 'item', 'ask', 'brief', 'garden', 'trip', 'ipad']
 
 
 # ---------------------------------------------------------------------------
@@ -144,6 +169,8 @@ ICONS = {
     'plane': svg('<path d="M21 4 3 11l6 2.5L11.5 20 15 15l4 3L21 4Z"/><path d="m9 13.5 6-5"/>'),
     'people': svg('<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="16.5" cy="9" r="2.6"/><path d="M16.2 14.3c2.6.2 4.3 1.9 4.8 4.7"/>'),
     'menu_bar': svg('<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8h18M15 6h3"/>'),
+    'pause': svg('<path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="2.6"/>'),
+    'play': svg('<path d="M7.5 5v14l11-7Z" fill="currentColor"/>'),
     'keyboard': svg('<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M8 14h8"/>'),
 }
 
@@ -337,19 +364,233 @@ class Page:
 '''
 
     # ---------- home ----------
-    def home(self):
-        h, c, m = self.t['home'], self.t['common'], self.t['meta']
-        I = self.icon
-        today_alt = h['alt']['today']
+    def status_bar(self):
+        return ('<div class="sb" aria-hidden="true"><b>9:41</b><span>'
+                '<svg viewBox="0 0 18 12"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 5h2v6H9zM13 2h2v9h-2z" fill="currentColor" stroke="none"/></svg>'
+                '<svg viewBox="0 0 16 12"><path d="M8 10.5 9.6 8.8a2.3 2.3 0 0 0-3.2 0Z" fill="currentColor" stroke="none"/><path d="M3.9 6.6a5.8 5.8 0 0 1 8.2 0M1.5 4.2a9.2 9.2 0 0 1 13 0" stroke-width="1.6"/></svg>'
+                '<i></i></span></div>')
 
+    def thumb(self, img, intent):
+        if img:
+            return '<img src="%s" alt="" width="600" height="450" loading="lazy" decoding="async">' % self.asset('img/deck/%s.webp' % img)
+        return '<span class="ti intent-%s">%s</span>' % (intent, self.icon(INTENT_ICON[intent]))
+
+    def intent_tag(self, key):
+        return '<span class="intent intent-%s">%s<span>%s</span></span>' % (key, self.icon(INTENT_ICON[key]), esc(self.t['home']['intents'][key]))
+
+    def mock_phone(self, inner, cls='', extra=''):
+        return '<figure class="phone mock %s"%s><div class="phone-screen">%s%s</div></figure>' % (cls, extra, self.status_bar(), inner)
+
+    def ring(self, p):
+        return '<span class="ring" style="--p:%s"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="rp" cx="18" cy="18" r="15" pathLength="100"/></svg></span>' % p
+
+    @staticmethod
+    def sd_match(q, items):
+        """The search demo's matcher, mirrored in home.js: a save's own words are best matches,
+        related words are close in meaning."""
+        q = q.lower()
+        toks = [t for t in re.split(r'[\s,.;:!?¿¡、。，]+', q) if len(t) >= 3]
+
+        def hit(words):
+            for w in words.lower().split():
+                if w in q or any(w.startswith(t) for t in toks):
+                    return True
+            return False
+        best = [i for i, it in enumerate(items) if hit(it['words'])]
+        close = [i for i, it in enumerate(items) if i not in best and hit(it['near'])]
+        return best, close
+
+    def hero(self):
+        h, c = self.t['home'], self.t['common']
+        I = self.icon
+        cards = h['deck']['cards']
         chips = ''.join('<li class="chip chip-%d" style="--i:%d"><span class="mk">%s%s</span></li>' % (i, i, I(ic), esc(t))
                         for i, (ic, t) in enumerate(zip(['clock', 'pin', 'loop'], h['hero_chips'])))
         facts = ''.join('<li>%s<span>%s</span></li>' % (I('check'), esc(f)) for f in h['hero_facts'])
+        bars = ''.join('<i style="--h:%d"></i>' % v for v in (30, 62, 44, 88, 52, 70, 36, 80, 58, 40, 66, 28, 50, 74, 34))
+        floats = f'''<ul class="floats" aria-hidden="true">
+        <li class="fl fl-1"><div class="fc fc-photo"><img src="{self.asset('img/deck/winter.webp')}" alt="" width="600" height="450" decoding="async"><p>{esc(cards[0]['title'])}</p></div></li>
+        <li class="fl fl-2"><div class="fc fc-place"><img src="{self.asset('img/deck/ramen.webp')}" alt="" width="600" height="450" decoding="async"><div>{self.intent_tag('try')}<p>{esc(cards[1]['title'])}</p></div></div></li>
+        <li class="fl fl-3"><div class="fc fc-voice"><span class="fv-mic">{I('mic')}</span><div><b>{esc(h['hero_voice'])} · 0:12</b><span class="wave">{bars}</span><p>“{esc(h['hero_voice_text'])}”</p></div></div></li>
+        <li class="fl fl-4"><div class="fc fc-idea">{self.intent_tag('idea')}<p>{esc(cards[2]['title'])}</p></div></li>
+        <li class="fl fl-5"><div class="fc fc-shot"><img src="{self.asset('img/deck/lisbon.webp')}" alt="" width="600" height="450" decoding="async"></div></li>
+      </ul>'''
+        cta_label = c['get'] if APP_URL else c['cta']
+        return f'''<section class="hero" aria-labelledby="hero-h">
+    <div class="hero-copy wrap">
+      <p class="eyebrow"><span class="live-dot"></span>{esc(h['eyebrow'])}</p>
+      <h1 class="hero-title mk-sweep" id="hero-h">{h['title']}</h1>
+      <p class="lede">{h['lede']}</p>
+      <div class="acts">
+        <a class="btn btn-ink" href="{self.cta_href()}">{esc(cta_label)}</a>
+        <a class="btn btn-quiet" href="#how">{esc(h['how_link'])}{I('arrow')}</a>
+      </div>
+      <ul class="facts">{facts}</ul>
+    </div>
+    <div class="hero-stage" id="hero-stage">
+      <div class="hs-light" aria-hidden="true"></div>
+      {floats}
+      <div class="hs-phone">{self.phone('today', h['alt']['today'], 'hero-phone', lazy=False)}<ul class="chips" aria-hidden="true">{chips}</ul></div>
+    </div>
+  </section>'''
 
-        steps = ''.join(f'''<li class="step reveal" style="--d:{i}">
-          <span class="step-n">{i + 1:02d}</span>
-          <h3>{s['title']}</h3><p>{s['text']}</p>
-        </li>''' for i, s in enumerate(h['steps']))
+    def story(self):
+        h = self.t['home']
+        S, I, card = h['story'], self.icon, h['deck']['cards'][0]
+        steps = [h['steps'][0], h['steps'][1], S['wait'], h['steps'][2]]
+        items = ''.join('<li class="ss" data-s="%d"><span class="ss-n">%02d</span><h3>%s</h3><p>%s</p></li>' % (i, i + 1, s['title'], s['text'])
+                        for i, s in enumerate(steps))
+        img = self.asset('img/deck/winter.webp')
+        title, summary = esc(card['title']), esc(card['summary'])
+        lines = '<i></i><i></i><i class="s"></i><i></i><i class="s"></i>'
+        apps = '<span class="app a1"></span><span class="app a2"></span><span class="app rv"><img src="%s" alt="" width="40" height="40"></span><span class="app a3"></span>' % self.asset('img/icon.svg')
+        sc0 = f'''<div class="sc sc-0">
+            <div class="web"><p class="web-url">{I('lock')}<span></span></p><img src="{img}" alt="" width="600" height="450" loading="lazy" decoding="async"><h4>{title}</h4><p class="lines">{lines}</p></div>
+            <div class="sheet"><div class="sheet-head"><img src="{img}" alt="" width="600" height="450" loading="lazy" decoding="async"><b>{title}</b></div><div class="sheet-apps">{apps}</div><p class="sheet-name"><span></span><span></span><b>Revisit</b><span></span></p></div>
+            <div class="saved-pop"><span class="sp-check">{I('check')}</span><b>{esc(S['saved'])}</b>{self.intent_tag('read')}<p>{I('clock')}{esc(S['comes_back'])}</p></div>
+          </div>'''
+        sc1 = f'''<div class="sc sc-1">
+            <p class="nav-row">{I('back')}<span></span>{I('share')}</p>
+            <img class="sc-hero" src="{img}" alt="" width="600" height="450" loading="lazy" decoding="async">
+            <div class="sc-body">{self.intent_tag('read')}<h4>{title}</h4><p class="sum">{summary}</p><p class="when">{I('clock')}<mark>{esc(S['comes_back'])}</mark></p></div>
+          </div>'''
+        rows = ''
+        for i, t in enumerate(S['timeline']):
+            tag = esc(S['comes_back']) if i == 0 else esc(S['back']) + ('' if i == 3 else ' · <b>%s</b>' % esc(S['kept']))
+            rows += '<li style="--i:%d"><span class="dot"></span><p><b>%s</b><span>%s</span></p></li>' % (i, esc(t), tag)
+        sc2 = f'''<div class="sc sc-2">
+            <div class="tl-card"><img src="{img}" alt="" width="600" height="450" loading="lazy" decoding="async"><div>{self.intent_tag('read')}<b>{title}</b></div></div>
+            <ol class="tl">{rows}</ol>
+          </div>'''
+        dk = h['deck']
+        sc3 = f'''<div class="sc sc-3">
+            <p class="tt">{esc(self.t['home']['story']['today'])}</p><p class="ts">{esc(dk['count'])}</p>
+            <div class="tcard"><img src="{img}" alt="" width="600" height="450" loading="lazy" decoding="async"><div class="tc-b">{self.intent_tag('read')}<h4>{title}</h4><p class="why">{I('loop')}<mark>{esc(h['deck']['cards'][2]['why'])}</mark></p></div></div>
+            <p class="tacts"><span class="go">{esc(dk['do'])}</span><span>{I('bookmark')}</span><span>{I('zz')}</span><span>{I('wave')}</span></p>
+          </div>'''
+        return f'''<section class="story" id="how" aria-labelledby="story-h">
+    <header class="sec-head center wrap">
+      <p class="kicker">{esc(S['kicker'])}</p>
+      <h2 id="story-h" class="reveal">{S['title']}</h2>
+    </header>
+    <div class="story-track" id="story">
+      <div class="story-pin">
+        <div class="story-inner wrap">
+          <ol class="story-steps">{items}</ol>
+          <div class="story-stage" aria-hidden="true">
+            {self.mock_phone(sc0 + sc1 + sc2 + sc3, 'story-phone', ' data-s="0"')}
+            <ol class="story-dots"><li></li><li></li><li></li><li></li></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>'''
+
+    def search_demo(self):
+        D, I = self.t['home']['search_demo'], self.icon
+        best, close = self.sd_match(D['queries'][0], D['items'])
+        lis = []
+        for i, it in enumerate(D['items']):
+            lis.append('<li class="sd-item" data-i="%d"%s><span class="sd-thumb">%s</span><div><b>%s</b><p>%s<span>%s</span></p></div></li>'
+                       % (i, '' if i in best + close else ' hidden', self.thumb(it['img'], it['intent']), esc(it['title']), self.intent_tag(it['intent']), esc(it['note'])))
+        order = best + close + [i for i in range(len(lis)) if i not in best + close]
+        best_html = ''.join(lis[i] for i in best)
+        close_html = ''.join(lis[i] for i in order if i not in best)
+        words = json.dumps([[it['words'], it['near']] for it in D['items']], ensure_ascii=False)
+        chips = ''.join('<button type="button" class="sd-chip" aria-pressed="%s">%s</button>' % ('true' if i == 0 else 'false', esc(q)) for i, q in enumerate(D['queries']))
+        return f'''<div class="sdemo reveal" id="sdemo" data-words="{attr(words)}">
+        <div class="sd-field">{I('search')}<label class="sr" for="sd-q">{esc(D['placeholder'])}</label><input id="sd-q" type="search" value="{attr(D['queries'][0])}" placeholder="{attr(D['placeholder'])}" autocomplete="off" spellcheck="false" maxlength="60">{I('mic')}</div>
+        <div class="sd-chips" role="group" aria-label="{attr(D['label'])}">{chips}</div>
+        <div class="sd-res" aria-live="polite">
+          <h3 class="sd-h sd-hb"{'' if best else ' hidden'}>{esc(D['best'])}</h3><ul class="sd-list sd-best">{best_html}</ul>
+          <h3 class="sd-h sd-hc"{'' if close else ' hidden'}>{I('spark')}{esc(D['close'])}</h3><ul class="sd-list sd-close">{close_html}</ul>
+          <p class="sd-none" hidden>{esc(D['none'])}</p>
+        </div>
+      </div>'''
+
+    def lock_demo(self):
+        h, I = self.t['home'], self.icon
+        L, dk, ev = h['lock_demo'], h['deck'], h['everywhere']
+        cards = dk['cards']
+        data = json.dumps([{'t': c['title'], 'w': c['why'], 'k': c['kept']} for c in cards], ensure_ascii=False)
+        c0 = cards[0]
+        why_icons = ''.join('<span class="wi wi-%d">%s</span>' % (i, I(c['why_icon'])) for i, c in enumerate(cards))
+        why = '<span class="why-i">%s</span><span class="why-t">%s</span>' % (why_icons, esc(c0['why']))
+        thumbs = ''.join('<span class="lt lt-%d">%s</span>' % (i, self.thumb(c.get('img', ''), c['intent'])) for i, c in enumerate(cards))
+        icons = ''.join('<span class="ii ii-%d">%s</span>' % (i, I(INTENT_ICON[c['intent']])) for i, c in enumerate(cards))
+        return f'''<div class="lockdemo" id="lockdemo" data-n="0" data-cards="{attr(data)}" data-snoozed="{attr(dk['toast_snooze'])}" data-letgo="{attr(dk['toast_letgo'])}">
+        <figure class="phone mock lock-phone"><div class="phone-screen lock-screen">
+          {self.status_bar()}
+          <div class="island" data-n="0">
+            <button type="button" class="is-toggle" aria-expanded="false" aria-controls="is-x" aria-label="{attr(L['island'])}"><span class="is-c"><span class="is-icons">{icons}<span class="ii ii-done">{I('check')}</span></span>{self.ring(0)}</span></button>
+            <div class="is-x" id="is-x" hidden>
+              <div class="is-top"><span class="la-thumb">{thumbs}</span><div class="is-head"><b class="la-title">{esc(c0['title'])}</b><p class="la-why">{why}</p></div>{self.ring(0)}</div>
+              <div class="is-acts"><button type="button" class="la-b on" data-a="keep">{I('bookmark')}<span>{esc(dk['keep'])}</span></button><button type="button" class="la-b" data-a="snooze">{I('zz')}<span>{esc(dk['snooze'])}</span></button><span class="la-more" title="{attr(L['more'])}">•••</span></div>
+            </div>
+          </div>
+          <p class="lk-date" data-date>{esc(DATES[self.code][2])}</p>
+          <p class="lk-time" data-time>9:41</p>
+          <div class="la">
+            <div class="la-card">
+              <div class="la-top"><span class="la-thumb">{thumbs}</span><div><b class="la-title">{esc(c0['title'])}</b><p class="la-why">{why}</p></div>{self.ring(0)}</div>
+              <div class="la-acts"><button type="button" class="la-b on" data-a="keep">{I('bookmark')}<span>{esc(dk['keep'])}</span></button><button type="button" class="la-b" data-a="snooze">{I('zz')}<span>{esc(dk['snooze'])}</span></button><button type="button" class="la-b" data-a="letgo">{I('wave')}<span>{esc(dk['letgo'])}</span></button></div>
+            </div>
+            <div class="la-done" hidden><span class="done-check">{I('check')}</span><div><b>{esc(L['done'])}</b><p>{esc(L['done_line'])}</p></div><button type="button" class="la-again">{I('loop')}<span class="sr">{esc(dk['again'])}</span></button></div>
+          </div>
+          <p class="lk-bottom" aria-hidden="true"><span>{I('bolt')}</span><span>{I('photo')}</span></p>
+        </div></figure>
+        <p class="demo-hint">{esc(L['hint'])}</p>
+        <p class="sr" role="status" aria-live="polite"></p>
+      </div>'''
+
+    def lineup(self):
+        h, I = self.t['home'], self.icon
+        M, dk = h['mac'], h['deck']
+        cards = ''.join(f'''<li><span class="mc-t">{self.thumb(c.get('img', ''), c['intent'])}</span><div><b>{esc(c['title'])}</b><p><span>{esc(dk['keep'])}</span><span>{esc(dk['snooze'])}</span><span>{esc(dk['letgo'])}</span></p></div></li>''' for c in dk['cards'])
+        return f'''<figure class="lineup reveal">
+        <div class="mac" aria-hidden="true"><div class="mac-lid"><div class="mac-screen">
+          <div class="mb"><span class="mb-l"><b>Revisit</b></span><span class="mb-r"><span class="mb-app">{I('loop')}</span>{I('search')}<span class="mb-time">{esc(DATES[self.code][3])}</span></span></div>
+          <div class="mpop">
+            <p class="mp-h"><b>{esc(self.t['home']['story']['today'])}</b><span>{esc(M['left'].replace('{n}', '3'))}</span></p>
+            <ul>{cards}</ul>
+            <p class="mp-btns"><span>{I('plus')}{esc(M['quick'])}</span><span>{esc(M['open'])}</span></p>
+            <p class="mp-hint">{esc(M['hint'])}</p>
+          </div>
+        </div></div><div class="mac-base"></div></div>
+        <div class="tablet lu-ipad"><div class="tablet-screen"><img src="{self.shot_src('ipad')}" alt="{attr(h['alt']['ipad'])}" width="1032" height="1376" loading="lazy" decoding="async"></div></div>
+        {self.phone('today', h['alt']['today'], 'lu-phone')}
+        <figcaption class="sr">{esc(M['alt'])}</figcaption>
+      </figure>'''
+
+    def recap_demo(self):
+        R, I = self.t['home']['recap_demo'], self.icon
+        a, b = DATES[self.code][0], DATES[self.code][1]
+        sent = esc(R['sentence'])
+        for k, n in (('{a}', 12), ('{b}', 9), ('{c}', 4)):
+            sent = sent.replace(k, '<b class="num" data-n="%d">%s</b>' % (n, n))
+        idea = esc(self.t['home']['deck']['cards'][2]['title'])
+        pages = [
+            f'<p class="rc-k">{esc(R["week"].replace("{a}", a).replace("{b}", b))}</p><p class="rc-big">{sent}</p><p class="rc-s">{esc(R["mood"])}</p>',
+            f'<p class="rc-k">{esc(R["theme"])}</p><p class="rc-big">{esc(R["theme_name"])}</p><div class="rc-grid"><img src="{self.asset("img/deck/lisbon.webp")}" alt="" width="600" height="450" loading="lazy" decoding="async"><img src="{self.asset("img/deck/pasta.webp")}" alt="" width="600" height="450" loading="lazy" decoding="async"></div><p class="rc-s">{esc(R["theme_count"])}</p>',
+            f'<p class="rc-k">{esc(R["vault"])}</p><div class="rc-vault"><img src="{self.asset("img/deck/ramen.webp")}" alt="" width="600" height="450" loading="lazy" decoding="async"><b>{esc(self.t["home"]["deck"]["cards"][1]["title"])}</b><p>{I("clock")}{esc(R["vault_when"])}</p></div>',
+            f'<p class="rc-k">{esc(R["ideas"])}</p><p class="rc-big">{esc(R["stale"].replace("{a}", "3"))}</p><div class="rc-idea">{I("bulb")}<span>{idea}</span></div>',
+            f'<span class="rc-mark"><img src="{self.asset("img/icon.svg")}" alt="" width="64" height="64"></span><p class="rc-big">{esc(R["bye"])}</p>',
+        ]
+        html = ''.join('<div class="rc-page rp-%d%s">%s</div>' % (i, ' on' if i == 0 else '', p) for i, p in enumerate(pages))
+        bars = ''.join('<i><b></b></i>' for _ in pages)
+        return f'''<div class="recap-demo" id="recap-demo">
+        <figure class="phone mock on-night rc-phone"><div class="phone-screen rc-screen">
+          {self.status_bar()}
+          <div class="rc-bars" aria-hidden="true">{bars}</div>
+          <div class="rc-pages" aria-hidden="true">{html}<span class="rc-x">{I('plus')}</span><span class="rc-go">{I('arrow')}</span></div>
+          <button type="button" class="rc-tap rc-prev" aria-label="{attr(R['prev'])}"></button><button type="button" class="rc-tap rc-next" aria-label="{attr(R['next'])}"></button>
+        </div></figure>
+        <button type="button" class="rc-pause" aria-pressed="false" data-pause="{attr(R['pause'])}" data-play="{attr(R['play'])}"><span class="rp-i">{I('pause')}</span><span class="rp-l">{esc(R['pause'])}</span></button>
+      </div>'''
+
+    def home(self):
+        h, c, m = self.t['home'], self.t['common'], self.t['meta']
+        I = self.icon
 
         def points(items, icons):
             return ''.join('<li class="reveal">%s<div><h3>%s</h3><p>%s</p></div></li>' % ('<span class="pi">%s</span>' % I(ic), p['title'], self.fill(p['text']))
@@ -394,12 +635,8 @@ class Page:
             <div class="w w-small"><p class="w-k">{esc(ev['w_today'])}</p><p class="w-big">{esc(ev['w_count'])}</p><div class="w-img"></div><p class="w-t">{esc(h['deck']['cards'][0]['title'])}</p><img class="w-badge" src="{self.asset('img/icon.svg')}" alt="" width="20" height="20"></div>
             <div class="w w-save"><span class="w-plus">{I('plus')}</span><p>{esc(ev['w_save'])}</p></div>
           </div>'''
-        lock_visual = f'''<div class="lockshot" aria-hidden="true"><p class="ls-time">9:41</p>
-            <div class="ls-live"><div class="ls-row"><img src="{self.asset('img/icon.svg')}" alt="" width="22" height="22"><b>{esc(ev['la_title'])}</b><span>{esc(ev['la_left'])}</span></div>
-            <p class="ls-t">{esc(h['deck']['cards'][1]['title'])}</p><p class="ls-why"><mark>{esc(h['deck']['cards'][1]['why'])}</mark></p>
-            <div class="ls-btns"><span>{esc(h['deck']['keep'])}</span><span>{esc(ev['la_snooze'])}</span><span>{esc(h['deck']['letgo'])}</span></div></div></div>'''
-        tiles = (tile(ev['items'][0], 'widget', widget_visual) + tile(ev['items'][1], 'lock', lock_visual)
-                 + ''.join(tile(t, ic) for t, ic in zip(ev['items'][2:], ['island', 'bell', 'switch', 'siri'])))
+        tiles = (tile(ev['items'][0], 'widget', widget_visual)
+                 + ''.join(tile(t, ic) for t, ic in zip(ev['items'][1:], ['lock', 'island', 'bell', 'switch', 'siri'])))
 
         tools = ''.join(f'''<li class="tool reveal">
             {self.phone(t['shot'], t['alt'])}
@@ -429,40 +666,37 @@ class Page:
             trial = '<p class="trial">%s</p>' % esc(P['trial']) if key == 'pro' else ''
             return f'''<li class="plan plan-{key}{' featured' if featured else ''} reveal"><header><h3>{esc(p['name'])}</h3>{badge}</header>{price}{trial}{credits}<ul>{feats}</ul></li>'''
         plans = plan_card('free') + plan_card('plus') + plan_card('pro', True) + plan_card('lifetime')
-        costs = ''.join('<li>%s<div><b>%s</b><span>%s</span></div><span class="cost">%s%s</span></li>' % (I(ic), esc(r['title']), esc(r['text']), I('bolt'), r['cost'])
-                        for r, ic in zip(P['costs'], ['spark', 'headphones', 'text', 'plane']))
+
+        # The credit estimator: one slider per thing that uses credits. Starts at a month of
+        # 40 questions, 20 briefs, 10 deep summaries and a trip plan.
+        ranges = [(1500, 10, 40), (31, 1, 20), (200, 5, 10), (20, 1, 1)]
+        total = sum(int(r['cost']) * rg[2] for r, rg in zip(P['costs'], ranges))
+        costs = ''.join(f'''<li>{I(ic)}<div><b>{esc(r['title'])}</b><span>{esc(r['text'])}</span></div><span class="cost">{I('bolt')}{r['cost']}</span>
+            <label class="est-row"><span class="sr">{esc(r['title'])}</span><input type="range" min="0" max="{rg[0]}" step="{rg[1]}" value="{rg[2]}" data-cost="{r['cost']}"><output>{esc(P['est_count'].replace('{n}', number(self.code, rg[2])))}</output></label></li>'''
+                        for r, ic, rg in zip(P['costs'], ['spark', 'headphones', 'text', 'plane'], ranges))
+        fit = 'free' if total <= 10 else 'plus' if total <= 300 else 'pro' if total <= 1500 else 'more'
+        ticks = ''.join('<span class="tick" style="--at:%s"><b>%s</b>%s</span>' % (round(math.log10(n + 1) / math.log10(3001), 4), esc(P['plans'][k]['name']), number(self.code, n))
+                        for k, n in (('free', 10), ('plus', 300), ('pro', 1500)))
         packs = P['packs'].replace('{pack_250}', money(self.code, PRICES['pack_250'])).replace('{pack_1000}', money(self.code, PRICES['pack_1000']))
         packs = packs.replace('{n250}', number(self.code, 250)).replace('{n1000}', number(self.code, 1000))
+        est = f'''<div class="est" id="est" data-total="{attr(P['est_total'])}" data-count="{attr(P['est_count'])}" data-free="{attr(P['est_free'])}" data-plus="{attr(P['est_plus'])}" data-pro="{attr(P['est_pro'])}" data-more="{attr(P['est_more'])}" data-sep="{attr(THOUSANDS[self.code])}" data-group="{'0' if self.code in ('es', 'pl') else '1'}">
+          <h3>{esc(P['est_title'])}</h3><p class="est-lede">{esc(P['est_lede'])}</p>
+          <ul class="costs">{costs}</ul>
+          <div class="est-out"><p class="est-total">{I('bolt')}<span>{esc(P['est_total'].replace('{n}', number(self.code, total)))}</span></p>
+            <div class="meter" aria-hidden="true"><i style="--at:{round(math.log10(total + 1) / math.log10(3001), 4)}"></i>{ticks}</div>
+            <p class="est-fit" aria-live="polite">{esc(P['est_' + fit])}</p></div>
+        </div>'''
 
         faq = ''.join('<details class="qa"><summary><span>%s</span>%s</summary><div class="ans"><p>%s</p></div></details>' % (q['q'], I('chev'), self.fill(q['a'])) for q in h['faq']['items'])
         B = h['beta']
-        cta_label = c['get'] if APP_URL else c['cta']
 
         body = f'''<body data-page="home" data-lang="{self.code}">
 {self.bar()}
 <main id="main">
   <span id="top"></span>
-  <section class="hero wrap">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="live-dot"></span>{esc(h['eyebrow'])}</p>
-      <h1 class="hero-title">{h['title']}</h1>
-      <p class="lede">{h['lede']}</p>
-      <div class="acts">
-        <a class="btn btn-ink" href="{self.cta_href()}">{esc(cta_label)}</a>
-        <a class="btn btn-quiet" href="#how">{esc(h['how_link'])}{I('arrow')}</a>
-      </div>
-      <ul class="facts">{facts}</ul>
-    </div>
-    <div class="hero-stage">
-      {self.phone('today', today_alt, 'hero-phone', lazy=False)}
-      <ul class="chips" aria-hidden="true">{chips}</ul>
-    </div>
-  </section>
+  {self.hero()}
 
-  <section class="how wrap" id="how" aria-labelledby="how-h">
-    <h2 class="sr" id="how-h">{esc(h['how_title'])}</h2>
-    <ol class="steps">{steps}</ol>
-  </section>
+  {self.story()}
 
   <section class="feature wrap" id="features" aria-labelledby="save-h">
     <div class="f-copy">
@@ -507,14 +741,14 @@ class Page:
     <ul class="points cols3">{points(h['sorted']['points'], ['spark', 'quote', 'loop'])}</ul>
   </section>
 
-  <section class="feature flip wrap" id="search" aria-labelledby="search-h">
+  <section class="feature flip wrap search-sec" id="search" aria-labelledby="search-h">
     <div class="f-copy">
       <p class="kicker">{esc(h['search']['kicker'])}</p>
       <h2 id="search-h" class="reveal">{h['search']['title']}</h2>
       <p class="lede reveal">{h['search']['lede']}</p>
       <ul class="points">{points(h['search']['points'], ['search', 'text', 'mic'])}</ul>
     </div>
-    <div class="f-visual">{self.phone('search', h['alt']['search'], 'tilt-l')}</div>
+    <div class="f-visual">{self.search_demo()}</div>
   </section>
 
   <section class="feature wrap" id="detail" aria-labelledby="detail-h">
@@ -527,18 +761,23 @@ class Page:
     <div class="f-visual">{self.phone('item', h['alt']['item'], 'tilt-r')}</div>
   </section>
 
-  <section class="everywhere wrap" id="everywhere" aria-labelledby="ev-h">
-    <header class="sec-head center">
-      <p class="kicker">{esc(ev['kicker'])}</p>
-      <h2 id="ev-h" class="reveal">{ev['title']}</h2>
-      <p class="lede reveal">{ev['lede']}</p>
-    </header>
-    <ul class="tiles">{tiles}</ul>
+  <section class="everywhere" id="everywhere" aria-labelledby="ev-h">
+    <div class="wrap">
+      <header class="sec-head center">
+        <p class="kicker">{esc(ev['kicker'])}</p>
+        <h2 id="ev-h" class="reveal">{ev['title']}</h2>
+        <p class="lede reveal">{ev['lede']}</p>
+      </header>
+      <div class="ev-grid">
+        {self.lock_demo()}
+        <ul class="tiles">{tiles}</ul>
+      </div>
+    </div>
   </section>
 
   <section class="night" id="recap" aria-labelledby="recap-h">
     <div class="wrap night-grid">
-      <div class="f-visual">{self.phone('recap', h['alt']['recap'], 'on-night')}</div>
+      <div class="f-visual">{self.recap_demo()}</div>
       <div class="f-copy">
         <p class="kicker">{esc(h['recap']['kicker'])}</p>
         <h2 id="recap-h" class="reveal">{h['recap']['title']}</h2>
@@ -556,15 +795,13 @@ class Page:
   </section>
 
   <section class="devices wrap" id="devices" aria-labelledby="dev-h">
-    <header class="sec-head">
+    <header class="sec-head center">
       <p class="kicker">{esc(h['devices']['kicker'])}</p>
       <h2 id="dev-h" class="reveal">{h['devices']['title']}</h2>
       <p class="lede reveal">{h['devices']['lede']}</p>
     </header>
-    <div class="devices-grid">
-      <figure class="tablet reveal"><div class="tablet-screen"><img src="{self.shot_src('ipad')}" alt="{attr(h['alt']['ipad'])}" width="1032" height="1376" loading="lazy" decoding="async"></div></figure>
-      <ul class="points">{devices}</ul>
-    </div>
+    {self.lineup()}
+    <ul class="points cols4">{devices}</ul>
   </section>
 
   <section class="privacy wrap" id="privacy" aria-labelledby="priv-h">
@@ -593,7 +830,7 @@ class Page:
     <ul class="plans">{plans}</ul>
     <div class="credit-box reveal">
       <div class="cb-copy"><h3>{esc(P['credits_title'])}</h3><p>{P['credits_text']}</p><p class="packs">{packs}</p></div>
-      <ul class="costs">{costs}</ul>
+      {est}
     </div>
     <p class="fine center">{self.fill(P['fine'])}</p>
   </section>
@@ -817,6 +1054,14 @@ def check_keys(all_text):
     return problems
 
 
+def fill_missing(en, other):
+    if isinstance(en, dict) and isinstance(other, dict):
+        return {k: fill_missing(v, other[k]) if k in other else v for k, v in en.items()}
+    if isinstance(en, list) and isinstance(other, list) and len(en) == len(other):
+        return [fill_missing(a, b) for a, b in zip(en, other)]
+    return other
+
+
 def main():
     all_text = {}
     for lang in LANGS:
@@ -834,6 +1079,9 @@ def main():
         print('%d problems' % len(problems))
         if '--force' not in sys.argv:
             sys.exit(1)
+        # --force builds anyway, with English standing in for missing strings.
+        for code in all_text:
+            all_text[code] = fill_missing(all_text['en'], all_text[code])
 
     built = []
     for lang in LANGS:

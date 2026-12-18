@@ -44,7 +44,6 @@
   "how_link": "Nasıl çalıştığını gör",
   "hero_chips": ["3 hafta önce kaydedildi", "Joe’s Ramen yaklaşık 5 dakika uzakta.", "3. kez geri geldi"],
   "hero_facts": ["Ücretsiz", "Hesap gerekmez", "Arşivin iCloud’unda kalır"],
-  "how_title": "Revisit nasıl çalışır",
   "steps": [
    {"title": "Tek dokunuşla kaydet", "text": "Herhangi bir uygulamadan paylaş ya da Revisit’te + simgesine dokun. Bir bağlantı, bir fotoğraf, bir düşünce, bir sesli not."},
    {"title": "Revisit düzenler", "text": "Onunla ne yapmak istediğini anlar, birkaç etiket ekler ve geri getirmek için iyi bir gün seçer."},
@@ -55,9 +54,7 @@
    "capture": "Revisit’te hızlı kayıt: yazılan bir not ile fotoğraf, sesli not, yapıştırılmış bağlantı ve hatırlatma düğmeleri.",
    "library": "Revisit arşivi niyete göre düzenlenmiş: Okunacaklar, Denenecekler, Alınacaklar, Fikirler ve Referans.",
    "themes": "Revisit arşivindeki temalar: Lizbon gezisi, Sam için hediyeler ve daha fazlası altında gruplanmış kayıtlar.",
-   "search": "Revisit’te arama hediye fikirlerini ve anlamca yakın kayıtları buluyor.",
    "item": "Revisit’te kaydedilmiş bir makale: özeti, niyeti ve açmak ya da okuyucu görünümünde okumak için düğmeler.",
-   "recap": "Revisit’in haftalık özeti: 4 şey kaydettin, 7’sine yeniden baktın ve 3’ünü yaptın.",
    "ipad": "iPad’de Revisit: kenar çubuğu ve yan yana Bugün kartları."
   },
   "intents": {"read": "Okuma", "try": "Deneme", "buy": "Alışveriş", "idea": "Fikir", "reference": "Referans"},
@@ -233,7 +230,15 @@
     {"title": "Derin özet", "text": "Videolar, podcast’ler ve uzun PDF’ler", "cost": "2"},
     {"title": "Seyahat planı", "text": "Kaydettiğin yerlerden günlük bir plan", "cost": "5"}
    ],
-   "fine": "Fiyatlar ABD doları cinsindendir. App Store ülkene göre fiyatı gösterir ve ödemeyi yönetir. Abonelikler, Ayarlar’dan iptal edene kadar otomatik yenilenir. <a href=\"{terms}\">Kullanım koşulları</a>."
+   "fine": "Fiyatlar ABD doları cinsindendir. App Store ülkene göre fiyatı gösterir ve ödemeyi yönetir. Abonelikler, Ayarlar’dan iptal edene kadar otomatik yenilenir. <a href=\"{terms}\">Kullanım koşulları</a>.",
+   "est_title": "Ayını tahmin et",
+   "est_lede": "Ne kadar kullanacağını ve hangi planın yeteceğini görmek için kaydırıcıları oynat.",
+   "est_total": "Ayda {n} kredi",
+   "est_free": "Free yeter.",
+   "est_plus": "Plus yeter.",
+   "est_pro": "Pro yeter.",
+   "est_more": "Pro, arada bir kredi paketiyle.",
+   "est_count": "Ayda {n}"
   },
   "faq": {
    "title": "Sorular",
@@ -263,6 +268,73 @@
    "fine": "E-posta adresini yalnızca Revisit’in çıkışını haber vermek için kullanırız. Bkz. <a href=\"{privacy}\">gizlilik politikası</a>.",
    "done_title": "Listedesin.",
    "done_text": "Revisit senin için hazır olduğunda yazacağız. Teşekkürler."
+  },
+  "hero_voice": "Sesli not",
+  "hero_voice_text": "Fiyatlar artmadan kulübeyi ayırt",
+  "story": {
+   "kicker": "Nasıl çalışır",
+   "title": "Tek bir kayıt, üç hafta boyunca.",
+   "wait": {
+    "title": "İyi bir günü bekler",
+    "text": "Bir makale 2 gün sonra geri gelir. Tutarsan sonraki ziyaret bir hafta sonra, ardından 3 hafta sonra olur. Fikirler acele etmez: bir hafta, bir ay, sonra birkaç ay."
+   },
+   "comes_back": "2 gün sonra geri gelir",
+   "timeline": ["Kaydedildi", "2 gün sonra", "Bir hafta sonra", "3 hafta sonra"],
+   "kept": "Tutuldu",
+   "back": "Yine Bugün’de",
+   "saved": "Kaydedildi",
+   "today": "Bugün"
+  },
+  "search_demo": {
+   "label": "Aramayı dene",
+   "placeholder": "Kayıtlarında ara",
+   "best": "En iyi sonuçlar",
+   "close": "Anlamca yakın",
+   "none": "Yakın bir şey yok. Bunlardan birini dene:",
+   "queries": ["Sam için hediye", "akşam yemeği için bir şey", "uyuyamıyorum", "Lizbon gezimiz"],
+   "items": [
+    {"intent": "buy", "img": "", "title": "Demleme kahve seti", "note": "Sam’in doğum günü için", "words": "hediye sam kahve doğum", "near": "armağan mutfak sabah"},
+    {"intent": "try", "img": "ramen", "title": "Joe’s Ramen", "note": "Acı miso, sadece nakit", "words": "ramen erişte joe", "near": "akşam yemek öğle restoran aç acı"},
+    {"intent": "read", "img": "winter", "title": "Kışın neden daha kötü uyuyoruz", "note": "Sabah yürüyüşü iyi gelir", "words": "uyu uyku kış", "near": "yorgun gece yatak uykusuz dinlen karanlık sağlık"},
+    {"intent": "idea", "img": "", "title": "Minik müzeler üzerine bir bülten", "note": "3. kez geri geldi", "words": "bülten newsletter müze", "near": "proje podcast yazmak yazı"},
+    {"intent": "try", "img": "lisbon", "title": "Alfama’da pastéis de nata", "note": "Lizbon gezisi", "words": "lizbon alfama nata pastel", "near": "gezi seyahat tatil portekiz tatlı yemek"},
+    {"intent": "read", "img": "pasta", "title": "20 dakikada taze makarna", "note": "Tarif", "words": "makarna tarif", "near": "akşam yemek pişir mutfak italyan aç"},
+    {"intent": "buy", "img": "", "title": "Uzun yürüyüşler için yün çorap", "note": "Merino, iki çift", "words": "çorap yün", "near": "hediye armağan kış sıcak soğuk yürüyüş doğa gezi"},
+    {"intent": "buy", "img": "", "title": "El yapımı seramik kupalar", "note": "İki tane, adaçayı yeşili", "words": "kupa seramik", "near": "hediye armağan mutfak kahve çay"},
+    {"intent": "buy", "img": "", "title": "Papatya çayı, iyisinden", "note": "Sakin akşamlar için", "words": "papatya çay", "near": "uyu uyku gece sakin rahatla hediye armağan"}
+   ]
+  },
+  "lock_demo": {
+   "hint": "Dene: Tut, Ertele veya Bırak’a dokun ya da Dynamic Island’a dokun.",
+   "island": "Dynamic Island: sıradaki kartın",
+   "done": "Bugünlük bitirdin.",
+   "done_line": "3’ü de bitti · sıradaki yarın",
+   "more": "Revisit’te daha fazlası"
+  },
+  "mac": {
+   "left": "{n} kaldı",
+   "quick": "Hızlı kayıt",
+   "open": "Revisit’i aç",
+   "hint": "Bir şey kaydetmek için her yerde ⌥⇧Boşluk’a bas.",
+   "alt": "Mac, iPad ve iPhone’da Revisit. Mac’te bugünün kartları menü çubuğundan açılır."
+  },
+  "recap_demo": {
+   "label": "Haftalık özet",
+   "week": "Haftan · {a} – {b}",
+   "sentence": "{a} şey kaydettin, {b} tanesine tekrar baktın ve {c} tanesini yaptın.",
+   "mood": "Gerçekten iş bitirdin.",
+   "theme": "Haftanın teması",
+   "theme_name": "Lizbon gezisi",
+   "theme_count": "6 kayıt",
+   "vault": "Arşivden bir tane",
+   "vault_when": "9 ay önce kaydedildi",
+   "ideas": "Fikir kontrolü",
+   "stale": "Bir süredir bakmadığın {a} fikir.",
+   "bye": "Haftaya görüşürüz.",
+   "next": "Sonraki",
+   "prev": "Önceki",
+   "pause": "Duraklat",
+   "play": "Oynat"
   }
  },
  "support": {
@@ -302,11 +374,7 @@
  "privacy": {
   "title": "Gizlilik politikası",
   "lede": "Kısaca: arşivin cihazlarında ve kendi iCloud’unda yaşar. Hesap yok, reklam yok, izleme yok.",
-  "summary": [
-   "Kaydettiklerin cihazlarında ve bizim okuyamadığımız özel iCloud’unda kalır.",
-   "Bir özellik bulut yapay zekâsına ihtiyaç duyduğunda yalnızca gereken metin, aktarıcımız üzerinden Google’ın Gemini’sine gönderilir. Aktarıcı onu saklamaz.",
-   "Ne uygulamada ne de bu web sitesinde hesap, reklam, analiz veya izleme var."
-  ],
+  "summary": ["Kaydettiklerin cihazlarında ve bizim okuyamadığımız özel iCloud’unda kalır.", "Bir özellik bulut yapay zekâsına ihtiyaç duyduğunda yalnızca gereken metin, aktarıcımız üzerinden Google’ın Gemini’sine gönderilir. Aktarıcı onu saklamaz.", "Ne uygulamada ne de bu web sitesinde hesap, reklam, analiz veya izleme var."],
   "sections": [
    {"h": "Biz kimiz", "p": ["Revisit, bağımsız bir geliştirici olan Dante D’Abramo (“biz”) tarafından geliştiriliyor. Bu politika; iPhone, iPad ve Mac için Revisit uygulamasını, widget’larını ve paylaşım uzantısını, uygulamanın kullandığı aktarıcı hizmetini ve bu web sitesini kapsar. Bize ulaşmak için <a href=\"{support}\">destek sayfasındaki</a> formu ya da uygulamada <b>Ayarlar → Geri bildirim gönder</b>’i kullan."]},
    {"h": "Yaklaşımımız", "p": ["Revisit hesap olmadan çalışacak şekilde tasarlandı. Kaydettiklerin cihazlarında ve iCloud kullanıyorsan kendi özel iCloud depolama alanında saklanır. Arşivinin bir kopyası bizde yok ve onu okuyamayız. Birkaç özellik bulut yapay zekâsının yardımına ihtiyaç duyar; bunlar için Revisit, aşağıda açıklandığı gibi yalnızca özelliğin ihtiyaç duyduğu metni gönderir."]},

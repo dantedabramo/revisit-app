@@ -44,7 +44,6 @@
   "how_link": "看看它如何运作",
   "hero_chips": ["3 周前保存", "Joe's Ramen 大约 5 分钟路程。", "第 3 次回来"],
   "hero_facts": ["免费使用", "无需账户", "资料库留在你的 iCloud"],
-  "how_title": "Revisit 如何运作",
   "steps": [
    {"title": "轻点一下就保存", "text": "从任何 App 分享，或在 Revisit 中轻点 +。链接、照片、想法、语音笔记都可以。"},
    {"title": "Revisit 来整理", "text": "它会判断你想拿它做什么，加上几个标签，并挑一个合适的日子带回来。"},
@@ -55,9 +54,7 @@
    "capture": "Revisit 的快速保存，正在输入一条笔记，旁边有照片、语音笔记、粘贴链接和提醒按钮。",
    "library": "按意图整理的 Revisit 资料库：待阅读、待尝试、待购买、灵感和参考。",
    "themes": "Revisit 资料库中的主题：保存的内容归入“里斯本之旅”“给 Sam 的礼物”等。",
-   "search": "Revisit 搜索找到礼物灵感，并列出意思相近的相关保存。",
    "item": "Revisit 中保存的一篇文章，带有摘要、意图，以及打开或以阅读器视图阅读的按钮。",
-   "recap": "Revisit 每周回顾：你保存了 4 样，重温了 7 样，完成了 3 样。",
    "ipad": "iPad 上的 Revisit，边栏和“今天”的卡片并排显示。"
   },
   "intents": {"read": "阅读", "try": "尝试", "buy": "购买", "idea": "灵感", "reference": "参考"},
@@ -233,7 +230,15 @@
     {"title": "深度摘要", "text": "视频、播客和长篇 PDF", "cost": "2"},
     {"title": "旅行计划", "text": "用保存的地点排出一天的行程", "cost": "5"}
    ],
-   "fine": "价格以美元计。App Store 会显示你所在国家或地区的价格并负责计费。订阅会自动续订，直到你在“设置”中取消。<a href=\"{terms}\">使用条款</a>。"
+   "fine": "价格以美元计。App Store 会显示你所在国家或地区的价格并负责计费。订阅会自动续订，直到你在“设置”中取消。<a href=\"{terms}\">使用条款</a>。",
+   "est_title": "估算你的一个月",
+   "est_lede": "拖动滑块，看看你会用多少，以及哪个方案够用。",
+   "est_total": "每月 {n} 个点数",
+   "est_free": "Free 就够用。",
+   "est_plus": "Plus 就够用。",
+   "est_pro": "Pro 就够用。",
+   "est_more": "Pro，偶尔加一个点数包。",
+   "est_count": "每月 {n} 次"
   },
   "faq": {
    "title": "常见问题",
@@ -263,6 +268,70 @@
    "fine": "我们只会用你的电子邮件通知 Revisit 的发布。请参阅<a href=\"{privacy}\">隐私政策</a>。",
    "done_title": "你已在名单上。",
    "done_text": "Revisit 准备好时我们会写信给你。谢谢。"
+  },
+  "hero_voice": "语音备忘",
+  "hero_voice_text": "趁涨价前订好小木屋",
+  "story": {
+   "kicker": "如何运作",
+   "title": "一条收藏，跟踪三周。",
+   "wait": {"title": "它会等一个好日子", "text": "文章 2 天后回来。保留它，下次在一周后，再下次在 3 周后。灵感不着急：一周、一个月，然后几个月。"},
+   "comes_back": "2 天后回来",
+   "timeline": ["已保存", "2 天后", "再过一周", "再过 3 周"],
+   "kept": "已保留",
+   "back": "回到“今天”",
+   "saved": "已保存",
+   "today": "今天"
+  },
+  "search_demo": {
+   "label": "试试搜索",
+   "placeholder": "搜索你保存的内容",
+   "best": "最佳匹配",
+   "close": "意思相近",
+   "none": "没有相近的。试试这些：",
+   "queries": ["给 Sam 的礼物", "晚饭吃什么", "睡不着", "我们的里斯本之旅"],
+   "items": [
+    {"intent": "buy", "img": "", "title": "手冲咖啡套装", "note": "给 Sam 的生日", "words": "sam 礼物 咖啡 生日", "near": "送人 厨房 早上"},
+    {"intent": "try", "img": "ramen", "title": "Joe's Ramen", "note": "辣味噌，只收现金", "words": "拉面 面条 joe", "near": "晚饭 晚餐 午饭 餐厅 饿 辣"},
+    {"intent": "read", "img": "winter", "title": "为什么冬天睡得更差", "note": "早上散步有帮助", "words": "睡 冬", "near": "累 床 失眠 休息 黑 健康"},
+    {"intent": "idea", "img": "", "title": "一份关于小小博物馆的电子报", "note": "第 3 次回来", "words": "电子报 newsletter 博物馆", "near": "项目 播客 写作"},
+    {"intent": "try", "img": "lisbon", "title": "阿尔法玛的葡式蛋挞", "note": "里斯本之旅", "words": "里斯本 阿尔法玛 蛋挞", "near": "旅 度假 葡萄牙 甜点 甜"},
+    {"intent": "read", "img": "pasta", "title": "20 分钟做好新鲜意面", "note": "食谱", "words": "意面 食谱", "near": "晚饭 晚餐 做饭 厨房 意大利 饿"},
+    {"intent": "buy", "img": "", "title": "长途散步穿的羊毛袜", "note": "美利奴，两双", "words": "袜 羊毛", "near": "礼物 送人 冬天 暖和 冷 散步 徒步 旅"},
+    {"intent": "buy", "img": "", "title": "手工陶瓷马克杯", "note": "两只，鼠尾草绿", "words": "马克杯 陶瓷", "near": "礼物 送人 厨房 咖啡 茶"},
+    {"intent": "buy", "img": "", "title": "洋甘菊茶，好的那种", "note": "给安静的夜晚", "words": "洋甘菊", "near": "睡 夜 平静 放松 礼物 送人"}
+   ]
+  },
+  "lock_demo": {
+   "hint": "试试看：轻点“保留”“稍后提醒”或“放下”，或轻点灵动岛。",
+   "island": "灵动岛：你的下一张卡片",
+   "done": "今天的任务完成了。",
+   "done_line": "3 张都完成 · 下一张明天",
+   "more": "在 Revisit 中查看更多"
+  },
+  "mac": {
+   "left": "还剩 {n} 张",
+   "quick": "快速保存",
+   "open": "打开 Revisit",
+   "hint": "在任意位置按 ⌥⇧空格键即可保存。",
+   "alt": "Mac、iPad 和 iPhone 上的 Revisit。在 Mac 上，从菜单栏打开今天的卡片。"
+  },
+  "recap_demo": {
+   "label": "每周回顾",
+   "week": "你的一周 · {a} 至 {b}",
+   "sentence": "你保存了 {a} 项，重温了 {b} 项，完成了 {c} 项。",
+   "mood": "你真的完成了不少事。",
+   "theme": "本周主题",
+   "theme_name": "里斯本之旅",
+   "theme_count": "6 条收藏",
+   "vault": "来自珍藏",
+   "vault_when": "9 个月前保存",
+   "ideas": "灵感回顾",
+   "stale": "{a} 个你很久没看的灵感。",
+   "bye": "下周见。",
+   "next": "下一页",
+   "prev": "上一页",
+   "pause": "暂停",
+   "play": "播放"
   }
  },
  "support": {
@@ -302,11 +371,7 @@
  "privacy": {
   "title": "隐私政策",
   "lede": "简单来说：你的资料库存在你的设备和你自己的 iCloud 中。无需账户，没有广告，没有追踪。",
-  "summary": [
-   "你保存的内容留在你的设备和你的私人 iCloud 中，我们无法读取。",
-   "当某项功能需要云端 AI 时，只有它需要的文字会经由我们的中转服务发送到 Google 的 Gemini。中转服务不会保留这些内容。",
-   "无论在 App 还是本网站，都没有账户、广告、分析和追踪。"
-  ],
+  "summary": ["你保存的内容留在你的设备和你的私人 iCloud 中，我们无法读取。", "当某项功能需要云端 AI 时，只有它需要的文字会经由我们的中转服务发送到 Google 的 Gemini。中转服务不会保留这些内容。", "无论在 App 还是本网站，都没有账户、广告、分析和追踪。"],
   "sections": [
    {"h": "我们是谁", "p": ["Revisit 由独立开发者 Dante D’Abramo（“我们”）开发。本政策适用于 iPhone、iPad 和 Mac 上的 Revisit App、其小组件和分享扩展、App 使用的中转服务，以及本网站。如需联系我们，请使用<a href=\"{support}\">支持页面</a>上的表单，或 App 中的<b>设置 → 发送反馈</b>。"]},
    {"h": "我们的做法", "p": ["Revisit 的设计无需账户即可使用。你保存的内容存储在你的设备上；如果你使用 iCloud，也会存储在你的私人 iCloud 储存空间中。我们没有你的资料库副本，也无法读取。有些功能需要云端 AI 的帮助；这时，Revisit 只会发送该功能所需的文字，具体如下所述。"]},
@@ -343,9 +408,5 @@
    {"h": "变更与联系", "p": ["我们可能不时更新本条款。届时本页顶部的日期会改变，继续使用 Revisit 即表示你接受新条款。有疑问？请访问<a href=\"{support}\">支持页面</a>。"]}
   ]
  },
- "notfound": {
-  "title": "这个页面没有回来。",
-  "text": "链接可能已过时，或者页面已经移走。",
-  "home": "前往 Revisit"
- }
+ "notfound": {"title": "这个页面没有回来。", "text": "链接可能已过时，或者页面已经移走。", "home": "前往 Revisit"}
 }

@@ -1,18 +1,70 @@
-/* The home page: the Today deck you can play with, and the yearly/monthly price switch. */
+/* The home page: the hero's depth, the scroll story, the Today deck, the search, Lock Screen and
+   recap demos, and pricing. With reduced motion everything still works, it just doesn't move. */
 (function(){
   'use strict';
   var $=function(s,r){return (r||document).querySelector(s)};
   var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rtl=document.documentElement.dir==='rtl',lang=document.documentElement.lang;
+  var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+  /* Runs fn at most once a frame while the page scrolls. */
+  function onScroll(fn){
+    var queued=false;
+    addEventListener('scroll',function(){if(!queued){queued=true;requestAnimationFrame(function(){queued=false;fn()})}},{passive:true});
+    addEventListener('resize',fn,{passive:true});
+    fn();
+  }
+  /* Calls fn(true/false) as el comes into view and leaves it. */
+  function watch(el,fn,margin){
+    if(!window.IntersectionObserver){fn(true);return}
+    new IntersectionObserver(function(es){es.forEach(function(e){fn(e.isIntersecting)})},{rootMargin:margin||'0px'}).observe(el);
+  }
+
+  /* ---------- Hero ---------- */
+  /* As you scroll, the floating saves are pulled into the phone (--p goes 0 to 1). With a mouse,
+     the phone turns a little toward the pointer and its glass catches the light. */
+  var stage=$('#hero-stage');
+  if(stage&&!reduced){
+    /* Starts once the stage is halfway up the screen and is done 60% of a screen later. */
+    onScroll(function(){
+      var top=stage.getBoundingClientRect().top+scrollY;
+      stage.style.setProperty('--p',clamp((scrollY-(top-innerHeight*.5))/(innerHeight*.6),0,1).toFixed(3));
+    });
+    var hs=$('.hs-phone',stage),hero=stage.closest('.hero');
+    if(matchMedia('(hover: hover) and (pointer: fine) and (min-width: 960px)').matches){
+      hero.addEventListener('pointermove',function(e){
+        var r=hs.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;
+        hs.style.setProperty('--ry',(x*16).toFixed(2)+'deg');hs.style.setProperty('--rx',(-y*8).toFixed(2)+'deg');hs.style.setProperty('--sx',(x*70).toFixed(1));
+      });
+      hero.addEventListener('pointerleave',function(){['--ry','--rx','--sx'].forEach(function(p){hs.style.removeProperty(p)})});
+    }
+  }
+
+  /* ---------- The story ---------- */
+  /* The track is four screens tall. How far you've scrolled through it picks the step, and the
+     phone shows that step's screen. */
+  var track=$('#story');
+  if(track){
+    var sphone=$('.story-phone',track),ssteps=$$('.ss',track),sdots=$$('.story-dots li',track),scur=-1;
+    onScroll(function(){
+      var r=track.getBoundingClientRect(),span=r.height-innerHeight;
+      var s=Math.floor(clamp(span>0?-r.top/span:0,0,.999)*4);
+      if(s===scur)return;
+      scur=s;sphone.dataset.s=s;
+      ssteps.forEach(function(el,i){el.classList.toggle('on',i===s)});
+      sdots.forEach(function(d,i){d.classList.toggle('on',i===s)});
+    });
+  }
 
   /* ---------- Today deck ---------- */
   /* Works like the app's Today: swipe right to keep, left to let go (mirrored for right-to-left
-     languages), or use the buttons. When the cards are done, so are you. */
+     languages), or use the buttons. The card follows your finger, tilts up to 12°, flies off
+     with the speed you threw it at, or springs back. */
   var deck=$('#deck');
   if(deck){
     var cards=$$('.dcard',deck),dashes=$$('.dashes i',deck),count=$('.deck-count',deck),toast=$('.deck-toast',deck);
     var done=$('.deck-done',deck),acts=$$('.deck-acts button',deck),idle=count.textContent;
-    var rtl=document.documentElement.dir==='rtl',at=0,busy=false;
+    var at=0,busy=false,anim=0;
     var keepLabel=$('[data-act=keep] span',deck).textContent,letLabel=$('[data-act=letgo] span',deck).textContent;
 
     cards.forEach(function(c){
@@ -38,25 +90,37 @@
       var s=document.createElement('span');s.textContent=text;toast.appendChild(s);
       clearTimeout(say.t);say.t=setTimeout(function(){toast.textContent=''},2600);
     }
-    /* Each action sends the card off the way the app does: sideways for keep and let go, down
-       for snooze, up for do it. */
+    function place(c,x,y){c.style.transform='translate3d('+x+'px,'+y+'px,0) rotate('+clamp(x/30,-12,12)+'deg)'}
+    /* The card underneath rises to meet you as the top one moves away. */
+    function follow(p){
+      var n=cards[at+1];if(!n)return;
+      if(p===null){n.style.transition='';n.style.transform='';return}
+      n.style.transition='none';n.style.transform='translateY('+(10-10*p)+'px) scale('+(.96+.04*p)+')';
+    }
+    function stamps(c,dx){
+      var p=Math.min(Math.abs(dx)/90,1),keep=rtl?dx<0:dx>0;
+      $('.stamp.k',c).style.opacity=keep?p:0;$('.stamp.l',c).style.opacity=keep?0:p;
+    }
+    /* Buttons send the card off the way the app does: sideways for keep and let go, down for
+       snooze, up for do it. A thrown card is already gone, so it just gets put away. */
     var AWAY={keep:'translateX(120%) rotate(8deg)',letgo:'translateX(-120%) rotate(-8deg)',snooze:'translateY(60px) scale(.9)',do:'translateY(-40px) scale(1.03)'};
-    function act(kind){
+    function act(kind,thrown){
       if(busy||at>=cards.length)return;
       var c=cards[at];
-      busy=true;
-      var away=AWAY[kind];
-      if(rtl&&(kind==='keep'||kind==='letgo'))away=AWAY[kind==='keep'?'letgo':'keep'];
-      c.classList.remove('drag');
-      c.style.transform=away;
+      busy=true;cancelAnimationFrame(anim);
+      if(!thrown){
+        var away=AWAY[kind];
+        if(rtl&&(kind==='keep'||kind==='letgo'))away=AWAY[kind==='keep'?'letgo':'keep'];
+        c.classList.remove('drag');c.style.transform=away;
+      }
       c.classList.add('gone');
       say(kind==='keep'?c.dataset.keep:deck.dataset[kind==='letgo'?'letgo':kind==='snooze'?'snoozed':'done']);
-      at++;
-      setTimeout(function(){layout();busy=false;if(at>=cards.length)done.focus()},reduced?0:260);
+      follow(null);at++;
+      setTimeout(function(){layout();busy=false;if(at>=cards.length)done.focus()},reduced||thrown?0:260);
     }
     function reset(){
       at=0;
-      cards.forEach(function(c){c.classList.remove('gone');c.style.transform='';stamps(c,0)});
+      cards.forEach(function(c){c.classList.remove('gone','drag');c.style.transform='';c.style.transition='';stamps(c,0)});
       toast.textContent='';layout();
       var b=$('[data-act=do]',deck);if(b)b.focus();
     }
@@ -64,43 +128,187 @@
     acts.forEach(function(b){b.addEventListener('click',function(){act(b.dataset.act)})});
     $('.deck-again',deck).addEventListener('click',reset);
 
-    function stamps(c,dx){
-      var p=Math.min(Math.abs(dx)/90,1),keep=rtl?dx<0:dx>0;
-      $('.stamp.k',c).style.opacity=keep?p:0;$('.stamp.l',c).style.opacity=keep?0:p;
+    /* A thrown card keeps its speed (at least 1.4 px/ms) until it's off the deck. */
+    function fly(c,x,y,v){
+      var dir=x>0?1:-1,speed=Math.max(Math.abs(v),1.4)*dir,last=performance.now(),w=deck.offsetWidth;
+      stamps(c,dir*90);follow(1);
+      (function step(t){
+        var dt=Math.min(32,t-last);last=t;x+=speed*dt;y+=speed*dt*.08;place(c,x,y);
+        if(Math.abs(x)<w*1.3)anim=requestAnimationFrame(step);
+        else act((dir>0)!==rtl?'keep':'letgo',true);
+      })(last);
+    }
+    /* A card that didn't go far enough springs back, like the app's (response .35, damping .7). */
+    function springBack(c,x,y,v){
+      var k=320,d=2*.7*Math.sqrt(k),vx=v*1000,vy=0,last=performance.now();
+      (function step(t){
+        var dt=Math.min(.032,(t-last)/1000);last=t;
+        vx+=(-k*x-d*vx)*dt;x+=vx*dt;vy+=(-k*y-d*vy)*dt;y+=vy*dt;
+        if(Math.abs(x)<.5&&Math.abs(vx)<8&&Math.abs(y)<.5){c.style.transform='';c.classList.remove('drag');stamps(c,0);follow(null);return}
+        place(c,x,y);stamps(c,x);follow(Math.min(1,Math.abs(x)/110));
+        anim=requestAnimationFrame(step);
+      })(last);
     }
     /* Dragging: only sideways moves count, so the page still scrolls on a phone. */
     var drag=null;
     deck.addEventListener('pointerdown',function(e){
       var c=e.target.closest('.dcard.top');
       if(!c||busy||e.button>0)return;
-      drag={c:c,x:e.clientX,y:e.clientY,dx:0,on:null,id:e.pointerId,t:Date.now()};
+      cancelAnimationFrame(anim);
+      drag={c:c,x0:e.clientX,y0:e.clientY,x:0,y:0,on:null,id:e.pointerId,hist:[[e.timeStamp,e.clientX]]};
     });
     deck.addEventListener('pointermove',function(e){
       if(!drag||e.pointerId!==drag.id)return;
-      var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      var dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
       if(drag.on===null){
         if(Math.abs(dx)<8&&Math.abs(dy)<8)return;
         drag.on=Math.abs(dx)>Math.abs(dy)*1.2;
         if(!drag.on){drag=null;return}
         drag.c.setPointerCapture(e.pointerId);drag.c.classList.add('drag');
       }
-      drag.dx=dx;
-      drag.c.style.transform='translateX('+dx+'px) rotate('+Math.max(-12,Math.min(12,dx/30))+'deg)';
-      stamps(drag.c,dx);
+      drag.x=dx;drag.y=dy*.2;
+      drag.hist.push([e.timeStamp,e.clientX]);if(drag.hist.length>6)drag.hist.shift();
+      place(drag.c,drag.x,drag.y);stamps(drag.c,dx);follow(Math.min(1,Math.abs(dx)/110));
     });
     function end(e){
       if(!drag||e.pointerId!==drag.id)return;
       var d=drag;drag=null;
       if(!d.on)return;
-      d.c.classList.remove('drag');
-      var v=d.dx/Math.max(1,Date.now()-d.t);
-      if(Math.abs(d.dx)>90||Math.abs(v)>.6&&Math.abs(d.dx)>30){
-        var right=d.dx>0;act((right!==rtl)?'keep':'letgo');stamps(d.c,0);
-      }else{d.c.style.transform='';stamps(d.c,0)}
+      var h=d.hist,first=h[0],lastS=h[h.length-1];
+      for(var i=h.length-1;i>=0&&lastS[0]-h[i][0]<100;i--)first=h[i];
+      var v=(lastS[1]-first[1])/Math.max(16,lastS[0]-first[0]);
+      var th=Math.min(110,deck.offsetWidth*.28);
+      var go=Math.abs(d.x)>th||(Math.abs(v)>.5&&Math.abs(d.x)>30&&(v>0)===(d.x>0));
+      if(reduced){
+        d.c.classList.remove('drag');
+        if(go)act((d.x>0)!==rtl?'keep':'letgo');else{d.c.style.transform='';follow(null)}
+        stamps(d.c,0);return;
+      }
+      if(go)fly(d.c,d.x,d.y,v);else springBack(d.c,d.x,d.y,v);
     }
     deck.addEventListener('pointerup',end);
     deck.addEventListener('pointercancel',end);
     layout();
+  }
+
+  /* ---------- Search demo ---------- */
+  /* The same idea as the app's search, in miniature: a save's own words make it a best match,
+     related words make it close in meaning. Mirrors sd_match in tools/build.py. */
+  var sd=$('#sdemo');
+  if(sd){
+    var sq=$('input',sd),chips=$$('.sd-chip',sd),words=JSON.parse(sd.dataset.words),items=[];
+    $$('.sd-item',sd).forEach(function(li){items[+li.dataset.i]=li});
+    var bestL=$('.sd-best',sd),closeL=$('.sd-close',sd),hb=$('.sd-hb',sd),hc=$('.sd-hc',sd),none=$('.sd-none',sd);
+    var hit=function(ws,q,toks){return ws.toLowerCase().split(/\s+/).some(function(w){return w&&(q.indexOf(w)>-1||toks.some(function(t){return w.indexOf(t)===0}))})};
+    function run(raw,fresh){
+      var q=raw.toLowerCase().trim(),toks=q.split(/[\s,.;:!?¿¡、。，]+/).filter(function(t){return t.length>=3});
+      var best=[],close=[];
+      if(q)words.forEach(function(w,i){if(hit(w[0],q,toks))best.push(i);else if(hit(w[1],q,toks))close.push(i)});
+      items.forEach(function(li){li.hidden=true;li.classList.remove('new')});
+      var k=0;
+      function put(list,el){return function(i){var li=items[i];el.appendChild(li);li.hidden=false;if(fresh){li.style.setProperty('--k',k++);li.classList.add('new')}}}
+      best.forEach(put(best,bestL));close.forEach(put(close,closeL));
+      hb.hidden=!best.length;hc.hidden=!close.length;none.hidden=!!(best.length||close.length);
+      chips.forEach(function(c){c.setAttribute('aria-pressed',String(c.textContent.toLowerCase()===q))});
+    }
+    var typing=0;
+    /* Types a query into the box, a letter at a time, then searches. */
+    function type(text){
+      clearInterval(typing);
+      if(reduced){sq.value=text;run(text,false);return}
+      var i=0;sq.value='';
+      typing=setInterval(function(){
+        sq.value=text.slice(0,++i);
+        if(i>=text.length){clearInterval(typing);run(text,true)}
+      },45);
+    }
+    chips.forEach(function(c){c.addEventListener('click',function(){type(c.textContent)})});
+    var deb=0;
+    sq.addEventListener('input',function(){clearInterval(typing);clearTimeout(deb);deb=setTimeout(function(){run(sq.value,true)},120)});
+    var typed=false;
+    watch(sd,function(on){if(on&&!typed){typed=true;type(chips[0].textContent)}},'0px 0px -30% 0px');
+  }
+
+  /* ---------- Lock Screen and Dynamic Island ---------- */
+  /* The Live Activity's buttons work, and the island opens when you tap it. Both show the same
+     three cards as the deck. The clock shows your time. */
+  var ld=$('#lockdemo');
+  if(ld){
+    var lcards=JSON.parse(ld.dataset.cards),ln=0,island=$('.island',ld),tog=$('.is-toggle',ld),isx=$('.is-x',ld);
+    var lcard=$('.la-card',ld),ldone=$('.la-done',ld),lstat=$('[role=status]',ld);
+    function lrender(){
+      var fin=ln>=lcards.length;
+      ld.dataset.n=ln;island.dataset.n=ln;
+      $$('.ring',ld).forEach(function(r){r.style.setProperty('--p',(ln/lcards.length).toFixed(3))});
+      if(!fin){$$('.la-title',ld).forEach(function(t){t.textContent=lcards[ln].t});$$('.why-t',ld).forEach(function(w){w.textContent=lcards[ln].w})}
+      lcard.hidden=fin;ldone.hidden=!fin;
+      if(fin)setIsland(false);
+    }
+    function setIsland(open){
+      tog.setAttribute('aria-expanded',String(open));
+      if(open){isx.hidden=false;requestAnimationFrame(function(){island.classList.add('open')})}
+      else{island.classList.remove('open');setTimeout(function(){if(!island.classList.contains('open'))isx.hidden=true},reduced?0:300)}
+    }
+    function lact(a){
+      if(ln>=lcards.length)return;
+      lstat.textContent=a==='keep'?lcards[ln].k:ld.dataset[a==='letgo'?'letgo':'snoozed'];
+      if(!reduced){lcard.classList.remove('out');void lcard.offsetWidth;lcard.classList.add('out')}
+      setTimeout(function(){ln++;lrender()},reduced?0:160);
+    }
+    $$('.la-b',ld).forEach(function(b){b.addEventListener('click',function(){lact(b.dataset.a);if(b.closest('.is-x'))setIsland(false)})});
+    tog.addEventListener('click',function(){if(ln<lcards.length)setIsland(tog.getAttribute('aria-expanded')!=='true')});
+    $('.la-again',ld).addEventListener('click',function(){ln=0;lrender();$('.la-card .la-b',ld).focus()});
+    document.addEventListener('click',function(e){if(island.classList.contains('open')&&!e.target.closest('.island'))setIsland(false)});
+    ld.addEventListener('keydown',function(e){if(e.key==='Escape'&&island.classList.contains('open')){setIsland(false);tog.focus()}});
+    /* Your own time and date, in this page's language, the way a Lock Screen shows them. */
+    var tEl=$('[data-time]',ld),dEl=$('[data-date]',ld);
+    function tick(){
+      try{
+        var now=new Date(),loc=lang+'-u-nu-latn';
+        tEl.textContent=new Intl.DateTimeFormat(loc,{hour:'numeric',minute:'2-digit'}).formatToParts(now).filter(function(p){return p.type!=='dayPeriod'}).map(function(p){return p.value}).join('').trim();
+        dEl.textContent=new Intl.DateTimeFormat(loc,{weekday:'long',month:'long',day:'numeric'}).format(now);
+      }catch(err){}
+    }
+    tick();setInterval(tick,20000);
+    lrender();
+  }
+
+  /* ---------- Weekly recap ---------- */
+  /* Five screens that play like the app's recap. Tap the right side for the next one, the left
+     for the one before. It only plays while it's on screen, and Pause stops it. */
+  var rd=$('#recap-demo');
+  if(rd){
+    var pages=$$('.rc-page',rd),rbars=$$('.rc-bars i',rd),pb=$('.rc-pause',rd),pi=0,rtimer=0,paused=reduced,seen=false,DUR=4800;
+    function hold(){rd.classList.toggle('paused',paused||!seen)}
+    function schedule(){clearTimeout(rtimer);if(!paused&&seen)rtimer=setTimeout(function(){show(pi+1)},DUR)}
+    function countUp(){
+      if(reduced)return;
+      $$('.num',pages[0]).forEach(function(n){
+        var to=+n.dataset.n,t0=performance.now();
+        (function step(t){var p=Math.min(1,(t-t0)/900);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(t0);
+      });
+    }
+    function show(i){
+      pi=(i+pages.length)%pages.length;
+      pages.forEach(function(p,k){p.classList.toggle('on',k===pi)});
+      rbars.forEach(function(b,k){b.classList.toggle('done',k<pi);b.classList.remove('cur')});
+      void rbars[pi].offsetWidth;rbars[pi].classList.add('cur');
+      rd.style.setProperty('--dur',DUR+'ms');
+      if(pi===0)countUp();
+      schedule();
+    }
+    $('.rc-next',rd).addEventListener('click',function(){show(pi+1)});
+    $('.rc-prev',rd).addEventListener('click',function(){show(pi-1)});
+    function setPaused(p){
+      paused=p;
+      $('.rp-l',pb).textContent=pb.dataset[p?'play':'pause'];
+      $('.rp-i',pb).innerHTML=p?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5v14l11-7Z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="2.6"/></svg>';
+      hold();if(p)clearTimeout(rtimer);else show(pi);
+    }
+    pb.addEventListener('click',function(){setPaused(!paused)});
+    watch(rd,function(on){seen=on;hold();if(on&&!paused)show(pi);else clearTimeout(rtimer)});
+    if(reduced)setPaused(true);
+    show(0);
   }
 
   /* ---------- Pricing ---------- */
@@ -109,7 +317,31 @@
     b.addEventListener('click',function(){
       var k=b.dataset.bill;
       bill.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
-      $$('.plans [data-y]').forEach(function(el){el.textContent=el.getAttribute('data-'+k)});
+      $$('.plans [data-y]').forEach(function(el){
+        el.textContent=el.getAttribute('data-'+k);
+        el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap');
+      });
     });
   });
+
+  /* The estimator adds up a month of credits and names the plan that covers it. The meter is on
+     a log scale so 10, 300 and 1,500 all fit. */
+  var est=$('#est');
+  if(est){
+    var ranges=$$('input[type=range]',est),etot=$('.est-total span',est),efit=$('.est-fit',est),ebar=$('.meter i',est);
+    var fmt=function(n){var s=String(n);return est.dataset.group==='0'&&n<10000?s:s.replace(/\B(?=(\d{3})+(?!\d))/g,est.dataset.sep)};
+    function eupd(){
+      var t=0;
+      ranges.forEach(function(r){
+        var v=+r.value,txt=est.dataset.count.replace('{n}',fmt(v));
+        t+=v*(+r.dataset.cost);r.nextElementSibling.textContent=txt;r.setAttribute('aria-valuetext',txt);
+      });
+      etot.textContent=est.dataset.total.replace('{n}',fmt(t));
+      var f=est.dataset[t<=10?'free':t<=300?'plus':t<=1500?'pro':'more'];
+      if(efit.textContent!==f)efit.textContent=f;
+      ebar.style.setProperty('--at',(Math.log(t+1)/Math.log(3001)).toFixed(4));
+    }
+    ranges.forEach(function(r){r.addEventListener('input',eupd)});
+    eupd();
+  }
 })();

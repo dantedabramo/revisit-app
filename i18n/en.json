@@ -44,7 +44,6 @@
   "how_link": "See how it works",
   "hero_chips": ["Saved 3 weeks ago", "Joe's Ramen is about 5 minutes away.", "Back for the 3rd time"],
   "hero_facts": ["Free to use", "No account", "Your library stays in your iCloud"],
-  "how_title": "How Revisit works",
   "steps": [
    {"title": "Save it in one tap", "text": "Share from any app, or tap + in Revisit. A link, a photo, a thought, a voice note."},
    {"title": "Revisit sorts it", "text": "It works out what you want to do with it, adds a few tags and picks a good day to bring it back."},
@@ -55,9 +54,7 @@
    "capture": "Quick capture in Revisit with a note being typed, and buttons for a photo, a voice note, a pasted link and a reminder.",
    "library": "Revisit’s Library sorted by intent: To Read, To Try, To Buy, Ideas and Reference.",
    "themes": "Themes in Revisit’s Library: saves grouped into Lisbon trip, Gifts for Sam and more.",
-   "search": "Search in Revisit finding gift ideas, plus related saves that are close in meaning.",
    "item": "A saved article in Revisit with its summary, intent and buttons to open it or read it in reader view.",
-   "recap": "Revisit’s weekly recap: you saved 4 things, revisited 7 and acted on 3.",
    "ipad": "Revisit on iPad with a sidebar and Today’s cards side by side."
   },
   "intents": {"read": "Read", "try": "Try", "buy": "Buy", "idea": "Idea", "reference": "Reference"},
@@ -233,7 +230,15 @@
     {"title": "Deep summary", "text": "Videos, podcasts and long PDFs", "cost": "2"},
     {"title": "Trip plan", "text": "A day plan from places you saved", "cost": "5"}
    ],
-   "fine": "Prices are in US dollars. The App Store shows the price for your country and handles billing. Subscriptions renew automatically until you cancel in Settings. <a href=\"{terms}\">Terms of use</a>."
+   "fine": "Prices are in US dollars. The App Store shows the price for your country and handles billing. Subscriptions renew automatically until you cancel in Settings. <a href=\"{terms}\">Terms of use</a>.",
+   "est_title": "Estimate your month",
+   "est_lede": "Move the sliders to see what you’d use, and which plan covers it.",
+   "est_total": "{n} credits a month",
+   "est_free": "Free covers it.",
+   "est_plus": "Plus covers it.",
+   "est_pro": "Pro covers it.",
+   "est_more": "Pro, plus a credit pack now and then.",
+   "est_count": "{n} a month"
   },
   "faq": {
    "title": "Questions",
@@ -263,6 +268,73 @@
    "fine": "We use your email only to tell you about Revisit’s release. See the <a href=\"{privacy}\">privacy policy</a>.",
    "done_title": "You’re on the list.",
    "done_text": "We’ll write when Revisit is ready for you. Thank you."
+  },
+  "hero_voice": "Voice note",
+  "hero_voice_text": "Book the cabin before prices go up",
+  "story": {
+   "kicker": "How it works",
+   "title": "One save, followed for three weeks.",
+   "wait": {
+    "title": "It waits for a good day",
+    "text": "An article comes back in 2 days. Keep it, and the next visit is a week later, then 3 weeks. Ideas take their time: a week, a month, then a few months."
+   },
+   "comes_back": "Comes back in 2 days",
+   "timeline": ["Saved", "2 days later", "A week after that", "3 weeks after that"],
+   "kept": "Kept",
+   "back": "Back on Today",
+   "saved": "Saved",
+   "today": "Today"
+  },
+  "search_demo": {
+   "label": "Try the search",
+   "placeholder": "Search your saves",
+   "best": "Best matches",
+   "close": "Close in meaning",
+   "none": "Nothing close. Try one of these:",
+   "queries": ["a gift for Sam", "something for dinner", "I can’t sleep", "our trip to Lisbon"],
+   "items": [
+    {"intent": "buy", "img": "", "title": "Pour-over coffee set", "note": "For Sam’s birthday", "words": "gift sam coffee birthday pour", "near": "present kitchen morning"},
+    {"intent": "try", "img": "ramen", "title": "Joe's Ramen", "note": "Spicy miso, cash only", "words": "ramen noodle joe", "near": "dinner lunch eat food restaurant hungry spicy"},
+    {"intent": "read", "img": "winter", "title": "Why we sleep worse in winter", "note": "A morning walk helps", "words": "sleep winter", "near": "tired night bed insomnia rest dark health"},
+    {"intent": "idea", "img": "", "title": "A newsletter about tiny museums", "note": "Back for the 3rd time", "words": "newsletter museum", "near": "project podcast write writing side"},
+    {"intent": "try", "img": "lisbon", "title": "Pastéis de nata in Alfama", "note": "Lisbon trip", "words": "lisbon alfama nata pastel", "near": "trip travel portugal vacation holiday dessert sweet food"},
+    {"intent": "read", "img": "pasta", "title": "Fresh pasta in 20 minutes", "note": "Recipe", "words": "pasta recipe", "near": "dinner cook cooking food italian eat hungry"},
+    {"intent": "buy", "img": "", "title": "Wool socks for long walks", "note": "Merino, two pairs", "words": "socks wool", "near": "gift present winter warm cold walk hike trip"},
+    {"intent": "buy", "img": "", "title": "Handmade ceramic mugs", "note": "Two, in sage green", "words": "mug ceramic", "near": "gift present kitchen coffee tea"},
+    {"intent": "buy", "img": "", "title": "Chamomile tea, the good one", "note": "For slow evenings", "words": "tea chamomile", "near": "sleep night calm evening relax gift present"}
+   ]
+  },
+  "lock_demo": {
+   "hint": "Try it: tap Keep, Snooze or Let go, or tap the Dynamic Island.",
+   "island": "Dynamic Island: your next card",
+   "done": "You’re done for today.",
+   "done_line": "All 3 done · next one tomorrow",
+   "more": "More in Revisit"
+  },
+  "mac": {
+   "left": "{n} left",
+   "quick": "Quick save",
+   "open": "Open Revisit",
+   "hint": "Press ⌥⇧Space anywhere to save something.",
+   "alt": "Revisit on Mac, iPad and iPhone. On the Mac, today’s cards are open from the menu bar."
+  },
+  "recap_demo": {
+   "label": "The weekly recap",
+   "week": "Your week · {a} to {b}",
+   "sentence": "You saved {a} things, revisited {b}, and acted on {c}.",
+   "mood": "You got real things done.",
+   "theme": "Top theme of the week",
+   "theme_name": "Lisbon trip",
+   "theme_count": "6 saves",
+   "vault": "One from the vault",
+   "vault_when": "Saved 9 months ago",
+   "ideas": "Idea check-in",
+   "stale": "{a} ideas you haven't touched in a while.",
+   "bye": "See you next week.",
+   "next": "Next",
+   "prev": "Previous",
+   "pause": "Pause",
+   "play": "Play"
   }
  },
  "support": {
@@ -302,11 +374,7 @@
  "privacy": {
   "title": "Privacy policy",
   "lede": "The short version: your library lives on your devices and in your own iCloud. No account, no ads, no tracking.",
-  "summary": [
-   "What you save stays on your devices and in your private iCloud, which we can’t read.",
-   "When a feature needs a cloud AI, only the text it needs is sent, through our relay, to Google’s Gemini. The relay doesn’t keep it.",
-   "No account, no ads, no analytics and no tracking, in the app or on this website."
-  ],
+  "summary": ["What you save stays on your devices and in your private iCloud, which we can’t read.", "When a feature needs a cloud AI, only the text it needs is sent, through our relay, to Google’s Gemini. The relay doesn’t keep it.", "No account, no ads, no analytics and no tracking, in the app or on this website."],
   "sections": [
    {"h": "Who we are", "p": ["Revisit is made by Dante D’Abramo, an independent developer (“we”). This policy covers the Revisit app for iPhone, iPad and Mac, its widgets and share extension, the relay service the app uses, and this website. To reach us, use the form on the <a href=\"{support}\">support page</a> or <b>Settings → Send feedback</b> in the app."]},
    {"h": "Our approach", "p": ["Revisit is built to work without an account. What you save is stored on your devices and, if you use iCloud, in your own private iCloud storage. We don’t have a copy of your library and can’t read it. A few features need help from a cloud AI; for those, Revisit sends only the text the feature needs, as described below."]},

@@ -44,7 +44,6 @@
   "how_link": "Zo werkt het",
   "hero_chips": ["3 weken geleden bewaard", "Joe’s Ramen is ongeveer 5 minuten hiervandaan.", "Voor de 3e keer terug"],
   "hero_facts": ["Gratis", "Geen account", "Je bibliotheek blijft in je iCloud"],
-  "how_title": "Hoe Revisit werkt",
   "steps": [
    {"title": "Bewaar het met één tik", "text": "Deel vanuit elke app of tik op + in Revisit. Een link, een foto, een gedachte, een spraaknotitie."},
    {"title": "Revisit sorteert het", "text": "Het snapt wat je ermee wilt, voegt een paar tags toe en kiest een goede dag om het terug te brengen."},
@@ -55,9 +54,7 @@
    "capture": "Snel bewaren in Revisit: er wordt een notitie getypt, met knoppen voor een foto, een spraaknotitie, een geplakte link en een herinnering.",
    "library": "De bibliotheek van Revisit, gesorteerd op doel: Te lezen, Te proberen, Te kopen, Ideeën en Naslag.",
    "themes": "Thema’s in de bibliotheek van Revisit: items gegroepeerd in Reis naar Lissabon, Cadeaus voor Sam en meer.",
-   "search": "Zoeken in Revisit vindt cadeau-ideeën, plus items die qua betekenis in de buurt komen.",
    "item": "Een bewaard artikel in Revisit met samenvatting, doel en knoppen om het te openen of in leesweergave te lezen.",
-   "recap": "Het weekoverzicht van Revisit: je bewaarde 4 dingen, bekeek er 7 opnieuw en deed er 3.",
    "ipad": "Revisit op iPad met een navigatiekolom en de kaarten van Vandaag naast elkaar."
   },
   "intents": {"read": "Lezen", "try": "Proberen", "buy": "Kopen", "idea": "Idee", "reference": "Naslag"},
@@ -233,7 +230,15 @@
     {"title": "Diepe samenvatting", "text": "Video’s, podcasts en lange pdf’s", "cost": "2"},
     {"title": "Reisplan", "text": "Een dagplanning met je bewaarde plekken", "cost": "5"}
    ],
-   "fine": "Prijzen in Amerikaanse dollars. De App Store toont de prijs voor jouw land en regelt de betaling. Abonnementen worden automatisch verlengd tot je ze opzegt in Instellingen. <a href=\"{terms}\">Gebruiksvoorwaarden</a>."
+   "fine": "Prijzen in Amerikaanse dollars. De App Store toont de prijs voor jouw land en regelt de betaling. Abonnementen worden automatisch verlengd tot je ze opzegt in Instellingen. <a href=\"{terms}\">Gebruiksvoorwaarden</a>.",
+   "est_title": "Schat je maand in",
+   "est_lede": "Verschuif de schuifjes om te zien wat je zou gebruiken en welk abonnement dat dekt.",
+   "est_total": "{n} credits per maand",
+   "est_free": "Free is genoeg.",
+   "est_plus": "Plus is genoeg.",
+   "est_pro": "Pro is genoeg.",
+   "est_more": "Pro, met af en toe een creditpakket.",
+   "est_count": "{n} per maand"
   },
   "faq": {
    "title": "Vragen",
@@ -263,6 +268,73 @@
    "fine": "We gebruiken je e-mailadres alleen om je te laten weten wanneer Revisit uitkomt. Zie het <a href=\"{privacy}\">privacybeleid</a>.",
    "done_title": "Je staat op de lijst.",
    "done_text": "We laten het je weten als Revisit klaar is voor je. Bedankt."
+  },
+  "hero_voice": "Spraakmemo",
+  "hero_voice_text": "Het huisje boeken voordat de prijzen stijgen",
+  "story": {
+   "kicker": "Zo werkt het",
+   "title": "Eén bewaard item, drie weken gevolgd.",
+   "wait": {
+    "title": "Het wacht op een goede dag",
+    "text": "Een artikel komt na 2 dagen terug. Bewaar je het, dan volgt het volgende bezoek een week later, daarna na 3 weken. Ideeën nemen hun tijd: een week, een maand, dan een paar maanden."
+   },
+   "comes_back": "Komt over 2 dagen terug",
+   "timeline": ["Bewaard", "2 dagen later", "Een week daarna", "3 weken daarna"],
+   "kept": "Bewaard",
+   "back": "Terug in Vandaag",
+   "saved": "Bewaard",
+   "today": "Vandaag"
+  },
+  "search_demo": {
+   "label": "Probeer de zoekfunctie",
+   "placeholder": "Zoek in je bewaarde items",
+   "best": "Beste resultaten",
+   "close": "Verwant in betekenis",
+   "none": "Niets wat erop lijkt. Probeer een van deze:",
+   "queries": ["een cadeau voor Sam", "iets voor het avondeten", "ik kan niet slapen", "onze reis naar Lissabon"],
+   "items": [
+    {"intent": "buy", "img": "", "title": "Pour-over-koffieset", "note": "Voor Sams verjaardag", "words": "cadeau sam koffie verjaardag", "near": "geschenk keuken ochtend"},
+    {"intent": "try", "img": "ramen", "title": "Joe’s Ramen", "note": "Pittige miso, alleen contant", "words": "ramen noedel joe", "near": "avondeten diner lunch eten restaurant honger pittig"},
+    {"intent": "read", "img": "winter", "title": "Waarom we in de winter slechter slapen", "note": "Een ochtendwandeling helpt", "words": "slapen slaap winter", "near": "moe nacht bed slapeloos rust donker gezondheid"},
+    {"intent": "idea", "img": "", "title": "Een nieuwsbrief over piepkleine musea", "note": "Voor de 3e keer terug", "words": "nieuwsbrief newsletter museum musea", "near": "project podcast schrijven"},
+    {"intent": "try", "img": "lisbon", "title": "Pastéis de nata in Alfama", "note": "Reis naar Lissabon", "words": "lissabon alfama nata pastel", "near": "reis vakantie portugal toetje zoet"},
+    {"intent": "read", "img": "pasta", "title": "Verse pasta in 20 minuten", "note": "Recept", "words": "pasta recept", "near": "avondeten diner koken keuken eten italiaans honger"},
+    {"intent": "buy", "img": "", "title": "Wollen sokken voor lange wandelingen", "note": "Merino, twee paar", "words": "sokken wol", "near": "cadeau geschenk winter warm koud wandelen reis"},
+    {"intent": "buy", "img": "", "title": "Handgemaakte keramische mokken", "note": "Twee, in saliegroen", "words": "mok mokken keramiek", "near": "cadeau geschenk keuken koffie thee"},
+    {"intent": "buy", "img": "", "title": "Kamillethee, de goede", "note": "Voor rustige avonden", "words": "thee kamille", "near": "slapen slaap nacht rustig ontspannen cadeau geschenk"}
+   ]
+  },
+  "lock_demo": {
+   "hint": "Probeer het: tik op Bewaar, Snooze of Laat los, of tik op het Dynamic Island.",
+   "island": "Dynamic Island: je volgende kaart",
+   "done": "Je bent klaar voor vandaag.",
+   "done_line": "Alle 3 gedaan · de volgende morgen",
+   "more": "Meer in Revisit"
+  },
+  "mac": {
+   "left": "Nog {n}",
+   "quick": "Snel bewaren",
+   "open": "Open Revisit",
+   "hint": "Druk overal op ⌥⇧Spatie om iets te bewaren.",
+   "alt": "Revisit op Mac, iPad en iPhone. Op de Mac open je de kaarten van vandaag vanuit de menubalk."
+  },
+  "recap_demo": {
+   "label": "Het weekoverzicht",
+   "week": "Jouw week · {a} tot {b}",
+   "sentence": "Je bewaarde {a} dingen, bekeek er {b} opnieuw en deed er {c}.",
+   "mood": "Je hebt echt dingen gedaan.",
+   "theme": "Thema van de week",
+   "theme_name": "Reis naar Lissabon",
+   "theme_count": "6 items",
+   "vault": "Eentje uit het archief",
+   "vault_when": "9 maanden geleden bewaard",
+   "ideas": "Ideeëncheck",
+   "stale": "{a} ideeën die je al een tijd niet hebt bekeken.",
+   "bye": "Tot volgende week.",
+   "next": "Volgende",
+   "prev": "Vorige",
+   "pause": "Pauzeer",
+   "play": "Speel af"
   }
  },
  "support": {
@@ -302,11 +374,7 @@
  "privacy": {
   "title": "Privacybeleid",
   "lede": "Kort gezegd: je bibliotheek woont op je apparaten en in je eigen iCloud. Geen account, geen advertenties, geen tracking.",
-  "summary": [
-   "Wat je bewaart, blijft op je apparaten en in je privé-iCloud, die wij niet kunnen lezen.",
-   "Heeft een functie een cloud-AI nodig, dan wordt alleen de benodigde tekst via onze relay naar Gemini van Google gestuurd. De relay bewaart die niet.",
-   "Geen account, geen advertenties, geen analyses en geen tracking, in de app noch op deze website."
-  ],
+  "summary": ["Wat je bewaart, blijft op je apparaten en in je privé-iCloud, die wij niet kunnen lezen.", "Heeft een functie een cloud-AI nodig, dan wordt alleen de benodigde tekst via onze relay naar Gemini van Google gestuurd. De relay bewaart die niet.", "Geen account, geen advertenties, geen analyses en geen tracking, in de app noch op deze website."],
   "sections": [
    {"h": "Wie we zijn", "p": ["Revisit wordt gemaakt door Dante D’Abramo, een onafhankelijke ontwikkelaar (‘wij’). Dit beleid geldt voor de app Revisit voor iPhone, iPad en Mac, de widgets en de deelextensie, de relaydienst die de app gebruikt en deze website. Neem contact op via het formulier op de <a href=\"{support}\">supportpagina</a> of via <b>Instellingen → Stuur feedback</b> in de app."]},
    {"h": "Onze aanpak", "p": ["Revisit is gemaakt om zonder account te werken. Wat je bewaart, staat op je apparaten en, als je iCloud gebruikt, in je eigen privé-iCloudopslag. We hebben geen kopie van je bibliotheek en kunnen hem niet lezen. Een paar functies hebben hulp van een cloud-AI nodig; daarvoor stuurt Revisit alleen de tekst die de functie nodig heeft, zoals hieronder beschreven."]},

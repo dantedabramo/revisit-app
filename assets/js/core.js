@@ -71,10 +71,20 @@
   }
 
   /* ---------- Forms ---------- */
-  /* The beta sign-up and the support note post to the app's relay (POST /feedback). The relay
-     doesn't send CORS headers, so the request goes out as a plain form post and its answer can't
-     be read: a request that reaches the network counts as sent. Without JavaScript the form posts
-     normally and the relay shows its own thank-you page. */
+  /* The beta sign-up and the support note post to the app's relay (POST /feedback). When the
+     relay allows this site (CORS), its answer is read, so a refusal (a missing message, too many
+     notes) shows the error. When it doesn't, the browser still sends the post but hides the
+     answer. Sending it again would make a duplicate, so instead a GET of the relay's front page checks it
+     can be reached: if it can, the post got there too and counts as sent, as it did before CORS.
+     Without JavaScript the form posts normally and the relay shows its own page. */
+  function post(url,body){
+    return fetch(url,{method:'POST',mode:'cors',body:body,headers:{'Accept':'application/json'}}).then(function(res){
+      if(!res.ok)throw new Error('refused');
+    },function(err){
+      if(navigator.onLine===false)throw err;
+      return fetch(new URL('/',url).href,{method:'GET',mode:'no-cors',cache:'no-store'}).then(function(){});
+    });
+  }
   $$('form[data-sending]').forEach(function(form){
     var msg=$('.form-msg',form),button=$('button[type=submit]',form),label=$('span',button),idle=label.textContent;
     var done=document.getElementById(form.id.replace('-form','-done'));
@@ -88,7 +98,7 @@
       data.forEach(function(v,k){if(k!=='note')body.set(k,String(v).trim())});
       if(note)body.set('message',body.get('message')+'\n\n'+note);
       button.setAttribute('aria-busy','true');label.textContent=form.dataset.sending;say('');
-      fetch(form.action,{method:'POST',mode:'no-cors',body:body}).then(function(){
+      post(form.action,body).then(function(){
         form.hidden=true;if(done){done.hidden=false;done.focus()}
       },function(){say(form.dataset.fail)}).then(function(){button.removeAttribute('aria-busy');label.textContent=idle});
     });

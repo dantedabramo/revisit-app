@@ -44,7 +44,6 @@
   "how_link": "Se hur det fungerar",
   "hero_chips": ["Sparad för 3 veckor sedan", "Joe’s Ramen ligger cirka 5 minuter bort.", "Tillbaka för 3:e gången"],
   "hero_facts": ["Gratis", "Inget konto", "Ditt bibliotek stannar i din iCloud"],
-  "how_title": "Så fungerar Revisit",
   "steps": [
    {"title": "Spara med ett tryck", "text": "Dela från vilken app som helst eller tryck på + i Revisit. En länk, ett foto, en tanke, en röstanteckning."},
    {"title": "Revisit sorterar", "text": "Den förstår vad du vill göra med det, lägger till några taggar och väljer en bra dag att ta fram det igen."},
@@ -55,9 +54,7 @@
    "capture": "Snabbsparande i Revisit där en anteckning skrivs, med knappar för foto, röstanteckning, inklistrad länk och påminnelse.",
    "library": "Revisits bibliotek sorterat efter avsikt: Att läsa, Att testa, Att köpa, Idéer och Referens.",
    "themes": "Teman i Revisits bibliotek: sparade saker grupperade i Lissabonresan, Presenter till Sam och fler.",
-   "search": "Sök i Revisit hittar presentidéer, plus sparade saker som ligger nära i betydelse.",
    "item": "En sparad artikel i Revisit med sammanfattning, avsikt och knappar för att öppna den eller läsa i läsläge.",
-   "recap": "Revisits veckosammanfattning: du sparade 4 saker, återbesökte 7 och tog tag i 3.",
    "ipad": "Revisit på iPad med sidofält och Idags kort sida vid sida."
   },
   "intents": {"read": "Läsa", "try": "Testa", "buy": "Köpa", "idea": "Idé", "reference": "Referens"},
@@ -233,7 +230,15 @@
     {"title": "Djup sammanfattning", "text": "Videor, poddar och långa pdf:er", "cost": "2"},
     {"title": "Reseplan", "text": "En dagsplan från platser du sparat", "cost": "5"}
    ],
-   "fine": "Priserna är i amerikanska dollar. App Store visar priset för ditt land och sköter betalningen. Abonnemang förnyas automatiskt tills du avslutar dem i Inställningar. <a href=\"{terms}\">Användarvillkor</a>."
+   "fine": "Priserna är i amerikanska dollar. App Store visar priset för ditt land och sköter betalningen. Abonnemang förnyas automatiskt tills du avslutar dem i Inställningar. <a href=\"{terms}\">Användarvillkor</a>.",
+   "est_title": "Uppskatta din månad",
+   "est_lede": "Dra i reglagen för att se vad du skulle använda och vilken plan som räcker.",
+   "est_total": "{n} krediter i månaden",
+   "est_free": "Free räcker.",
+   "est_plus": "Plus räcker.",
+   "est_pro": "Pro räcker.",
+   "est_more": "Pro, med ett kreditpaket då och då.",
+   "est_count": "{n} i månaden"
   },
   "faq": {
    "title": "Frågor",
@@ -263,6 +268,73 @@
    "fine": "Vi använder din e-postadress bara för att berätta när Revisit släpps. Se <a href=\"{privacy}\">integritetspolicyn</a>.",
    "done_title": "Du är med på listan.",
    "done_text": "Vi hör av oss när Revisit är redo för dig. Tack."
+  },
+  "hero_voice": "Röstmemo",
+  "hero_voice_text": "Boka stugan innan priserna går upp",
+  "story": {
+   "kicker": "Så funkar det",
+   "title": "En sparad sak, följd i tre veckor.",
+   "wait": {
+    "title": "Den väntar på en bra dag",
+    "text": "En artikel kommer tillbaka efter 2 dagar. Behåller du den kommer nästa besök en vecka senare, sedan efter 3 veckor. Idéer får ta sin tid: en vecka, en månad, sedan några månader."
+   },
+   "comes_back": "Kommer tillbaka om 2 dagar",
+   "timeline": ["Sparat", "2 dagar senare", "En vecka efter det", "3 veckor efter det"],
+   "kept": "Behållen",
+   "back": "Tillbaka i Idag",
+   "saved": "Sparat",
+   "today": "Idag"
+  },
+  "search_demo": {
+   "label": "Testa sökningen",
+   "placeholder": "Sök bland dina sparade saker",
+   "best": "Bästa träffar",
+   "close": "Nära i betydelse",
+   "none": "Inget som liknar. Prova någon av dessa:",
+   "queries": ["en present till Sam", "något till middag", "jag kan inte sova", "vår resa till Lissabon"],
+   "items": [
+    {"intent": "buy", "img": "", "title": "Kaffeset för pour-over", "note": "Till Sams födelsedag", "words": "present sam kaffe födelsedag", "near": "gåva kök morgon"},
+    {"intent": "try", "img": "ramen", "title": "Joe’s Ramen", "note": "Stark miso, bara kontanter", "words": "ramen nudlar joe", "near": "middag lunch äta mat restaurang hungrig stark"},
+    {"intent": "read", "img": "winter", "title": "Därför sover vi sämre på vintern", "note": "En morgonpromenad hjälper", "words": "sova sömn vinter", "near": "trött natt säng sömnlös vila mörker hälsa"},
+    {"intent": "idea", "img": "", "title": "Ett nyhetsbrev om pyttesmå museer", "note": "Tillbaka för 3:e gången", "words": "nyhetsbrev newsletter museum museer", "near": "projekt podd podcast skriva"},
+    {"intent": "try", "img": "lisbon", "title": "Pastéis de nata i Alfama", "note": "Resa till Lissabon", "words": "lissabon alfama nata pastel", "near": "resa semester portugal efterrätt sött mat"},
+    {"intent": "read", "img": "pasta", "title": "Färsk pasta på 20 minuter", "note": "Recept", "words": "pasta recept", "near": "middag laga matlagning äta mat italiensk hungrig"},
+    {"intent": "buy", "img": "", "title": "Ullstrumpor för långa promenader", "note": "Merino, två par", "words": "strumpor ull", "near": "present gåva vinter varm kall promenad vandring resa"},
+    {"intent": "buy", "img": "", "title": "Handgjorda keramikmuggar", "note": "Två, i salviagrönt", "words": "mugg muggar keramik", "near": "present gåva kök kaffe"},
+    {"intent": "buy", "img": "", "title": "Kamomillte, det goda", "note": "För lugna kvällar", "words": "kamomill", "near": "sova sömn natt lugn kväll koppla present gåva"}
+   ]
+  },
+  "lock_demo": {
+   "hint": "Testa: tryck på Behåll, Snooza eller Släpp, eller tryck på Dynamic Island.",
+   "island": "Dynamic Island: ditt nästa kort",
+   "done": "Du är klar för i dag.",
+   "done_line": "Alla 3 klara · nästa i morgon",
+   "more": "Mer i Revisit"
+  },
+  "mac": {
+   "left": "{n} kvar",
+   "quick": "Snabbspara",
+   "open": "Öppna Revisit",
+   "hint": "Tryck ⌥⇧Mellanslag var som helst för att spara något.",
+   "alt": "Revisit på Mac, iPad och iPhone. På Macen öppnar du dagens kort från menyraden."
+  },
+  "recap_demo": {
+   "label": "Veckans sammanfattning",
+   "week": "Din vecka · {a} till {b}",
+   "sentence": "Du sparade {a} saker, återbesökte {b} och gjorde {c}.",
+   "mood": "Du fick verkligen saker gjorda.",
+   "theme": "Veckans tema",
+   "theme_name": "Resa till Lissabon",
+   "theme_count": "6 sparade saker",
+   "vault": "En från arkivet",
+   "vault_when": "Sparad för 9 månader sedan",
+   "ideas": "Idékoll",
+   "stale": "{a} idéer du inte har tittat på på ett tag.",
+   "bye": "Vi ses nästa vecka.",
+   "next": "Nästa",
+   "prev": "Föregående",
+   "pause": "Pausa",
+   "play": "Spela"
   }
  },
  "support": {
@@ -302,11 +374,7 @@
  "privacy": {
   "title": "Integritetspolicy",
   "lede": "Kort sagt: ditt bibliotek bor på dina enheter och i din egen iCloud. Inget konto, ingen reklam, ingen spårning.",
-  "summary": [
-   "Det du sparar stannar på dina enheter och i din privata iCloud, som vi inte kan läsa.",
-   "När en funktion behöver en moln-AI skickas bara den text som behövs, via vårt relä, till Googles Gemini. Reläet sparar den inte.",
-   "Inget konto, ingen reklam, ingen analys och ingen spårning, varken i appen eller på den här webbplatsen."
-  ],
+  "summary": ["Det du sparar stannar på dina enheter och i din privata iCloud, som vi inte kan läsa.", "När en funktion behöver en moln-AI skickas bara den text som behövs, via vårt relä, till Googles Gemini. Reläet sparar den inte.", "Inget konto, ingen reklam, ingen analys och ingen spårning, varken i appen eller på den här webbplatsen."],
   "sections": [
    {"h": "Vilka vi är", "p": ["Revisit görs av Dante D’Abramo, en oberoende utvecklare (”vi”). Den här policyn gäller appen Revisit för iPhone, iPad och Mac, dess widgetar och delningstillägg, relätjänsten som appen använder och den här webbplatsen. Kontakta oss via formuläret på <a href=\"{support}\">supportsidan</a> eller via <b>Inställningar → Skicka feedback</b> i appen."]},
    {"h": "Vårt synsätt", "p": ["Revisit är byggd för att fungera utan konto. Det du sparar lagras på dina enheter och, om du använder iCloud, i ditt eget privata iCloud-utrymme. Vi har ingen kopia av ditt bibliotek och kan inte läsa det. Några funktioner behöver hjälp av en moln-AI; för dem skickar Revisit bara den text funktionen behöver, så som beskrivs nedan."]},

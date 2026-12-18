@@ -44,7 +44,6 @@
   "how_link": "Zobacz, jak to działa",
   "hero_chips": ["Zachowano 3 tygodnie temu", "Joe’s Ramen jest około 5 minut stąd.", "Wraca po raz 3."],
   "hero_facts": ["Za darmo", "Bez konta", "Twoja biblioteka zostaje w twoim iCloud"],
-  "how_title": "Jak działa Revisit",
   "steps": [
    {"title": "Zachowaj jednym stuknięciem", "text": "Udostępnij z dowolnej aplikacji albo stuknij + w Revisit. Link, zdjęcie, myśl, notatka głosowa."},
    {"title": "Revisit porządkuje", "text": "Rozpoznaje, co chcesz z tym zrobić, dodaje kilka tagów i wybiera dobry dzień, żeby ci to przypomnieć."},
@@ -55,9 +54,7 @@
    "capture": "Szybki zapis w Revisit: pisana notatka i przyciski do zdjęcia, notatki głosowej, wklejonego linku i przypomnienia.",
    "library": "Biblioteka Revisit uporządkowana według zamiaru: Do czytania, Do wypróbowania, Do kupienia, Pomysły i Źródło.",
    "themes": "Tematy w bibliotece Revisit: rzeczy zgrupowane w Wyjazd do Lizbony, Prezenty dla Sama i inne.",
-   "search": "Wyszukiwanie w Revisit znajduje pomysły na prezent oraz rzeczy o podobnym znaczeniu.",
    "item": "Zachowany artykuł w Revisit ze streszczeniem, zamiarem i przyciskami, by go otworzyć lub przeczytać w widoku czytnika.",
-   "recap": "Podsumowanie tygodnia w Revisit: zachowano 4 rzeczy, wrócono do 7 i zrobiono 3.",
    "ipad": "Revisit na iPadzie z paskiem bocznym i kartami Dzisiaj obok siebie."
   },
   "intents": {"read": "Czytać", "try": "Wypróbować", "buy": "Kupić", "idea": "Pomysł", "reference": "Źródło"},
@@ -233,7 +230,15 @@
     {"title": "Dokładne streszczenie", "text": "Filmy, podcasty i długie PDF-y", "cost": "2"},
     {"title": "Plan podróży", "text": "Plan dnia z zachowanych miejsc", "cost": "5"}
    ],
-   "fine": "Ceny w dolarach amerykańskich. App Store pokazuje cenę dla twojego kraju i zajmuje się płatnościami. Subskrypcje odnawiają się automatycznie, dopóki nie anulujesz ich w Ustawieniach. <a href=\"{terms}\">Warunki korzystania</a>."
+   "fine": "Ceny w dolarach amerykańskich. App Store pokazuje cenę dla twojego kraju i zajmuje się płatnościami. Subskrypcje odnawiają się automatycznie, dopóki nie anulujesz ich w Ustawieniach. <a href=\"{terms}\">Warunki korzystania</a>.",
+   "est_title": "Oszacuj swój miesiąc",
+   "est_lede": "Przesuń suwaki, aby zobaczyć, ile byś używać i który plan to pokrywa.",
+   "est_total": "{n} kredytów miesięcznie",
+   "est_free": "Wystarczy Free.",
+   "est_plus": "Wystarczy Plus.",
+   "est_pro": "Wystarczy Pro.",
+   "est_more": "Pro, z pakietem kredytów od czasu do czasu.",
+   "est_count": "{n} miesięcznie"
   },
   "faq": {
    "title": "Pytania",
@@ -263,6 +268,73 @@
    "fine": "Używamy twojego e-maila tylko po to, by dać znać o premierze Revisit. Zobacz <a href=\"{privacy}\">politykę prywatności</a>.",
    "done_title": "Jesteś na liście.",
    "done_text": "Napiszemy, gdy Revisit będzie dla ciebie gotowy. Dziękujemy."
+  },
+  "hero_voice": "Notatka głosowa",
+  "hero_voice_text": "Zarezerwować domek, zanim ceny pójdą w górę",
+  "story": {
+   "kicker": "Jak to działa",
+   "title": "Jedna zapisana rzecz przez trzy tygodnie.",
+   "wait": {
+    "title": "Czeka na dobry dzień",
+    "text": "Artykuł wraca po 2 dniach. Zachowaj go, a następna wizyta będzie tydzień później, potem po 3 tygodniach. Pomysły mają więcej czasu: tydzień, miesiąc, potem kilka miesięcy."
+   },
+   "comes_back": "Wróci za 2 dni",
+   "timeline": ["Zachowano", "2 dni później", "Tydzień później", "3 tygodnie później"],
+   "kept": "Zachowano",
+   "back": "Znów w Dzisiaj",
+   "saved": "Zachowano",
+   "today": "Dzisiaj"
+  },
+  "search_demo": {
+   "label": "Wypróbuj wyszukiwanie",
+   "placeholder": "Szukaj w zapisanych",
+   "best": "Najlepsze wyniki",
+   "close": "Bliskie znaczeniem",
+   "none": "Nic podobnego. Spróbuj jednego z tych:",
+   "queries": ["prezent dla Sama", "coś na kolację", "nie mogę zasnąć", "nasza podróż do Lizbony"],
+   "items": [
+    {"intent": "buy", "img": "", "title": "Zestaw do kawy przelewowej", "note": "Na urodziny Sama", "words": "prezent sam kawa urodziny", "near": "upominek kuchnia poranek"},
+    {"intent": "try", "img": "ramen", "title": "Joe’s Ramen", "note": "Ostre miso, tylko gotówka", "words": "ramen makaron joe", "near": "kolacj obiad jedzeni jeść restaurac głód ostr"},
+    {"intent": "read", "img": "winter", "title": "Dlaczego zimą śpimy gorzej", "note": "Poranny spacer pomaga", "words": "sen spać zasn zima", "near": "zmęczenie noc łóżko bezsenność odpoczynek ciemno zdrowie"},
+    {"intent": "idea", "img": "", "title": "Newsletter o maleńkich muzeach", "note": "Wraca po raz 3.", "words": "newsletter muze", "near": "projekt podcast pisać pisanie"},
+    {"intent": "try", "img": "lisbon", "title": "Pastéis de nata w Alfamie", "note": "Podróż do Lizbony", "words": "lizbon alfama nata pastel", "near": "podróż wakacje portugalia deser słodkie jedzenie"},
+    {"intent": "read", "img": "pasta", "title": "Świeży makaron w 20 minut", "note": "Przepis", "words": "makaron pasta przepis", "near": "kolacj obiad gotow kuchni jedzeni włosk głód"},
+    {"intent": "buy", "img": "", "title": "Wełniane skarpety na długie spacery", "note": "Merino, dwie pary", "words": "skarpet wełn", "near": "prezent upominek zima ciepło zimno spacer wędrówka podróż"},
+    {"intent": "buy", "img": "", "title": "Ręcznie robione kubki ceramiczne", "note": "Dwa, szałwiowa zieleń", "words": "kubek kubki ceramik", "near": "prezent upominek kuchnia kawa herbata"},
+    {"intent": "buy", "img": "", "title": "Herbata rumiankowa, ta dobra", "note": "Na spokojne wieczory", "words": "herbata rumianek", "near": "sen spać zasn noc spokój wieczór relaks prezent upominek"}
+   ]
+  },
+  "lock_demo": {
+   "hint": "Spróbuj: stuknij Zachowaj, Odłóż lub Odpuść albo stuknij Dynamic Island.",
+   "island": "Dynamic Island: twoja następna karta",
+   "done": "Na dziś koniec.",
+   "done_line": "Wszystkie 3 zrobione · następna jutro",
+   "more": "Więcej w Revisit"
+  },
+  "mac": {
+   "left": "Zostało: {n}",
+   "quick": "Szybki zapis",
+   "open": "Otwórz Revisit",
+   "hint": "Naciśnij ⌥⇧Spację w dowolnym miejscu, aby coś zapisać.",
+   "alt": "Revisit na Macu, iPadzie i iPhonie. Na Macu dzisiejsze karty otwierasz z paska menu."
+  },
+  "recap_demo": {
+   "label": "Podsumowanie tygodnia",
+   "week": "Twój tydzień · {a}–{b}",
+   "sentence": "Zapisane: {a}. Powroty: {b}. Zrobione: {c}.",
+   "mood": "Naprawdę coś załatwiłeś.",
+   "theme": "Temat tygodnia",
+   "theme_name": "Podróż do Lizbony",
+   "theme_count": "6 zapisanych rzeczy",
+   "vault": "Coś z archiwum",
+   "vault_when": "Zapisano 9 miesięcy temu",
+   "ideas": "Przegląd pomysłów",
+   "stale": "Pomysły, do których dawno nie zaglądałeś: {a}.",
+   "bye": "Do zobaczenia za tydzień.",
+   "next": "Dalej",
+   "prev": "Wstecz",
+   "pause": "Wstrzymaj",
+   "play": "Odtwórz"
   }
  },
  "support": {
@@ -302,11 +374,7 @@
  "privacy": {
   "title": "Polityka prywatności",
   "lede": "W skrócie: twoja biblioteka mieszka na twoich urządzeniach i w twoim własnym iCloud. Bez konta, bez reklam, bez śledzenia.",
-  "summary": [
-   "To, co zachowujesz, zostaje na twoich urządzeniach i w twoim prywatnym iCloud, którego nie możemy czytać.",
-   "Gdy funkcja potrzebuje AI w chmurze, przez nasz przekaźnik do Gemini od Google trafia tylko niezbędny tekst. Przekaźnik go nie przechowuje.",
-   "Bez konta, reklam, analityki i śledzenia, ani w aplikacji, ani na tej stronie."
-  ],
+  "summary": ["To, co zachowujesz, zostaje na twoich urządzeniach i w twoim prywatnym iCloud, którego nie możemy czytać.", "Gdy funkcja potrzebuje AI w chmurze, przez nasz przekaźnik do Gemini od Google trafia tylko niezbędny tekst. Przekaźnik go nie przechowuje.", "Bez konta, reklam, analityki i śledzenia, ani w aplikacji, ani na tej stronie."],
   "sections": [
    {"h": "Kim jesteśmy", "p": ["Revisit tworzy Dante D’Abramo, niezależny deweloper („my”). Ta polityka obejmuje aplikację Revisit na iPhone’a, iPada i Maca, jej widżety i rozszerzenie udostępniania, usługę przekaźnika, z której korzysta aplikacja, oraz tę stronę. Skontaktuj się z nami przez formularz na <a href=\"{support}\">stronie pomocy</a> albo w aplikacji przez <b>Ustawienia → Wyślij opinię</b>."]},
    {"h": "Nasze podejście", "p": ["Revisit działa bez konta. To, co zachowujesz, jest przechowywane na twoich urządzeniach, a jeśli korzystasz z iCloud, także w twoim prywatnym miejscu w iCloud. Nie mamy kopii twojej biblioteki i nie możemy jej czytać. Kilka funkcji potrzebuje pomocy AI w chmurze; wtedy Revisit wysyła tylko tekst, którego funkcja potrzebuje, jak opisano niżej."]},

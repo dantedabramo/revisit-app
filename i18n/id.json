@@ -44,7 +44,6 @@
   "how_link": "Lihat cara kerjanya",
   "hero_chips": ["Disimpan 3 minggu lalu", "Joe's Ramen sekitar 5 menit dari sini.", "Kembali untuk ketiga kalinya"],
   "hero_facts": ["Gratis dipakai", "Tanpa akun", "Perpustakaanmu tetap di iCloud-mu"],
-  "how_title": "Cara kerja Revisit",
   "steps": [
    {"title": "Simpan dengan sekali ketuk", "text": "Bagikan dari app mana pun, atau ketuk + di Revisit. Tautan, foto, pikiran, catatan suara."},
    {"title": "Revisit merapikannya", "text": "Revisit memahami apa yang ingin kamu lakukan dengannya, menambahkan beberapa tag, dan memilih hari yang pas untuk mengembalikannya."},
@@ -55,9 +54,7 @@
    "capture": "Simpan cepat di Revisit dengan catatan yang sedang diketik, serta tombol untuk foto, catatan suara, tempel tautan, dan pengingat.",
    "library": "Perpustakaan Revisit yang diurutkan menurut tujuan: Untuk Dibaca, Untuk Dicoba, Untuk Dibeli, Ide, dan Referensi.",
    "themes": "Tema di Perpustakaan Revisit: simpanan dikelompokkan menjadi Perjalanan ke Lisbon, Hadiah untuk Sam, dan lainnya.",
-   "search": "Pencarian di Revisit menemukan ide hadiah, plus simpanan terkait yang maknanya mirip.",
    "item": "Artikel tersimpan di Revisit dengan ringkasan, tujuan, dan tombol untuk membukanya atau membacanya di tampilan pembaca.",
-   "recap": "Rangkuman mingguan Revisit: kamu menyimpan 4 hal, membuka kembali 7, dan menindaklanjuti 3.",
    "ipad": "Revisit di iPad dengan bar samping dan kartu Hari Ini berdampingan."
   },
   "intents": {"read": "Baca", "try": "Coba", "buy": "Beli", "idea": "Ide", "reference": "Referensi"},
@@ -233,7 +230,15 @@
     {"title": "Ringkasan mendalam", "text": "Video, podcast, dan PDF panjang", "cost": "2"},
     {"title": "Rencana perjalanan", "text": "Rencana harian dari tempat yang kamu simpan", "cost": "5"}
    ],
-   "fine": "Harga dalam dolar AS. App Store menampilkan harga untuk negaramu dan mengurus penagihan. Langganan diperpanjang otomatis sampai kamu membatalkannya di Pengaturan. <a href=\"{terms}\">Ketentuan penggunaan</a>."
+   "fine": "Harga dalam dolar AS. App Store menampilkan harga untuk negaramu dan mengurus penagihan. Langganan diperpanjang otomatis sampai kamu membatalkannya di Pengaturan. <a href=\"{terms}\">Ketentuan penggunaan</a>.",
+   "est_title": "Perkirakan bulanmu",
+   "est_lede": "Geser penggeser untuk melihat apa yang akan kamu pakai dan paket mana yang cukup.",
+   "est_total": "{n} kredit sebulan",
+   "est_free": "Free sudah cukup.",
+   "est_plus": "Plus sudah cukup.",
+   "est_pro": "Pro sudah cukup.",
+   "est_more": "Pro, sesekali dengan paket kredit.",
+   "est_count": "{n} sebulan"
   },
   "faq": {
    "title": "Pertanyaan",
@@ -263,6 +268,73 @@
    "fine": "Kami memakai emailmu hanya untuk memberi tahu peluncuran Revisit. Lihat <a href=\"{privacy}\">kebijakan privasi</a>.",
    "done_title": "Kamu sudah terdaftar.",
    "done_text": "Kami akan menulis saat Revisit siap untukmu. Terima kasih."
+  },
+  "hero_voice": "Memo suara",
+  "hero_voice_text": "Pesan pondok sebelum harganya naik",
+  "story": {
+   "kicker": "Cara kerjanya",
+   "title": "Satu simpanan, diikuti selama tiga minggu.",
+   "wait": {
+    "title": "Ia menunggu hari yang tepat",
+    "text": "Artikel kembali setelah 2 hari. Simpan, dan kunjungan berikutnya seminggu kemudian, lalu 3 minggu kemudian. Ide tidak terburu-buru: seminggu, sebulan, lalu beberapa bulan."
+   },
+   "comes_back": "Kembali dalam 2 hari",
+   "timeline": ["Disimpan", "2 hari kemudian", "Seminggu setelahnya", "3 minggu setelahnya"],
+   "kept": "Disimpan",
+   "back": "Kembali di Hari Ini",
+   "saved": "Disimpan",
+   "today": "Hari Ini"
+  },
+  "search_demo": {
+   "label": "Coba pencariannya",
+   "placeholder": "Cari simpananmu",
+   "best": "Hasil terbaik",
+   "close": "Mirip maknanya",
+   "none": "Tidak ada yang mirip. Coba salah satu ini:",
+   "queries": ["hadiah untuk Sam", "sesuatu untuk makan malam", "aku susah tidur", "perjalanan kita ke Lisbon"],
+   "items": [
+    {"intent": "buy", "img": "", "title": "Set kopi pour-over", "note": "Untuk ulang tahun Sam", "words": "hadiah sam kopi ulang", "near": "kado dapur pagi"},
+    {"intent": "try", "img": "ramen", "title": "Joe's Ramen", "note": "Miso pedas, hanya tunai", "words": "ramen mi joe", "near": "makan malam siang restoran lapar pedas"},
+    {"intent": "read", "img": "winter", "title": "Kenapa tidur kita lebih buruk di musim dingin", "note": "Jalan pagi membantu", "words": "tidur musim dingin", "near": "lelah kasur insomnia istirahat gelap sehat"},
+    {"intent": "idea", "img": "", "title": "Buletin tentang museum mungil", "note": "Kembali untuk ketiga kalinya", "words": "buletin newsletter museum", "near": "proyek podcast menulis tulisan"},
+    {"intent": "try", "img": "lisbon", "title": "Pastéis de nata di Alfama", "note": "Perjalanan ke Lisbon", "words": "lisbon alfama nata pastel", "near": "perjalanan liburan portugal pencuci manis"},
+    {"intent": "read", "img": "pasta", "title": "Pasta segar dalam 20 menit", "note": "Resep", "words": "pasta resep", "near": "makan malam masak dapur italia lapar"},
+    {"intent": "buy", "img": "", "title": "Kaus kaki wol untuk jalan jauh", "note": "Merino, dua pasang", "words": "kaus wol", "near": "hadiah kado dingin hangat jalan mendaki perjalanan"},
+    {"intent": "buy", "img": "", "title": "Mug keramik buatan tangan", "note": "Dua, hijau sage", "words": "mug keramik", "near": "hadiah kado dapur kopi teh"},
+    {"intent": "buy", "img": "", "title": "Teh kamomil, yang enak", "note": "Untuk malam yang santai", "words": "teh kamomil", "near": "tidur tenang santai rileks hadiah kado"}
+   ]
+  },
+  "lock_demo": {
+   "hint": "Coba: ketuk Simpan, Tunda, atau Lepas, atau ketuk Dynamic Island.",
+   "island": "Dynamic Island: kartu berikutnya",
+   "done": "Selesai untuk hari ini.",
+   "done_line": "Ketiganya selesai · berikutnya besok",
+   "more": "Lainnya di Revisit"
+  },
+  "mac": {
+   "left": "{n} tersisa",
+   "quick": "Simpan cepat",
+   "open": "Buka Revisit",
+   "hint": "Tekan ⌥⇧Spasi di mana saja untuk menyimpan sesuatu.",
+   "alt": "Revisit di Mac, iPad, dan iPhone. Di Mac, kartu hari ini dibuka dari bar menu."
+  },
+  "recap_demo": {
+   "label": "Rekap mingguan",
+   "week": "Minggumu · {a} sampai {b}",
+   "sentence": "Kamu menyimpan {a} hal, meninjau {b}, dan mengerjakan {c}.",
+   "mood": "Kamu benar-benar menyelesaikan banyak hal.",
+   "theme": "Tema minggu ini",
+   "theme_name": "Perjalanan ke Lisbon",
+   "theme_count": "6 simpanan",
+   "vault": "Satu dari arsip",
+   "vault_when": "Disimpan 9 bulan lalu",
+   "ideas": "Cek ide",
+   "stale": "{a} ide yang sudah lama tidak kamu sentuh.",
+   "bye": "Sampai minggu depan.",
+   "next": "Berikutnya",
+   "prev": "Sebelumnya",
+   "pause": "Jeda",
+   "play": "Putar"
   }
  },
  "support": {
@@ -302,11 +374,7 @@
  "privacy": {
   "title": "Kebijakan privasi",
   "lede": "Versi singkatnya: perpustakaanmu ada di perangkatmu dan di iCloud milikmu. Tanpa akun, tanpa iklan, tanpa pelacakan.",
-  "summary": [
-   "Yang kamu simpan tetap di perangkatmu dan di iCloud pribadimu, yang tidak bisa kami baca.",
-   "Saat sebuah fitur butuh AI cloud, hanya teks yang diperlukan yang dikirim, lewat relay kami, ke Gemini milik Google. Relay tidak menyimpannya.",
-   "Tanpa akun, tanpa iklan, tanpa analitik, dan tanpa pelacakan, di app maupun di situs web ini."
-  ],
+  "summary": ["Yang kamu simpan tetap di perangkatmu dan di iCloud pribadimu, yang tidak bisa kami baca.", "Saat sebuah fitur butuh AI cloud, hanya teks yang diperlukan yang dikirim, lewat relay kami, ke Gemini milik Google. Relay tidak menyimpannya.", "Tanpa akun, tanpa iklan, tanpa analitik, dan tanpa pelacakan, di app maupun di situs web ini."],
   "sections": [
    {"h": "Siapa kami", "p": ["Revisit dibuat oleh Dante D’Abramo, pengembang independen (“kami”). Kebijakan ini mencakup app Revisit untuk iPhone, iPad, dan Mac, widget dan ekstensi berbaginya, layanan relay yang dipakai app, dan situs web ini. Untuk menghubungi kami, gunakan formulir di <a href=\"{support}\">halaman dukungan</a> atau <b>Pengaturan → Kirim masukan</b> di app."]},
    {"h": "Pendekatan kami", "p": ["Revisit dibuat untuk berfungsi tanpa akun. Yang kamu simpan disimpan di perangkatmu dan, jika kamu memakai iCloud, di penyimpanan iCloud pribadimu. Kami tidak punya salinan perpustakaanmu dan tidak bisa membacanya. Beberapa fitur butuh bantuan AI cloud; untuk itu, Revisit hanya mengirim teks yang dibutuhkan fitur tersebut, seperti dijelaskan di bawah."]},

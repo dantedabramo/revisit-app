@@ -44,7 +44,6 @@
   "how_link": "So funktioniert’s",
   "hero_chips": ["Vor 3 Wochen gesichert", "Joe’s Ramen ist etwa 5 Minuten entfernt.", "Zum 3. Mal wieder da"],
   "hero_facts": ["Kostenlos", "Kein Account", "Deine Bibliothek bleibt in deiner iCloud"],
-  "how_title": "So funktioniert Revisit",
   "steps": [
    {"title": "Mit einem Tipp sichern", "text": "Teile aus jeder App oder tippe in Revisit auf +. Ein Link, ein Foto, ein Gedanke, eine Sprachnotiz."},
    {"title": "Revisit sortiert", "text": "Es erkennt, was du damit vorhast, vergibt ein paar Tags und sucht einen guten Tag aus, um es zurückzubringen."},
@@ -55,9 +54,7 @@
    "capture": "Schnell sichern in Revisit: eine Notiz wird getippt, mit Tasten für Foto, Sprachnotiz, eingesetzten Link und Erinnerung.",
    "library": "Die Bibliothek von Revisit, sortiert nach Absicht: Zum Lesen, Zum Testen, Zum Kaufen, Ideen und Referenz.",
    "themes": "Themen in der Bibliothek von Revisit: Gesichertes, gruppiert in Lissabon-Reise, Geschenke für Sam und mehr.",
-   "search": "Die Suche in Revisit findet Geschenkideen und dazu Gesichertes mit ähnlicher Bedeutung.",
    "item": "Ein gesicherter Artikel in Revisit mit Zusammenfassung, Absicht und Tasten zum Öffnen oder Lesen in der Reader-Ansicht.",
-   "recap": "Der Wochenrückblick von Revisit: Du hast 4 Dinge gesichert, 7 wieder angesehen und 3 erledigt.",
    "ipad": "Revisit auf dem iPad mit Seitenleiste und den Karten von Heute nebeneinander."
   },
   "intents": {"read": "Lesen", "try": "Testen", "buy": "Kaufen", "idea": "Idee", "reference": "Referenz"},
@@ -233,7 +230,15 @@
     {"title": "Ausführliche Zusammenfassung", "text": "Videos, Podcasts und lange PDFs", "cost": "2"},
     {"title": "Reiseplan", "text": "Ein Tagesplan aus deinen gesicherten Orten", "cost": "5"}
    ],
-   "fine": "Preise in US-Dollar. Der App Store zeigt den Preis für dein Land und kümmert sich um die Abrechnung. Abos verlängern sich automatisch, bis du sie in den Einstellungen kündigst. <a href=\"{terms}\">Nutzungsbedingungen</a>."
+   "fine": "Preise in US-Dollar. Der App Store zeigt den Preis für dein Land und kümmert sich um die Abrechnung. Abos verlängern sich automatisch, bis du sie in den Einstellungen kündigst. <a href=\"{terms}\">Nutzungsbedingungen</a>.",
+   "est_title": "Schätz deinen Monat",
+   "est_lede": "Verschieb die Regler und sieh, was du nutzen würdest und welcher Plan reicht.",
+   "est_total": "{n} Credits im Monat",
+   "est_free": "Free reicht.",
+   "est_plus": "Plus reicht.",
+   "est_pro": "Pro reicht.",
+   "est_more": "Pro, ab und zu mit einem Credit-Paket.",
+   "est_count": "{n} im Monat"
   },
   "faq": {
    "title": "Fragen",
@@ -263,6 +268,73 @@
    "fine": "Wir nutzen deine E-Mail-Adresse nur, um dir den Start von Revisit mitzuteilen. Siehe <a href=\"{privacy}\">Datenschutzerklärung</a>.",
    "done_title": "Du bist auf der Liste.",
    "done_text": "Wir melden uns, wenn Revisit für dich bereit ist. Danke."
+  },
+  "hero_voice": "Sprachnotiz",
+  "hero_voice_text": "Die Hütte buchen, bevor die Preise steigen",
+  "story": {
+   "kicker": "So funktioniert’s",
+   "title": "Eine Sache, drei Wochen lang begleitet.",
+   "wait": {
+    "title": "Es wartet auf einen guten Tag",
+    "text": "Ein Artikel kommt nach 2 Tagen wieder. Behältst du ihn, kommt er eine Woche später wieder, dann nach 3 Wochen. Ideen lassen sich Zeit: eine Woche, einen Monat, dann ein paar Monate."
+   },
+   "comes_back": "Kommt in 2 Tagen wieder",
+   "timeline": ["Gesichert", "2 Tage später", "Eine Woche danach", "3 Wochen danach"],
+   "kept": "Behalten",
+   "back": "Wieder in Heute",
+   "saved": "Gesichert",
+   "today": "Heute"
+  },
+  "search_demo": {
+   "label": "Probier die Suche aus",
+   "placeholder": "Deine Einträge durchsuchen",
+   "best": "Beste Treffer",
+   "close": "Ähnlich in der Bedeutung",
+   "none": "Nichts Passendes. Probier eine davon:",
+   "queries": ["ein Geschenk für Sam", "was zum Abendessen", "ich kann nicht schlafen", "unsere Lissabon-Reise"],
+   "items": [
+    {"intent": "buy", "img": "", "title": "Pour-over-Kaffeeset", "note": "Für Sams Geburtstag", "words": "geschenk sam kaffee geburtstag", "near": "präsent küche morgen"},
+    {"intent": "try", "img": "ramen", "title": "Joe’s Ramen", "note": "Scharfes Miso, nur Barzahlung", "words": "ramen nudel joe", "near": "abendessen mittagessen essen restaurant hunger scharf"},
+    {"intent": "read", "img": "winter", "title": "Warum wir im Winter schlechter schlafen", "note": "Ein Morgenspaziergang hilft", "words": "schlaf winter", "near": "müde nacht bett schlaflos ruhe dunkel gesundheit"},
+    {"intent": "idea", "img": "", "title": "Ein Newsletter über winzige Museen", "note": "Zum 3. Mal wieder da", "words": "newsletter museum museen", "near": "projekt podcast schreiben"},
+    {"intent": "try", "img": "lisbon", "title": "Pastéis de nata in der Alfama", "note": "Lissabon-Reise", "words": "lissabon alfama nata pastel", "near": "reise urlaub portugal dessert süß"},
+    {"intent": "read", "img": "pasta", "title": "Frische Pasta in 20 Minuten", "note": "Rezept", "words": "pasta nudeln rezept", "near": "abendessen kochen küche essen italienisch hunger"},
+    {"intent": "buy", "img": "", "title": "Wollsocken für lange Spaziergänge", "note": "Merino, zwei Paar", "words": "socken wolle", "near": "geschenk präsent winter warm kalt wandern spazieren reise"},
+    {"intent": "buy", "img": "", "title": "Handgemachte Keramikbecher", "note": "Zwei, in Salbeigrün", "words": "becher tasse keramik", "near": "geschenk präsent küche kaffee tee"},
+    {"intent": "buy", "img": "", "title": "Kamillentee, der gute", "note": "Für ruhige Abende", "words": "tee kamille", "near": "schlaf nacht ruhig feierabend entspannen geschenk präsent"}
+   ]
+  },
+  "lock_demo": {
+   "hint": "Probier’s aus: Tippe auf Behalten, Später oder Loslassen, oder auf die Dynamic Island.",
+   "island": "Dynamic Island: deine nächste Karte",
+   "done": "Für heute bist du fertig.",
+   "done_line": "Alle 3 erledigt · die nächste morgen",
+   "more": "Mehr in Revisit"
+  },
+  "mac": {
+   "left": "Noch {n}",
+   "quick": "Schnell sichern",
+   "open": "Revisit öffnen",
+   "hint": "Drück ⌥⇧Leertaste irgendwo, um etwas zu sichern.",
+   "alt": "Revisit auf Mac, iPad und iPhone. Auf dem Mac öffnen sich die Karten von heute über die Menüleiste."
+  },
+  "recap_demo": {
+   "label": "Der Wochenrückblick",
+   "week": "Deine Woche · {a} bis {b}",
+   "sentence": "Du hast {a} Dinge gespeichert, {b} wiederentdeckt und {c} erledigt.",
+   "mood": "Du hast richtig was geschafft.",
+   "theme": "Thema der Woche",
+   "theme_name": "Lissabon-Reise",
+   "theme_count": "6 Einträge",
+   "vault": "Einer aus dem Archiv",
+   "vault_when": "Vor 9 Monaten gesichert",
+   "ideas": "Ideen-Check",
+   "stale": "{a} Ideen, die du länger nicht angeschaut hast.",
+   "bye": "Bis nächste Woche.",
+   "next": "Weiter",
+   "prev": "Zurück",
+   "pause": "Pause",
+   "play": "Abspielen"
   }
  },
  "support": {
@@ -302,11 +374,7 @@
  "privacy": {
   "title": "Datenschutzerklärung",
   "lede": "Kurz gesagt: Deine Bibliothek lebt auf deinen Geräten und in deiner eigenen iCloud. Kein Account, keine Werbung, kein Tracking.",
-  "summary": [
-   "Was du sicherst, bleibt auf deinen Geräten und in deiner privaten iCloud, die wir nicht lesen können.",
-   "Braucht eine Funktion eine Cloud-KI, wird nur der nötige Text über unser Relay an Googles Gemini gesendet. Das Relay speichert ihn nicht.",
-   "Kein Account, keine Werbung, keine Analyse-Tools und kein Tracking, weder in der App noch auf dieser Website."
-  ],
+  "summary": ["Was du sicherst, bleibt auf deinen Geräten und in deiner privaten iCloud, die wir nicht lesen können.", "Braucht eine Funktion eine Cloud-KI, wird nur der nötige Text über unser Relay an Googles Gemini gesendet. Das Relay speichert ihn nicht.", "Kein Account, keine Werbung, keine Analyse-Tools und kein Tracking, weder in der App noch auf dieser Website."],
   "sections": [
    {"h": "Wer wir sind", "p": ["Revisit wird von Dante D’Abramo entwickelt, einem unabhängigen Entwickler („wir“). Diese Erklärung gilt für die App Revisit für iPhone, iPad und Mac, ihre Widgets und ihre Teilen-Erweiterung, den Relay-Dienst, den die App nutzt, und diese Website. Du erreichst uns über das Formular auf der <a href=\"{support}\">Support-Seite</a> oder in der App über <b>Einstellungen → Feedback senden</b>."]},
    {"h": "Unser Ansatz", "p": ["Revisit ist so gebaut, dass es ohne Account funktioniert. Was du sicherst, wird auf deinen Geräten gespeichert und, wenn du iCloud nutzt, in deinem eigenen privaten iCloud-Speicher. Wir haben keine Kopie deiner Bibliothek und können sie nicht lesen. Einige Funktionen brauchen die Hilfe einer Cloud-KI; dafür sendet Revisit nur den Text, den die Funktion braucht, wie unten beschrieben."]},
