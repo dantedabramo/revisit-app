@@ -1,4 +1,4 @@
-/* Shared by every page: the bar and its menu, the language picker, language memory and scroll reveals. */
+/* Shared by every page: the bar and its phone menu, the language picker and language memory, and the forms. */
 (function(){
   'use strict';
   var $=function(s,r){return (r||document).querySelector(s)};
@@ -41,19 +41,75 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&langMenu.open){langMenu.open=false;$('summary',langMenu).focus()}});
   }
 
-  /* ---------- The bar ---------- */
+  /* ---------- The bar and the phone menu ---------- */
+  /* html.anim tells the stylesheet that GSAP is here and motion is welcome. */
+  var gsap=window.gsap,motion=!!gsap&&!reduced,rtl=document.documentElement.dir==='rtl';
+  if(motion)document.documentElement.classList.add('anim');
   var bar=$('#bar'),btn=$('.menu-btn'),menu=$('#menu');
-  function solid(){if(bar)bar.classList.toggle('solid',window.scrollY>12)}
+  function solid(){if(bar)bar.classList.toggle('solid',window.scrollY>8)}
   window.addEventListener('scroll',solid,{passive:true});solid();
-  function setMenu(open){
-    if(!menu)return;
-    btn.setAttribute('aria-expanded',String(open));bar.classList.toggle('open',open);menu.hidden=!open;
-    if(open){var f=$('a',menu);if(f)f.focus()}
+
+  /* The menu is a port of React Bits' Staggered Menu: two colour layers sweep in from the edge,
+     the panel follows, then the links rise one after another while the icon turns into a cross.
+     Without GSAP, or with reduced motion, it simply opens and closes. */
+  var isOpen=false,openTl=null,closeTw=null;
+  function parts(){
+    return {layers:$$('.menu-layers i',menu),panel:$('.menu-panel',menu),items:$$('.mi',menu),rows:$$('li',menu),
+      foot:$('.menu-foot',menu),icon:$('.mb-icon',btn),lines:$$('.mb-icon i',btn)};
   }
-  if(btn)btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true')});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&btn&&btn.getAttribute('aria-expanded')==='true'){setMenu(false);btn.focus()}});
-  document.addEventListener('click',function(e){if(menu&&!menu.hidden&&e.target.closest('#menu a'))setMenu(false)});
-  window.addEventListener('resize',function(){if(menu&&!menu.hidden&&innerWidth>=960)setMenu(false)},{passive:true});
+  function playOpen(){
+    var m=parts(),off=rtl?-100:100,tl=gsap.timeline();
+    if(closeTw){closeTw.kill();closeTw=null}
+    gsap.set(m.items,{yPercent:140,rotate:rtl?-10:10});gsap.set(m.rows,{'--num':0});gsap.set(m.foot,{y:25,opacity:0});
+    m.layers.forEach(function(el,i){tl.fromTo(el,{xPercent:off},{xPercent:0,duration:.5,ease:'power4.out'},i*.07)});
+    var at=(m.layers.length-1)*.07+.08,dur=.65;
+    tl.fromTo(m.panel,{xPercent:off},{xPercent:0,duration:dur,ease:'power4.out'},at);
+    tl.to(m.items,{yPercent:0,rotate:0,duration:1,ease:'power4.out',stagger:{each:.1,from:'start'}},at+dur*.15);
+    tl.to(m.rows,{'--num':1,duration:.6,ease:'power2.out',stagger:{each:.08,from:'start'}},at+dur*.15+.1);
+    tl.to(m.foot,{y:0,opacity:1,duration:.55,ease:'power3.out'},at+dur*.4);
+    gsap.to(m.lines[0],{y:0,rotate:0,duration:.3,ease:'power3.out',overwrite:true});
+    gsap.to(m.lines[1],{y:0,rotate:90,duration:.3,ease:'power3.out',overwrite:true});
+    gsap.to(m.icon,{rotate:225,duration:.8,ease:'power4.out',overwrite:true});
+    openTl=tl;
+  }
+  function playClose(done){
+    var m=parts(),off=rtl?-100:100;
+    if(openTl){openTl.kill();openTl=null}
+    closeTw=gsap.to(m.layers.concat([m.panel]),{xPercent:off,duration:.32,ease:'power3.in',overwrite:true,onComplete:done});
+    gsap.to(m.icon,{rotate:0,duration:.35,ease:'power3.inOut',overwrite:true});
+    gsap.to(m.lines[0],{y:-4,rotate:0,duration:.35,ease:'power3.inOut',overwrite:true});
+    gsap.to(m.lines[1],{y:4,rotate:0,duration:.35,ease:'power3.inOut',overwrite:true});
+  }
+  function setMenu(open,instant){
+    if(!menu||open===isOpen)return;
+    isOpen=open;
+    btn.setAttribute('aria-expanded',String(open));bar.classList.toggle('open',open);
+    document.documentElement.style.overflow=open?'hidden':'';
+    if(open){
+      menu.hidden=false;
+      if(motion)playOpen();
+      var f=$('a',menu);if(f)f.focus({preventScroll:true});
+    }else if(motion&&!instant){
+      bar.classList.add('open');     /* the bar stays solid until the panel has left */
+      playClose(function(){if(!isOpen){menu.hidden=true;bar.classList.remove('open')}});
+    }else{
+      if(motion)playClose(function(){});
+      menu.hidden=true;
+    }
+  }
+  if(btn)btn.addEventListener('click',function(){setMenu(!isOpen)});
+  document.addEventListener('keydown',function(e){
+    if(!isOpen)return;
+    if(e.key==='Escape'){setMenu(false);btn.focus()}
+    /* Keep Tab inside the menu and its close button while it covers the page. */
+    if(e.key==='Tab'){
+      var stops=[btn].concat($$('a',menu)),i=stops.indexOf(document.activeElement);
+      if(i<0||(e.shiftKey&&i===0)||(!e.shiftKey&&i===stops.length-1)){e.preventDefault();stops[e.shiftKey?stops.length-1:0].focus()}
+    }
+  });
+  document.addEventListener('click',function(e){if(isOpen&&e.target.closest('#menu a'))setMenu(false,true)});
+  window.addEventListener('resize',function(){if(isOpen&&innerWidth>=960)setMenu(false,true)},{passive:true});
+  window.addEventListener('pageshow',function(e){if(e.persisted&&isOpen)setMenu(false,true)});
 
   /* Marks the section you are reading in the bar: the last one whose top has passed the middle
      of the screen, and none while you're still above the first. */
@@ -104,13 +160,4 @@
     });
   });
 
-  /* ---------- Reveals ---------- */
-  /* Things slide in once as they reach the screen. Without IntersectionObserver, or with reduced
-     motion, everything is simply shown. */
-  var targets=$$('.reveal, .mk-sweep, .hero-stage');
-  if(reduced||!window.IntersectionObserver){targets.forEach(function(el){el.classList.add('in')})}
-  else{
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.05});
-    targets.forEach(function(el){io.observe(el)});
-  }
 })();

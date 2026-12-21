@@ -1,5 +1,6 @@
-/* The home page: the hero's depth, the scroll story, the Today deck, the search, Lock Screen and
-   recap demos, and pricing. With reduced motion everything still works, it just doesn't move. */
+/* The home page: the hero's depth, the scroll story, the entrances, the Today deck, the search,
+   Lock Screen and recap demos, and pricing. The effects ported from React Bits are in bits.js.
+   With reduced motion everything still works, it just doesn't move. */
 (function(){
   'use strict';
   var $=function(s,r){return (r||document).querySelector(s)};
@@ -7,6 +8,7 @@
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var rtl=document.documentElement.dir==='rtl',lang=document.documentElement.lang;
   var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+  var Bits=window.Bits,gsap=window.gsap,ST=window.ScrollTrigger,motion=Bits.on;
   /* Runs fn at most once a frame while the page scrolls. */
   function onScroll(fn){
     var queued=false;
@@ -19,41 +21,95 @@
     if(!window.IntersectionObserver){fn(true);return}
     new IntersectionObserver(function(es){es.forEach(function(e){fn(e.isIntersecting)})},{rootMargin:margin||'0px'}).observe(el);
   }
+  /* Ties els to the scroll between two points of their own position. render(el, p, i) gets p from
+     0 to 1. While an element is still below the screen it is left exactly as the page drew it. */
+  function scrub(els,start,end,render){
+    if(!motion)return;
+    els.forEach(function(el,i){
+      var draw=function(self){render(el,self.progress,i)};
+      ST.create({trigger:el,start:start,end:end,scrub:true,onUpdate:draw,onRefresh:draw});
+    });
+  }
+  var easeOut=function(t){return 1-Math.pow(1-t,3)};
 
   /* ---------- Hero ---------- */
-  /* As you scroll, the floating saves are pulled into the phone (--p goes 0 to 1). With a mouse,
-     the phone turns a little toward the pointer and its glass catches the light. */
-  var stage=$('#hero-stage');
-  if(stage&&!reduced){
-    /* Starts once the stage is halfway up the screen and is done 60% of a screen later. */
-    onScroll(function(){
-      var top=stage.getBoundingClientRect().top+scrollY;
-      stage.style.setProperty('--p',clamp((scrollY-(top-innerHeight*.5))/(innerHeight*.6),0,1).toFixed(3));
-    });
-    var hs=$('.hs-phone',stage),hero=stage.closest('.hero');
-    if(matchMedia('(hover: hover) and (pointer: fine) and (min-width: 960px)').matches){
-      hero.addEventListener('pointermove',function(e){
-        var r=hs.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;
-        hs.style.setProperty('--ry',(x*16).toFixed(2)+'deg');hs.style.setProperty('--rx',(-y*8).toFixed(2)+'deg');hs.style.setProperty('--sx',(x*70).toFixed(1));
-      });
-      hero.addEventListener('pointerleave',function(){['--ry','--rx','--sx'].forEach(function(p){hs.style.removeProperty(p)})});
-    }
+  /* As the hero scrolls away, the phone lags behind and grows a little, and the saves around it
+     each drift at their own speed, so the scene has depth. */
+  var hero=$('.hero');
+  if(hero&&motion){
+    var floats=$$('.fl',hero).map(function(el){return {el:el,speed:+el.dataset.speed||0}}),hp=$('.hs-phone',hero),glow=$('.hero-glow',hero);
+    ST.create({trigger:hero,start:'top top',end:'bottom top',scrub:true,onUpdate:function(self){
+      var p=self.progress,d=Math.min(innerHeight,900);
+      floats.forEach(function(f){f.el.style.transform='translate3d(0,'+(f.speed*p*d*.42).toFixed(1)+'px,0)'});
+      hp.style.transform='translate3d(0,'+(p*d*.07).toFixed(1)+'px,0) scale('+(1+p*.04).toFixed(4)+')';
+      glow.style.transform='translate3d(0,'+(p*d*.22).toFixed(1)+'px,0)';
+    }});
   }
 
+  /* ---------- Entrances ---------- */
+  $$('[data-split]').forEach(function(el){Bits.splitText(el)});
+  $$('[data-reveal]').forEach(function(el){Bits.scrollReveal(el)});
+  var mq=$('#mq');if(mq)Bits.scrollVelocity(mq);
+  Bits.spotlight($$('[data-spot]'));
+  /* Cards rise into place as they enter. In a row, each starts a beat after the one before. */
+  if(motion){
+    var rise=function(el,p,i){
+      var t=easeOut(clamp(p*1.25-(i%3)*.12,0,1));
+      el.style.transform=p<=0||t>=1?'':'translate3d(0,'+((1-t)*56).toFixed(1)+'px,0) scale('+(.965+.035*t).toFixed(4)+')';
+    };
+    var wide=matchMedia('(min-width:700px)').matches;
+    ['.bento-main>.bc','.bento-more','.tiles','.tools','.plans'].forEach(function(sel){
+      var els=$$(sel);
+      /* Rows that swipe sideways on a phone move as one; elsewhere each card moves on its own. */
+      if(wide&&els.length===1&&els[0].classList.contains('snap'))els=$$(sel+'>*');
+      scrub(els,'top bottom','clamp(top 72%)',rise);
+    });
+    scrub($$('.lockdemo, .deck-wrap, .credit-box, .faq-list'),'top bottom','clamp(top 72%)',rise);
+    /* The devices come together as the lineup rises into view. */
+    var lineup=$('#lineup');
+    if(lineup){
+      var mac=$('.mac',lineup),ipad=$('.lu-ipad',lineup),phone=$('.lu-phone',lineup),sx=rtl?-1:1;
+      scrub([lineup],'top bottom','clamp(center 58%)',function(el,p){
+        var t=easeOut(p),q=1-t;
+        if(p<=0){mac.style.transform=ipad.style.transform=phone.style.transform='';return}
+        mac.style.transform='translate3d(0,'+(q*8)+'%,0) scale('+(.9+.1*t)+')';
+        ipad.style.transform='translate3d('+(-sx*q*34)+'%,'+(q*14)+'%,0)';
+        phone.style.transform='translate3d('+(sx*q*90)+'%,'+(q*18)+'%,0)';
+      });
+    }
+    /* The two real recap screens fan out from behind the player. */
+    var sides=$$('.rc-side');
+    scrub($$('.recap-demo'),'top bottom','clamp(center 55%)',function(el,p){
+      var t=easeOut(p);
+      sides.forEach(function(s,i){
+        var dir=(i?1:-1)*sx2();
+        s.style.transform=p<=0?'':'translate3d('+(-dir*(1-t)*46)+'%,'+((1-t)*6)+'%,0) rotate('+(dir*7*t)+'deg)';
+      });
+    });
+  }
+  function sx2(){return rtl?-1:1}
+
   /* ---------- The story ---------- */
-  /* The track is four screens tall. How far you've scrolled through it picks the step, and the
-     phone shows that step's screen. */
+  /* The track is a few screens tall and the phone stays pinned in it. How far you've scrolled
+     through it picks the step; the phone shows that step's real screen, and the bar under it
+     fills. On a very short screen nothing is pinned and every step is simply listed. */
   var track=$('#story');
   if(track){
-    var sphone=$('.story-phone',track),ssteps=$$('.ss',track),sdots=$$('.story-dots li',track),scur=-1;
-    onScroll(function(){
+    var sphone=$('.story-phone',track),ssteps=$$('.ss',track),sbar=$('.story-bar',track),scur=-1,tall=matchMedia('(min-height:560px)');
+    var supd=function(){
       var r=track.getBoundingClientRect(),span=r.height-innerHeight;
-      var s=Math.floor(clamp(span>0?-r.top/span:0,0,.999)*4);
+      if(!tall.matches||span<=0){
+        if(scur!==-2){scur=-2;sphone.dataset.s=3;ssteps.forEach(function(el){el.classList.add('on')})}
+        return;
+      }
+      var p=clamp(-r.top/span,0,.9999)*4,s=Math.floor(p);
+      sbar.style.setProperty('--p',p.toFixed(3));
       if(s===scur)return;
       scur=s;sphone.dataset.s=s;
       ssteps.forEach(function(el,i){el.classList.toggle('on',i===s)});
-      sdots.forEach(function(d,i){d.classList.toggle('on',i===s)});
-    });
+    };
+    onScroll(supd);
+    if(tall.addEventListener)tall.addEventListener('change',supd);
   }
 
   /* ---------- Today deck ---------- */
@@ -282,11 +338,7 @@
     function hold(){rd.classList.toggle('paused',paused||!seen)}
     function schedule(){clearTimeout(rtimer);if(!paused&&seen)rtimer=setTimeout(function(){show(pi+1)},DUR)}
     function countUp(){
-      if(reduced)return;
-      $$('.num',pages[0]).forEach(function(n){
-        var to=+n.dataset.n,t0=performance.now();
-        (function step(t){var p=Math.min(1,(t-t0)/900);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(t0);
-      });
+      $$('.num',pages[0]).forEach(function(n){Bits.countUp(n,{from:0,to:+n.dataset.n,duration:1.4})});
     }
     function show(i){
       pi=(i+pages.length)%pages.length;
@@ -336,7 +388,8 @@
         var v=+r.value,txt=est.dataset.count.replace('{n}',fmt(v));
         t+=v*(+r.dataset.cost);r.nextElementSibling.textContent=txt;r.setAttribute('aria-valuetext',txt);
       });
-      etot.textContent=est.dataset.total.replace('{n}',fmt(t));
+      var was=+etot.dataset.total;etot.dataset.total=t;
+      Bits.countUp(etot,{from:was,to:t,duration:.45,format:function(n){return est.dataset.total.replace('{n}',fmt(Math.round(n)))}});
       var f=est.dataset[t<=10?'free':t<=300?'plus':t<=1500?'pro':'more'];
       if(efit.textContent!==f)efit.textContent=f;
       ebar.style.setProperty('--at',(Math.log(t+1)/Math.log(3001)).toFixed(4));

@@ -30,17 +30,20 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="bar" id="bar">
   <div class="bar-in">
-    <a class="brand" href="index.html" aria-label="Revisit 홈"><img src="../assets/img/icon.svg" alt="" width="30" height="30"><span>Revisit</span></a>
+    <a class="brand" href="index.html" aria-label="Revisit 홈"><img src="../assets/img/icon.svg" alt="" width="28" height="28"><span>Revisit</span></a>
     <nav class="nav" aria-label="섹션"><a href="index.html#features" data-nav="features">기능</a><a href="index.html#privacy" data-nav="privacy">개인정보 보호</a><a href="index.html#pricing" data-nav="pricing">가격</a><a href="index.html#faq" data-nav="faq">자주 묻는 질문</a><a href="support.html">지원</a></nav>
     <details class="lang"><summary aria-label="언어: 한국어"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z"/></svg><span>한국어</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lang-pop"><p>언어</p><ul><li><a href="../privacy.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../fr-ca/privacy.html" hreflang="fr-CA" lang="fr-CA" data-lang="fr-CA">Français (Canada)</a></li><li><a href="../fr/privacy.html" hreflang="fr" lang="fr" data-lang="fr">Français (France)</a></li><li><a href="../es/privacy.html" hreflang="es" lang="es" data-lang="es">Español (España)</a></li><li><a href="../es-419/privacy.html" hreflang="es-419" lang="es-419" data-lang="es-419">Español (Latinoamérica)</a></li><li><a href="../pt-br/privacy.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/privacy.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../it/privacy.html" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="../nl/privacy.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="../sv/privacy.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a></li><li><a href="../pl/privacy.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="../tr/privacy.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="../ru/privacy.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="../id/privacy.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="../hi/privacy.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li><li><a href="../ar/privacy.html" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="../ja/privacy.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../ko/privacy.html" hreflang="ko" lang="ko" data-lang="ko" aria-current="true">한국어</a></li><li><a href="../zh-hans/privacy.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a></li><li><a href="../zh-hant/privacy.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></li></ul></div></details>
     <a class="btn btn-ink btn-sm bar-cta" href="index.html#beta">출시 예정</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="메뉴"><i></i><i></i></button>
-  </div>
-  <div class="menu" id="menu" hidden>
-    <nav aria-label="메뉴"><a href="index.html#features" data-nav="features">기능</a><a href="index.html#privacy" data-nav="privacy">개인정보 보호</a><a href="index.html#pricing" data-nav="pricing">가격</a><a href="index.html#faq" data-nav="faq">자주 묻는 질문</a><a href="support.html">지원</a></nav>
-    <a class="btn btn-ink" href="index.html#beta">출시 예정</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="메뉴"><span class="mb-icon" aria-hidden="true"><i></i><i></i></span></button>
   </div>
 </header>
+<div class="menu" id="menu" hidden>
+  <div class="menu-layers" aria-hidden="true"><i></i><i></i></div>
+  <div class="menu-panel">
+    <nav aria-label="메뉴"><ol><li><a href="index.html#features"><span class="mi">기능</span></a></li><li><a href="index.html#privacy"><span class="mi">개인정보 보호</span></a></li><li><a href="index.html#pricing"><span class="mi">가격</span></a></li><li><a href="index.html#faq"><span class="mi">자주 묻는 질문</span></a></li><li><a href="support.html"><span class="mi">지원</span></a></li></ol></nav>
+    <div class="menu-foot"><a class="btn btn-ink" href="index.html#beta">사전 체험 신청</a></div>
+  </div>
+</div>
 
 <main id="main" class="doc doc-privacy">
   <header class="doc-hero read">
@@ -72,6 +75,7 @@
     <p>Apple, iPhone, iPad, Mac, iCloud, Siri, Apple Intelligence 및 App Store는 Apple Inc.의 상표입니다. Google 및 Gemini는 Google LLC의 상표입니다.</p>
   </div>
 </footer>
+<script src="../assets/js/vendor/gsap.min.js" defer></script>
 <script src="../assets/js/core.js" defer></script>
 <script src="../assets/js/doc.js" defer></script>
 </body>

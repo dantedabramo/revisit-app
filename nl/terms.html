@@ -30,17 +30,20 @@
 <a class="skip" href="#main">Naar de inhoud</a>
 <header class="bar" id="bar">
   <div class="bar-in">
-    <a class="brand" href="index.html" aria-label="Revisit-home"><img src="../assets/img/icon.svg" alt="" width="30" height="30"><span>Revisit</span></a>
+    <a class="brand" href="index.html" aria-label="Revisit-home"><img src="../assets/img/icon.svg" alt="" width="28" height="28"><span>Revisit</span></a>
     <nav class="nav" aria-label="Onderdelen"><a href="index.html#features" data-nav="features">Functies</a><a href="index.html#privacy" data-nav="privacy">Privacy</a><a href="index.html#pricing" data-nav="pricing">Prijzen</a><a href="index.html#faq" data-nav="faq">Vragen</a><a href="support.html">Support</a></nav>
     <details class="lang"><summary aria-label="Taal: Nederlands"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z"/></svg><span>Nederlands</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lang-pop"><p>Taal</p><ul><li><a href="../terms.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../fr-ca/terms.html" hreflang="fr-CA" lang="fr-CA" data-lang="fr-CA">Français (Canada)</a></li><li><a href="../fr/terms.html" hreflang="fr" lang="fr" data-lang="fr">Français (France)</a></li><li><a href="../es/terms.html" hreflang="es" lang="es" data-lang="es">Español (España)</a></li><li><a href="../es-419/terms.html" hreflang="es-419" lang="es-419" data-lang="es-419">Español (Latinoamérica)</a></li><li><a href="../pt-br/terms.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/terms.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../it/terms.html" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="../nl/terms.html" hreflang="nl" lang="nl" data-lang="nl" aria-current="true">Nederlands</a></li><li><a href="../sv/terms.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a></li><li><a href="../pl/terms.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="../tr/terms.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="../ru/terms.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="../id/terms.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="../hi/terms.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li><li><a href="../ar/terms.html" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="../ja/terms.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../ko/terms.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="../zh-hans/terms.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a></li><li><a href="../zh-hant/terms.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></li></ul></div></details>
     <a class="btn btn-ink btn-sm bar-cta" href="index.html#beta">Binnenkort</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
-  </div>
-  <div class="menu" id="menu" hidden>
-    <nav aria-label="Menu"><a href="index.html#features" data-nav="features">Functies</a><a href="index.html#privacy" data-nav="privacy">Privacy</a><a href="index.html#pricing" data-nav="pricing">Prijzen</a><a href="index.html#faq" data-nav="faq">Vragen</a><a href="support.html">Support</a></nav>
-    <a class="btn btn-ink" href="index.html#beta">Binnenkort</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span class="mb-icon" aria-hidden="true"><i></i><i></i></span></button>
   </div>
 </header>
+<div class="menu" id="menu" hidden>
+  <div class="menu-layers" aria-hidden="true"><i></i><i></i></div>
+  <div class="menu-panel">
+    <nav aria-label="Menu"><ol><li><a href="index.html#features"><span class="mi">Functies</span></a></li><li><a href="index.html#privacy"><span class="mi">Privacy</span></a></li><li><a href="index.html#pricing"><span class="mi">Prijzen</span></a></li><li><a href="index.html#faq"><span class="mi">Vragen</span></a></li><li><a href="support.html"><span class="mi">Support</span></a></li></ol></nav>
+    <div class="menu-foot"><a class="btn btn-ink" href="index.html#beta">Vroege toegang</a></div>
+  </div>
+</div>
 
 <main id="main" class="doc doc-terms">
   <header class="doc-hero read">
@@ -72,6 +75,7 @@
     <p>Apple, iPhone, iPad, Mac, iCloud, Siri, Apple Intelligence en de App Store zijn handelsmerken van Apple Inc. Google en Gemini zijn handelsmerken van Google LLC.</p>
   </div>
 </footer>
+<script src="../assets/js/vendor/gsap.min.js" defer></script>
 <script src="../assets/js/core.js" defer></script>
 <script src="../assets/js/doc.js" defer></script>
 </body>

@@ -30,17 +30,20 @@
 <a class="skip" href="#main">Ir al contenido</a>
 <header class="bar" id="bar">
   <div class="bar-in">
-    <a class="brand" href="index.html" aria-label="Inicio de Revisit"><img src="../assets/img/icon.svg" alt="" width="30" height="30"><span>Revisit</span></a>
+    <a class="brand" href="index.html" aria-label="Inicio de Revisit"><img src="../assets/img/icon.svg" alt="" width="28" height="28"><span>Revisit</span></a>
     <nav class="nav" aria-label="Secciones"><a href="index.html#features" data-nav="features">Funciones</a><a href="index.html#privacy" data-nav="privacy">Privacidad</a><a href="index.html#pricing" data-nav="pricing">Precios</a><a href="index.html#faq" data-nav="faq">Preguntas</a><a href="support.html" aria-current="page">Soporte</a></nav>
     <details class="lang"><summary aria-label="Idioma: Español (España)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z"/></svg><span>Español (España)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lang-pop"><p>Idioma</p><ul><li><a href="../support.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../fr-ca/support.html" hreflang="fr-CA" lang="fr-CA" data-lang="fr-CA">Français (Canada)</a></li><li><a href="../fr/support.html" hreflang="fr" lang="fr" data-lang="fr">Français (France)</a></li><li><a href="../es/support.html" hreflang="es" lang="es" data-lang="es" aria-current="true">Español (España)</a></li><li><a href="../es-419/support.html" hreflang="es-419" lang="es-419" data-lang="es-419">Español (Latinoamérica)</a></li><li><a href="../pt-br/support.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/support.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../it/support.html" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="../nl/support.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="../sv/support.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a></li><li><a href="../pl/support.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="../tr/support.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="../ru/support.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="../id/support.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="../hi/support.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li><li><a href="../ar/support.html" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="../ja/support.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../ko/support.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="../zh-hans/support.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a></li><li><a href="../zh-hant/support.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></li></ul></div></details>
     <a class="btn btn-ink btn-sm bar-cta" href="index.html#beta">Muy pronto</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><i></i><i></i></button>
-  </div>
-  <div class="menu" id="menu" hidden>
-    <nav aria-label="Menú"><a href="index.html#features" data-nav="features">Funciones</a><a href="index.html#privacy" data-nav="privacy">Privacidad</a><a href="index.html#pricing" data-nav="pricing">Precios</a><a href="index.html#faq" data-nav="faq">Preguntas</a><a href="support.html">Soporte</a></nav>
-    <a class="btn btn-ink" href="index.html#beta">Muy pronto</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><span class="mb-icon" aria-hidden="true"><i></i><i></i></span></button>
   </div>
 </header>
+<div class="menu" id="menu" hidden>
+  <div class="menu-layers" aria-hidden="true"><i></i><i></i></div>
+  <div class="menu-panel">
+    <nav aria-label="Menú"><ol><li><a href="index.html#features"><span class="mi">Funciones</span></a></li><li><a href="index.html#privacy"><span class="mi">Privacidad</span></a></li><li><a href="index.html#pricing"><span class="mi">Precios</span></a></li><li><a href="index.html#faq"><span class="mi">Preguntas</span></a></li><li><a href="support.html"><span class="mi">Soporte</span></a></li></ol></nav>
+    <div class="menu-foot"><a class="btn btn-ink" href="index.html#beta">Acceso anticipado</a></div>
+  </div>
+</div>
 
 <main id="main" class="doc doc-support">
   <header class="doc-hero read">
@@ -87,6 +90,7 @@
     <p>Apple, iPhone, iPad, Mac, iCloud, Siri, Apple Intelligence y App Store son marcas comerciales de Apple Inc. Google y Gemini son marcas comerciales de Google LLC.</p>
   </div>
 </footer>
+<script src="../assets/js/vendor/gsap.min.js" defer></script>
 <script src="../assets/js/core.js" defer></script>
 <script src="../assets/js/doc.js" defer></script>
 </body>
