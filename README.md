@@ -69,6 +69,7 @@ Pillow 11.3 or later is needed, because it writes AVIF. It is only needed to con
 - **What moves.** Only `transform`, `opacity`, and in a few places `filter` or `clip-path`.
 - **Scrolling is the browser's own.** Nothing takes over the scroll or smooths it. The pinned story uses `position: sticky` and `svh` units, and it doesn't pin on a screen shorter than 560 px.
 - **Nothing depends on an animation to be visible.** An element gets its starting state only at the moment it is about to animate. Without JavaScript, before it loads, when printing, and with reduced motion, every section shows as it is: the story is a plain list beside the Today screen, the recap waits for a tap, and the search shows its results straight away.
+- **Each script stands on its own.** If one of them doesn't arrive (a dropped request on a poor connection), the others still run and nothing is left hidden or pinned. The story pins only once `home.js`, the script that drives it, is running; without GSAP or `bits.js` the page works without the effects.
 - **Libraries.** GSAP 3.15.1 with ScrollTrigger and SplitText, in `assets/js/vendor/`. They are served from the site. Nothing loads from a CDN. GSAP is under its standard licence, which is free for sites like this one (https://gsap.com/standard-license).
 
 ### React Bits
@@ -210,19 +211,17 @@ The screenshots come from the iOS Simulator: iPhone 18 Pro and iPad Pro 13-inch 
 
 **Which language has which shot.** `assets/img/index.json` is the record. A page uses its own language's shot when there is one and the English shot otherwise. For the tools, a language with the light screen but not the dark one shows its own light screen.
 
-The folder of new screenshots has a `manifest.json` that says, shot by shot, whether it is clean. Only clean shots are converted, so the other languages fill in as their shots are checked (run the two commands under [Images](#images) again). When this was written:
+The folder of new screenshots has a `manifest.json` that says, shot by shot, whether it is clean, and only clean shots are converted. With the final manifest (371 shots, every one looked at, 34 not clean):
 
 - **English** has every shot in the table.
-- **German, French, Japanese, Traditional Chinese and Hindi** have most of the new shots.
-- **The other 14 languages** still show the earlier set (Today, capture, the saved item, Library, themes, and Morning brief in some), taken on iOS 27.2, and English for the rest.
-
-Shots the manifest marks as not clean, and why:
-
-- **`plans`.** Prices didn't load in the simulator, so the paywall isn't shown. The pricing section is built from `PRICES`.
-- **`brief-dark`.** The heading and the paragraph under it are about different saves. `brief` is used; the screen is dark in both appearances.
-- **Ask Revisit in several languages.** The answer came back as the fallback text or in English.
-- **`recap-2` outside English.** The theme's name, "Home", is shown in English.
-- **Shots nobody has looked at yet.** They wait until someone has.
+- **The other 19 languages** have their own Today, capture, saved item, Library, themes, one recap screen (`recap-3`), Idea garden and Trip mode. Most also have search, Morning brief and Ask Revisit.
+- **English stands in** for these:
+  - `recap-2` in every other language: the theme's name, "Home", comes out in English.
+  - `search` in Japanese, Swedish and both Spanish versions: a result has an English title.
+  - Ask Revisit in Hindi, Russian, Arabic, Polish, Indonesian, Italian, Traditional Chinese and both Spanish versions: the answer came back as the fallback line or in English.
+  - Morning brief in French (Canada): the heading and the paragraph are about different saves.
+  - The saved place, the two onboarding screens and the iPad, which were only taken in English.
+- **Light screens in the dark panel.** Ask Revisit, Idea garden and Trip mode were taken in dark mode only in English. Other languages show their own light screens there.
 
 There is no screenshot of the Mac app, so the Mac in the devices section is drawn in HTML. The iPad screenshot is only ever shown in the iPad.
 
