@@ -2,24 +2,25 @@
 
 The marketing site for Revisit, the read-it-later and idea app for iPhone, iPad and Mac. It has a home page, support with a contact form, a privacy policy, terms of use and a 404 page, in the same 20 languages as the app.
 
-The home page runs like a morning in the app:
+The home page is built like a product page: one idea per screen, large real screenshots in device frames, and motion that follows the scroll.
 
-- **Hero.** A big headline over a lit-up Today screen, with things people save (a photo, a place, a voice note, an idea) floating around it. As you scroll they're pulled into the phone; with a mouse, the phone turns toward the pointer.
-- **How it works.** A pinned scroll story: the phone stays put while one article is saved from the share sheet, gets sorted, waits (2 days, then a week, then 3 weeks, from the app's resurfacing ladder) and comes back on Today.
-- **Save.** Capture from any app.
-- **Today.** A deck you can actually swipe, with Keep, Snooze, Let go and Do it. Cards follow your finger, tilt up to 12° like the app's, fly off at the speed you throw them, or spring back.
-- **Sorted for you.** Intents and when things come back.
-- **Search.** A search box that works: type, or tap a sample query, and it shows best matches and saves that are close in meaning.
-- **Every save.** What a saved item looks like.
-- **Everywhere.** A Lock Screen you can use: the Live Activity's Keep, Snooze and Let go work, the Dynamic Island opens when you tap it, and the clock shows your time. Then widgets, Control Center and Siri.
-- **The Sunday recap.** The five recap screens play like stories, with your week's numbers counting up. Tap to go forward or back; Pause stops it.
-- **Plus and Pro tools.** Ask Revisit, Morning brief, Idea garden and Trip mode.
-- **Devices.** A Mac, iPad and iPhone lineup. The Mac shows the menu bar's Today panel.
-- **Privacy.**
+- **Bar.** A thin translucent strip that stays at the top. On a phone the links move into a full-screen menu.
+- **Hero.** The headline, then the Today screen in an iPhone with three short notes pinned to it ("Saved 3 weeks ago", and so on), and the things people save floating around it: demo photos, a place, an idea. They drift at different speeds as you scroll.
+- **A row of saved things.** Two lines of saved items slide past each other and pick up speed with the scroll.
+- **How it works.** A pinned scroll story. The phone stays put while one note is saved, sorted, waits (2 days, then a week, then 3 weeks, from the app's resurfacing ladder) and comes back on Today. The screens are real: capture, the saved item, Today.
+- **Today.** A deck you can swipe, with Keep, Snooze, Let go and Do it. Cards follow your finger, tilt up to 12° like the app's, fly off at the speed you throw them, or spring back.
+- **Features.** A grid of cards: saving, sorting, a search box that works (type, or tap a sample query), when things come back, then a row with themes, the saved item, places, voice notes, photos, the kept copy and reminders. On a phone the second row swipes sideways.
+- **Everywhere.** A Lock Screen you can use: the Live Activity's Keep, Snooze and Let go work, the Dynamic Island opens when you tap it, and the clock shows your time. Around it: widgets, Control Center, nudges and Siri.
+- **The Sunday recap and the Plus and Pro tools.** One dark panel. The recap plays like stories with the week's numbers counting up, between two real recap screens. Below it, Ask Revisit, Morning brief, Idea garden and Trip mode in dark mode.
+- **Devices.** The iPad and iPhone screenshots beside a Mac. The Mac is drawn in HTML and shows the menu bar's Today panel, because there is no Mac screenshot yet.
+- **Privacy.** One dark card. The statement sharpens word by word as you scroll through it.
 - **Pricing.** A yearly/monthly switch, and an estimator: move the sliders for questions, briefs, deep summaries and trip plans, and it adds up the credits and names the plan that covers them.
-- **FAQ and early access.** Followed by the early-access sign-up.
+- **FAQ and early access.**
 
-The demo screens in the story, search, Lock Screen, recap and Mac are drawn in HTML, not screenshots, so they're in every language and never show an empty frame. With reduced motion turned on, nothing moves: the story still changes step as you scroll, the recap waits for a tap, and the search shows its results straight away.
+What is a screenshot and what is drawn:
+
+- **Screenshots.** Today, capture, the saved item, the place, Library, themes, search, two recap screens, the four tools, two onboarding screens and the iPad. See [Screenshots](#screenshots).
+- **Drawn in HTML.** The parts you can use (the Today deck, the search box, the Lock Screen and Dynamic Island, the recap player), the Mac, and the small pictures of widgets, Control Center and Siri. They are in every language.
 
 The design comes from the app's design handoff: paper `#F2F2EF`, ink `#111`, and the lime marker `#E2F24A`, used like a highlighter. The icon is the Marker app icon.
 
@@ -40,6 +41,51 @@ python3 -m http.server 8000
 ```
 
 The forms show "This form works once the site is online" when a page is opened from disk (`file://`).
+
+## Images
+
+Screenshots and demo photos are converted once, by `tools/images.py`, into AVIF and WebP at a few widths. The pages load the size that fits the screen (`srcset`), the hero screenshot is preloaded, and everything below it loads lazily.
+
+To swap in a new set of screenshots:
+
+```sh
+python3 -m venv .context/venv && .context/venv/bin/pip install Pillow    # once
+.context/venv/bin/python tools/images.py --shots /path/to/shots --photos ~/Desktop/Revisit/Demo
+python3 tools/build.py
+```
+
+- **`--shots`** is a folder of `<language>/<name>.png` straight from the simulator, such as `en/today.png`. Each file becomes `assets/img/shots/<language>/<name>-<width>.avif` and `.webp`.
+- **`--photos`** is the folder of demo photos. Each becomes `assets/img/photos/<name>-<width>.avif` and `.webp`.
+- **The manifest decides.** When the shots folder has a `manifest.json`, a shot is used only if the manifest marks it `clean`. A shot it doesn't list, or lists as "not inspected", waits; the script prints what it left out. `--unchecked` takes those too, and `--skip de/ask` leaves one out by hand.
+- **Only what the site shows is converted.** The names are in `SITE_SHOTS` at the top of the script. Add a name there when the builder starts using a new screen.
+- **Nothing is converted twice.** The script remembers each source file's hash in `assets/img/index.json` and skips files that haven't changed.
+- **Falling back to English.** `tools/build.py` reads `assets/img/index.json`. A language without its own shot of a screen uses the English one. The build stops if a screen has no English shot.
+- **Removing shots.** `--prune` deletes the converted shots that the `--shots` folder no longer has or no longer marks clean, for the languages in that folder.
+
+Pillow 11.3 or later is needed, because it writes AVIF. It is only needed to convert images; building the pages still needs nothing but Python 3.
+
+## Motion
+
+- **What moves.** Only `transform`, `opacity`, and in a few places `filter` or `clip-path`.
+- **Scrolling is the browser's own.** Nothing takes over the scroll or smooths it. The pinned story uses `position: sticky` and `svh` units, and it doesn't pin on a screen shorter than 560 px.
+- **Nothing depends on an animation to be visible.** An element gets its starting state only at the moment it is about to animate. Without JavaScript, before it loads, when printing, and with reduced motion, every section shows as it is: the story is a plain list beside the Today screen, the recap waits for a tap, and the search shows its results straight away.
+- **Libraries.** GSAP 3.15.1 with ScrollTrigger and SplitText, in `assets/js/vendor/`. They are served from the site. Nothing loads from a CDN. GSAP is under its standard licence, which is free for sites like this one (https://gsap.com/standard-license).
+
+### React Bits
+
+Seven effects are ported from [React Bits](https://reactbits.dev) ([github.com/DavidHDev/react-bits](https://github.com/DavidHDev/react-bits)) by David Haz. The site has no React, so each one was rewritten as plain JavaScript or CSS from the component's source, keeping its behaviour and numbers.
+
+| Component | Where it is used | Where the port lives |
+| --- | --- | --- |
+| Blur Text | The hero headline: words arrive one after another out of a blur | `assets/css/site.css` (`.hero-title .bw`), words wrapped by `words()` in `tools/build.py` |
+| Split Text | Section headings rise line by line | `Bits.splitText` in `assets/js/bits.js` |
+| Scroll Reveal | The privacy statement sharpens word by word | `Bits.scrollReveal` in `assets/js/bits.js` |
+| Scroll Velocity | The two rows of saved things | `Bits.scrollVelocity` in `assets/js/bits.js` |
+| Spotlight Card | A soft light follows the pointer across the feature cards (mouse only) | `Bits.spotlight` in `assets/js/bits.js` |
+| Count Up | The recap's numbers and the estimator's total | `Bits.countUp` in `assets/js/bits.js` |
+| Staggered Menu | The phone menu: two colour layers sweep in, then the links rise one by one | `assets/js/core.js` |
+
+React Bits is Copyright (c) 2026 David Haz, under the MIT + Commons Clause licence. It may be used in a website, including a commercial one. The components themselves, including ported versions, may not be sold or redistributed on their own.
 
 ## Before launch
 
@@ -109,11 +155,15 @@ When the relay doesn't allow the site yet, the browser still delivers the post b
 | `404.html` | One page for every language; it picks the language from the address or the browser |
 | `sitemap.xml`, `robots.txt` | Generated |
 | `assets/css/site.css` | All styles |
-| `assets/js/core.js` | Every page: the bar, the phone menu, languages, forms and reveals |
-| `assets/js/home.js` | The home page's motion and demos: hero, scroll story, deck, search, Lock Screen, recap, price switch and credit estimator |
+| `assets/js/core.js` | Every page: the bar, the phone menu, languages and forms |
+| `assets/js/bits.js` | Home page: the effects ported from React Bits |
+| `assets/js/home.js` | Home page: hero, scroll story, deck, search, Lock Screen, recap, price switch and credit estimator |
+| `assets/js/vendor/` | GSAP, ScrollTrigger and SplitText |
 | `assets/js/doc.js` | Support and legal pages: jumping to a section |
-| `assets/img/shots/<lang>/` | Real app screenshots (WebP). A language without its own file uses `en/` |
-| `assets/img/deck/` | Photos on the demo deck cards |
+| `tools/images.py` | Converts screenshots and photos (see [Images](#images)) |
+| `assets/img/shots/<lang>/` | App screenshots, as `<name>-<width>.avif` and `.webp`. A language without its own shot uses `en/` |
+| `assets/img/photos/` | The demo photos, same naming |
+| `assets/img/index.json` | Written by `tools/images.py`: every image, its size and widths. `tools/build.py` reads it |
 | `assets/img/og/og-<lang>.png` | Link preview image for each language (1200 × 630) |
 | `assets/img/icon.svg`, `favicon.svg`, `favicon-64.png`, `touch-icon.png` | The Marker app icon |
 
@@ -128,6 +178,7 @@ Everything on the site was checked against the app's code (`~/Desktop/Revisit`):
   - Pro: 1,500 credits a month, rolling over up to 3,000, with a 7-day trial and 100 credits
   - Lifetime: 1,000 credits a month, rolling over up to 2,000
   - Credit costs: Ask 1, deep summary 2, Morning brief 3, trip plan 5
+- **The Sunday recap.** The site says "five quick screens". `RecapView.swift` builds up to five pages: the week, the top theme, one save from the vault, ideas to check in on, and a closing page. The three in the middle appear only when the week has them. The demo content has no ideas to check in on, so its recap has four pages.
 - **Privacy policy.** This was written from what the code does:
   - SwiftData with CloudKit sync
   - App Group sharing with the widgets and share extension
@@ -140,31 +191,42 @@ Everything on the site was checked against the app's code (`~/Desktop/Revisit`):
 
 ## Screenshots
 
-The screenshots come from the iOS Simulator (iPhone 18 Pro and iPad Pro 13-inch (M5), iOS 27.2). They were taken from a scratch copy of the app with demo data, and the app repository wasn't changed. The status bar shows 9:41 with full signal. AI features ran on the simulator's on-device model.
+The screenshots come from the iOS Simulator: iPhone 18 Pro and iPad Pro 13-inch (M5) on iOS 27.3, with the app's demo content and the status bar set to 9:41. They are used as they came out of the simulator. The site draws the device frame and the Dynamic Island around them. Morning brief and Ask Revisit show what the model wrote on that run.
 
-The scratch copy added a launch argument that loads demo content and opens a given screen. It also fixed one display bug so the shots are clean: Idea garden and Trip mode showed raw `^[n place](inflect: true)` text. The app itself still has that bug. It's listed under "Found in the app" below.
-
-| File | Screen | Languages |
+| Shot | Screen | Where it is on the home page |
 | --- | --- | --- |
-| `today.webp` | Today, with a card's reason and its buttons (hero) | all 20 |
-| `library.webp` | Library by intent | all 20 |
-| `themes.webp` | Library themes (Lisbon trip, Gifts for Sam) | all 20 |
-| `item.webp` | A saved article | all 20 |
-| `capture.webp` | Quick capture with a note being typed | all 20 |
-| `brief.webp` | Morning brief | English, German, Spanish (both), Italian, Polish, Indonesian, Hindi, Arabic, Japanese |
-| `ask.webp` | Ask Revisit | English |
-| `garden.webp` | Idea garden | English |
-| `trip.webp` | Trip mode | English |
-| `ipad.webp` | Today on iPad | English |
+| `today` | Today, with a card's reason and its buttons | Hero, how it works, devices |
+| `capture` | Quick capture with a note being typed | How it works, features |
+| `item` | A saved article | How it works, features |
+| `item-place` | A saved place | Features |
+| `library` | Library by intent | Features |
+| `themes` | Library themes (Lisbon trip, Gifts for Sam) | Features |
+| `search` | Search results | Features, behind the search box |
+| `recap-2`, `recap-3` | Two screens of the Sunday recap | Beside the recap player |
+| `ask-dark`, `brief`, `garden-dark`, `trip-dark` | Ask Revisit, Morning brief, Idea garden, Trip mode | Plus and Pro tools |
+| `onboarding-4` | Onboarding: your library stays in iCloud | Privacy |
+| `onboarding-1` | Onboarding: welcome | Early access |
+| `ipad-today` | Today on iPad | Devices |
 
-Search and the Sunday recap aren't screenshots any more: the home page draws them in HTML, in every language. Pages in other languages fall back to the English file for the screens in the last rows. The reasons:
+**Which language has which shot.** `assets/img/index.json` is the record. A page uses its own language's shot when there is one and the English shot otherwise. For the tools, a language with the light screen but not the dark one shows its own light screen.
 
-- **Idea garden and Trip mode.** These screens show strings that aren't translated in the app yet, such as "Came back 4 time", "You're in Lissabon" and "Near you".
-- **Ask Revisit.** The on-device answer included raw item IDs.
-- **iPad.** The sidebar and "Coming up" row show more demo items and tags than were translated.
-- **Morning brief.** In French, Portuguese, Dutch, Swedish, Turkish, Russian, Korean and Chinese, the on-device model wrote the brief's opening line in English (and once printed `(itemIds)`). Those pages use the English shot.
+The folder of new screenshots has a `manifest.json` that says, shot by shot, whether it is clean. Only clean shots are converted, so the other languages fill in as their shots are checked (run the two commands under [Images](#images) again). When this was written:
 
-The deck photos and demo images are public-domain (CC0) photos found through Openverse and Wikimedia Commons.
+- **English** has every shot in the table.
+- **German, French, Japanese, Traditional Chinese and Hindi** have most of the new shots.
+- **The other 14 languages** still show the earlier set (Today, capture, the saved item, Library, themes, and Morning brief in some), taken on iOS 27.2, and English for the rest.
+
+Shots the manifest marks as not clean, and why:
+
+- **`plans`.** Prices didn't load in the simulator, so the paywall isn't shown. The pricing section is built from `PRICES`.
+- **`brief-dark`.** The heading and the paragraph under it are about different saves. `brief` is used; the screen is dark in both appearances.
+- **Ask Revisit in several languages.** The answer came back as the fallback text or in English.
+- **`recap-2` outside English.** The theme's name, "Home", is shown in English.
+- **Shots nobody has looked at yet.** They wait until someone has.
+
+There is no screenshot of the Mac app, so the Mac in the devices section is drawn in HTML. The iPad screenshot is only ever shown in the iPad.
+
+The demo photos (pour-over, ramen, the winter road and the others) are public-domain (CC0) photos from the app's demo content.
 
 ## Found in the app
 
