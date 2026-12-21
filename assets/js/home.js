@@ -8,7 +8,12 @@
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var rtl=document.documentElement.dir==='rtl',lang=document.documentElement.lang;
   var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
-  var Bits=window.Bits,gsap=window.gsap,ST=window.ScrollTrigger,motion=Bits.on;
+  /* bits.js, GSAP and ScrollTrigger may not have arrived (a dropped request on a poor connection).
+     The page then works without the effects: nothing here hides anything that they would show. */
+  var noop=function(){};
+  var Bits=window.Bits||{on:false,splitText:noop,scrollReveal:noop,scrollVelocity:noop,spotlight:noop,
+    countUp:function(el,o){el.textContent=o.format?o.format(o.to):String(Math.round(o.to))}};
+  var ST=window.ScrollTrigger,motion=!!(Bits.on&&window.gsap&&ST);
   /* Runs fn at most once a frame while the page scrolls. */
   function onScroll(fn){
     var queued=false;
@@ -96,6 +101,25 @@
   var track=$('#story');
   if(track){
     var sphone=$('.story-phone',track),ssteps=$$('.ss',track),sbar=$('.story-bar',track),scur=-1,tall=matchMedia('(min-height:560px)');
+    var story=track.closest('.story'),after=story.nextElementSibling,pin=$('.story-pin',track),slist=$('.story-steps',track);
+    /* The stylesheet pins the story only under .live, which is set here, by the script that drives
+       it. If the page was already scrolled past the story (a link to a later section), the extra
+       height is taken out of the scroll position so what the visitor is looking at stays put. */
+    var was=after?after.getBoundingClientRect().top:0,past=track.getBoundingClientRect().bottom<0;
+    story.classList.add('live');
+    /* The spare room under the last caption on a phone; the Today panel moves up into it. */
+    var tail=function(){
+      if(!after)return;
+      var gap=0;
+      if(tall.matches&&matchMedia('(max-width:899px)').matches&&getComputedStyle(pin).position==='sticky')
+        gap=pin.getBoundingClientRect().bottom-(slist.getBoundingClientRect().top+ssteps[ssteps.length-1].offsetHeight);
+      after.style.setProperty('--tail',clamp(Math.round(gap),0,400)+'px');
+    };
+    tail();
+    addEventListener('resize',tail,{passive:true});
+    addEventListener('load',tail);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(tail);
+    if(after&&past){var moved=after.getBoundingClientRect().top-was;if(moved)scrollBy(0,moved)}
     var supd=function(){
       var r=track.getBoundingClientRect(),span=r.height-innerHeight;
       if(!tall.matches||span<=0){

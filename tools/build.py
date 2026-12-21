@@ -383,7 +383,7 @@ class Page:
     <a class="brand" href="{'#top' if home else 'index.html'}" aria-label="{attr(c['home_label'])}"><img src="{self.asset('img/icon.svg')}" alt="" width="28" height="28"><span>Revisit</span></a>
     <nav class="nav" aria-label="{attr(c['sections'])}">{links}<a href="support.html"{' aria-current="page"' if self.page == 'support.html' else ''}>{esc(c['nav_support'])}</a></nav>
     {self.lang_menu()}
-    <a class="btn btn-ink btn-sm bar-cta" href="{self.cta_href()}">{esc(cta)}</a>
+    <a class="btn btn-ink btn-sm bar-cta" href="{self.cta_href()}"><span>{esc(cta)}</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="{attr(c['menu'])}"><span class="mb-icon" aria-hidden="true"><i></i><i></i></span></button>
   </div>
 </header>
