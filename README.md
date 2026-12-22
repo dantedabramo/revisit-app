@@ -5,9 +5,9 @@ The marketing site for Revisit, the read-it-later and idea app for iPhone, iPad 
 The home page is built like a product page: one idea per screen, large real screenshots in device frames, and motion that follows the scroll.
 
 - **Bar.** A thin translucent strip that stays at the top. On a phone the links move into a full-screen menu.
-- **Hero.** The headline, then the Today screen in an iPhone with three short notes pinned to it ("Saved 3 weeks ago", and so on), and the things people save floating around it: demo photos, a place, an idea. They drift at different speeds as you scroll.
+- **Hero.** The headline, then the Today screen in an iPhone with three short notes pinned to it ("Saved 3 weeks ago", and so on), and the things people save floating around it: demo photos, a place, an idea. As the hero scrolls away they leave their places one after another, curve in and slip behind the phone's glass, as if it had taken them in; scrolling back up lets them out again.
 - **A row of saved things.** Two lines of saved items slide past each other and pick up speed with the scroll.
-- **How it works.** A pinned scroll story. The phone stays put while one note is saved, sorted, waits (2 days, then a week, then 3 weeks, from the app's resurfacing ladder) and comes back on Today. The screens are real: capture, the saved item, Today.
+- **How it works.** A pinned scroll story. The phone stays put while one note is saved, sorted, waits (2 days, then a week, then 3 weeks, from the app's resurfacing ladder) and comes back on Today. The screens are real: capture, the saved item, Today. Where the page's language has a screen recording, the first and last steps play it over the screenshot (see [Clips](#clips)).
 - **Today.** A deck you can swipe, with Keep, Snooze, Let go and Do it. Cards follow your finger, tilt up to 12° like the app's, fly off at the speed you throw them, or spring back.
 - **Features.** A grid of cards: saving, sorting, a search box that works (type, or tap a sample query), when things come back, then a row with themes, the saved item, places, voice notes, photos, the kept copy and reminders. On a phone the second row swipes sideways.
 - **Everywhere.** A Lock Screen you can use: the Live Activity's Keep, Snooze and Let go work, the Dynamic Island opens when you tap it, and the clock shows your time. Around it: widgets, Control Center, nudges and Siri.
@@ -77,12 +77,31 @@ python3 tools/build.py
 
 Pillow 11.3 or later is needed, because it writes AVIF. It is only needed to convert images; building the pages still needs nothing but Python 3.
 
+## Clips
+
+Short screen recordings from the Simulator play inside the device frames, over the screenshot of the same screen. `tools/video.py` converts them:
+
+```sh
+cd .context && npm install ffmpeg-static && cd ..          # once; this Mac has no ffmpeg
+python3 tools/video.py --clips /path/to/video
+python3 tools/build.py
+```
+
+- **`--clips`** is a folder of `<language>/<name>.mp4` masters with a `manifest.json`. A clip is used only when the manifest marks it clean. `--unchecked` takes clips the manifest doesn't list (watch them first), and `--skip en/search` leaves one out.
+- **What it writes.** `assets/video/<language>/<name>.mp4` (H.264, 660 px wide, 30 frames a second, no sound) and `<name>.av1.mp4` when AV1 comes out at least 10% smaller, plus `assets/video/index.json`, which the builder reads. The settings are at the top of the script.
+- **Only what the site shows is converted.** The names are in `SITE_CLIPS`. Today the scroll story uses `capture` (step 1) and `today-sort` (step 4).
+- **Languages.** A recording shows the app's own text, so a page gets a clip only when its language has one. Other languages keep their translated screenshot. To add a language, record the same clips into `<language>/` and run the script again.
+- **How a clip plays** (`assets/js/clips.js`). Nothing is fetched until a clip is about to play. It plays muted and inline while its frame is on screen and its step is showing, and it pauses when it scrolls away or the tab is hidden. A round button beside the phone pauses and plays. With reduced motion or Save-Data nothing plays by itself: the screenshot stays and the button offers Play, which plays the clip once. Without JavaScript the frames show their screenshots.
+- **No scrubbing.** The clips are not tied to the scroll position. Scrubbing needs a keyframe on every frame, which makes a clip about five times heavier.
+
 ## Motion
 
 - **What moves.** Only `transform`, `opacity`, and in a few places `filter` or `clip-path`.
 - **Scrolling is the browser's own.** Nothing takes over the scroll or smooths it. The pinned story uses `position: sticky` and `svh` units, and it doesn't pin on a screen shorter than 560 px.
 - **Nothing depends on an animation to be visible.** An element gets its starting state only at the moment it is about to animate. Without JavaScript, before it loads, when printing, and with reduced motion, every section shows as it is: the story is a plain list beside the Today screen, the recap waits for a tap, and the search shows its results straight away.
 - **Each script stands on its own.** If one of them doesn't arrive (a dropped request on a poor connection), the others still run and nothing is left hidden or pinned. The story pins only once `home.js`, the script that drives it, is running; without GSAP or `bits.js` the page works without the effects.
+- **Between pages.** Going from one page to another cross-fades, and the bar (and the tabs on support, privacy and terms) holds still. This is the browser's cross-document view transition (`@view-transition` in the stylesheet): it is off under reduced motion, and a browser that doesn't know it just loads the page. A `speculationrules` block in each page's head prefetches a page of the site when its link is hovered or touched.
+- **Wide screens.** From 1600 px the page uses a 1360 px column with larger headings, text and devices (the "Wide screens" block in the stylesheet).
 - **Libraries.** GSAP 3.15.1 with ScrollTrigger and SplitText, in `assets/js/vendor/`. They are served from the site. Nothing loads from a CDN. GSAP is under its standard licence, which is free for sites like this one (https://gsap.com/standard-license).
 
 ### React Bits
