@@ -49,7 +49,7 @@ OUT = os.path.join(ROOT, 'assets/video')
 INDEX = os.path.join(OUT, 'index.json')
 
 # The clips tools/build.py puts on a page. Anything else in --clips is left alone.
-SITE_CLIPS = {'today-sort', 'capture', 'search'}
+SITE_CLIPS = {'today-sort', 'capture'}
 
 WIDTH = 660          # pixels; the height follows the master's shape
 SMALL = 480          # for phones
@@ -60,6 +60,10 @@ H264 = ['-c:v', 'libx264', '-profile:v', 'high', '-level', '4.0', '-pix_fmt', 'y
         '-crf', '28', '-preset', 'veryslow', '-tune', 'animation', '-g', '90']
 AV1 = ['-c:v', 'libsvtav1', '-preset', '6', '-crf', '44', '-svtav1-params', 'tune=0:scm=1',
        '-pix_fmt', 'yuv420p', '-g', '90']
+
+
+# From the manifest: whether a clip's last frame matches its first, so it can loop without a cut.
+LOOPS = {}
 
 
 def find_ffmpeg(given):
@@ -100,6 +104,7 @@ def clean_names(folder):
         name = os.path.splitext(parts[-1])[0]
         lang = e.get('lang') or e.get('language') or (parts[-2] if len(parts) > 1 else lang) or 'en'
         out[(lang, name)] = bool(e.get('clean'))
+        LOOPS[(lang, name)] = bool(e.get('loops', True))
     return out
 
 
@@ -199,7 +204,7 @@ def main():
             index.setdefault(lang, {})[name] = {
                 'w': ow, 'h': oh, 's': seconds, 'src': digest,
                 'mp4': os.path.getsize(dst), 'av1': os.path.getsize(av1) if os.path.exists(av1) else 0,
-                'small': os.path.getsize(small), 'sw': SMALL}
+                'small': os.path.getsize(small), 'sw': SMALL, 'loop': LOOPS.get((lang, name), True)}
     if a.prune:
         for lang in [l for l in index if l in langs and (not a.only or l in a.only)]:
             for name in list(index[lang]):

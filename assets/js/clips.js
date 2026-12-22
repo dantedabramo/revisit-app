@@ -38,10 +38,13 @@
     var go=v._seen&&showing(v)&&!document.hidden&&wants();
     if(go){
       load(v);
-      v.loop=!still();
+      v.loop=!still()&&!v.hasAttribute('data-once');
       var p=v.play();
-      if(p&&p.catch)p.catch(function(){});
+      /* The browser may refuse to play by itself (Low Power Mode, a strict autoplay setting).
+         Then the screenshot stays and the button offers Play; a tap is allowed to start it. */
+      if(p&&p.catch)p.catch(function(e){if(e&&e.name==='NotAllowedError'&&!paused){paused=true;paint()}});
     }else{
+      clearTimeout(v._again);
       if(!v.paused)v.pause();
       /* Leaving a step puts its clip back to the start, so it begins again next time. */
       if(!showing(v)&&v.dataset.loaded){v.classList.remove('on');try{v.currentTime=0}catch(e){}}
@@ -56,7 +59,16 @@
     io.observe(v);
     v.addEventListener('playing',function(){v.classList.add('on')});
     /* Played once under reduced motion: go back to the screenshot and offer Play again. */
-    v.addEventListener('ended',function(){if(!v.loop){asked=false;v.classList.remove('on');paint()}});
+    v.addEventListener('ended',function(){
+      if(still()){asked=false;v.classList.remove('on');paint();return}
+      /* A clip whose end doesn't match its start: hold the last frame, fade back to the
+         screenshot (which is its first frame), then play again. */
+      clearTimeout(v._again);
+      v._again=setTimeout(function(){
+        v.classList.remove('on');
+        v._again=setTimeout(function(){try{v.currentTime=0}catch(e){}update(v)},700);
+      },1300);
+    });
     v.addEventListener('error',function(){v.classList.remove('on')},true);
     var phone=v.closest('.story-phone');
     if(phone&&!phone._clips){phone._clips=1;new MutationObserver(all).observe(phone,{attributes:true,attributeFilter:['data-s']})}

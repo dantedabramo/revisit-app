@@ -321,7 +321,9 @@ class Page:
         av1 = '<source data-src="%s.av1.mp4" type=\'video/mp4; codecs="av01.0.08M.08"\'>' % base if m.get('av1') else ''
         # A phone shows the frame at 250 px at most, so it gets the smaller file.
         small = '<source media="(max-width:600px)" data-src="%s-%d.mp4" type="video/mp4">' % (base, m['sw']) if m.get('small') else ''
-        return ('<video class="clip" data-clip muted playsinline loop preload="none" width="%d" height="%d" '
+        # A clip whose end doesn't match its start plays through, returns to the screenshot, and starts again.
+        once = '' if m.get('loop', True) else ' data-once'
+        return ('<video class="clip" data-clip' + once + ' muted playsinline loop preload="none" width="%d" height="%d" '
                 'disableremoteplayback disablepictureinpicture tabindex="-1" aria-hidden="true">%s%s<source data-src="%s.mp4" type="video/mp4"></video>'
                 % (m['w'], m['h'], small, av1, base))
 
