@@ -777,9 +777,9 @@ class Page:
 
         intents = ''.join('<li class="intent intent-%s">%s<span>%s</span></li>' % (k, I(INTENT_ICON[k]), esc(h['intents'][k]))
                           for k in ('read', 'try', 'buy', 'idea', 'reference'))
-        sorted_ = ('<li class="bc bc-sorted" data-spot><div class="bc-copy"><p class="bc-k">%s</p><h3>%s</h3><p>%s</p><ul class="intents">%s</ul></div><div class="bc-art">%s</div>%s</li>'
+        sorted_ = ('<li class="bc bc-sorted" data-spot><div class="bc-copy"><p class="bc-k">%s</p><h3>%s</h3><p>%s</p><ul class="intents">%s</ul></div><div class="bc-art">%s</div></li>'
                    % (esc(so['kicker']), so['title'], so['lede'], intents,
-                      self.phone('library', h['alt']['library'], sizes=sz, clip='library-themes'), self.clip_button('library-themes')))
+                      self.phone('library', h['alt']['library'], sizes=sz)))
 
         search = ('<li class="bc bc-search" data-spot><div class="bc-copy"><p class="bc-k">%s</p><h3>%s</h3><p>%s</p></div><div class="bc-art">%s%s</div>%s</li>'
                   % (esc(se['kicker']), se['title'], se['lede'],
@@ -818,6 +818,10 @@ class Page:
             <div class="w w-small"><p class="w-k">{esc(ev['w_today'])}</p><p class="w-big">{esc(ev['w_count'])}</p><div class="w-img">{self.photo('winter', '120px')}</div><p class="w-t">{esc(h['deck']['cards'][0]['title'])}</p><img class="w-badge" src="{self.asset('img/icon.svg')}" alt="" width="20" height="20"></div>
             <div class="w w-save"><span class="w-plus">{I('plus')}</span><p>{esc(ev['w_save'])}</p></div>
           </div>'''
+
+        if self.own_shot('widgets'):
+            # A real Home Screen, where this language has the capture: the part with the two widgets.
+            widget_visual = '<div class="w-real">%s</div>' % self.shot('widgets', '', '264px')
 
         def tile(t, ic, visual=''):
             return '<li class="tile" data-spot><span class="pi">%s</span><h3>%s</h3><p>%s</p>%s</li>' % (I(ic), t['title'], self.fill(t['text']), visual)

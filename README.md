@@ -9,18 +9,18 @@ The home page is built like a product page: one idea per screen, large real scre
 - **A row of saved things.** Two lines of saved items slide past each other and pick up speed with the scroll.
 - **How it works.** A pinned scroll story. The phone stays put while one note is saved, sorted, waits (2 days, then a week, then 3 weeks, from the app's resurfacing ladder) and comes back on Today. The screens are real: capture, the saved item, Today. Where the page's language has a screen recording, the first and last steps play it over the screenshot (see [Clips](#clips)).
 - **Today.** A deck you can swipe, with Keep, Snooze, Let go and Do it. Cards follow your finger, tilt up to 12° like the app's, fly off at the speed you throw them, or spring back.
-- **Features.** A grid of cards: saving, sorting, a search box that works (type, or tap a sample query), when things come back, then a row with themes, the saved item, places, voice notes, photos, the kept copy and reminders. On a phone the second row swipes sideways.
-- **Everywhere.** A Lock Screen you can use: the Live Activity's Keep, Snooze and Let go work, the Dynamic Island opens when you tap it, and the clock shows your time. Around it: widgets, Control Center, nudges and Siri.
-- **The Sunday recap and the Plus and Pro tools.** One dark panel. The recap plays like stories with the week's numbers counting up, between two real recap screens. Below it, Ask Revisit, Morning brief, Idea garden and Trip mode in dark mode.
-- **Devices.** The iPad and iPhone screenshots beside a Mac. The Mac is drawn in HTML and shows the menu bar's Today panel, because there is no Mac screenshot yet.
+- **Features.** Two wide cards, each saying one thing: sorting (the Library screen) and a search box that works (type, or tap a sample query), with the app's Search screen beside it from 1000 px. Under them, four smaller cards: the summary on a saved item, places, voice notes, photos. On a phone the four swipe sideways.
+- **Everywhere.** A Lock Screen you can use: the Live Activity's Keep, Snooze and Let go work, the Dynamic Island opens when you tap it, and the clock shows your time. Around it, four tiles: widgets, nudges, Control Center and Siri. The widgets tile shows a real Home Screen capture where the language has one (`widgets`, English today) and the drawn widgets otherwise.
+- **The Sunday recap and the Plus and Pro tools.** One dark panel. The recap plays like stories with the week's numbers counting up, between two real recap screens; in a language that has the recording, the app's own recap plays there instead. Below it, Ask Revisit, Morning brief, Idea garden and Trip mode in dark mode, with recordings of the brief, the garden and the trip where the language has them.
+- **Devices.** The iPad and iPhone screenshots beside a Mac; the iPad plays its recording where the language has one. The Mac is drawn in HTML and shows the menu bar's Today panel, because there is no Mac screenshot yet.
 - **Privacy.** One dark card. The statement sharpens word by word as you scroll through it.
 - **Pricing.** A yearly/monthly switch, and an estimator: move the sliders for questions, briefs, deep summaries and trip plans, and it adds up the credits and names the plan that covers them.
 - **FAQ and early access.**
 
 What is a screenshot and what is drawn:
 
-- **Screenshots.** Today, capture, the saved item, the place, Library, themes, search, two recap screens, the four tools, two onboarding screens and the iPad. See [Screenshots](#screenshots).
-- **Drawn in HTML.** The parts you can use (the Today deck, the search box, the Lock Screen and Dynamic Island, the recap player), the Mac, and the small pictures of widgets, Control Center and Siri. They are in every language.
+- **Screenshots.** Today, capture, the saved item, the place, Library, search, two recap screens, the four tools, two onboarding screens, the iPad, and the Home Screen with its widgets (English). See [Screenshots](#screenshots).
+- **Drawn in HTML.** The parts you can use (the Today deck, the search box, the Lock Screen and Dynamic Island, the recap player), the Mac, and the small pictures of widgets (in languages without the Home Screen capture), Control Center and Siri. There is no Lock Screen capture: the Simulator showed no Live Activity, so the Lock Screen stays drawn. They are in every language.
 
 The design comes from the app's design handoff: paper `#F2F2EF`, ink `#111`, and the lime marker `#E2F24A`, used like a highlighter. The icon is the Marker app icon.
 
@@ -79,7 +79,7 @@ Pillow 11.3 or later is needed, because it writes AVIF. It is only needed to con
 
 ## Clips
 
-Short screen recordings from the Simulator play inside the device frames, over the screenshot of the same screen. `tools/video.py` converts them:
+Short screen recordings from the Simulator play inside the device frames, over a still of their own first frame. `tools/video.py` converts them:
 
 ```sh
 cd .context && npm install ffmpeg-static && cd ..          # once; this Mac has no ffmpeg
@@ -88,8 +88,11 @@ python3 tools/build.py
 ```
 
 - **`--clips`** is a folder of `<language>/<name>.mp4` masters with a `manifest.json`. A clip is used only when the manifest marks it clean. `--unchecked` takes clips the manifest doesn't list (watch them first), and `--skip en/search` leaves one out.
-- **What it writes.** `assets/video/<language>/<name>.mp4` (H.264, 660 px wide, 30 frames a second, no sound), `<name>.av1.mp4` when AV1 comes out at least 10% smaller, and `<name>-480.mp4` for screens up to 600 px wide, plus `assets/video/index.json`, which the builder reads. The settings are at the top of the script.
-- **Only what the site shows is converted.** The names are in `SITE_CLIPS`. Today the scroll story uses `capture` (step 1) and `today-sort` (step 4).
+- **What it writes.** `assets/video/<language>/<name>.mp4` (H.264, 660 px wide, 30 frames a second, no sound; 880 px for the landscape iPad, see `WIDE`), `<name>.av1.mp4` when AV1 comes out at least 10% smaller, `<name>-480.mp4` for screens up to 600 px wide, and the clip's first frame as `<name>-poster-<width>.avif` and `.webp`, plus `assets/video/index.json`, which the builder reads. The settings are at the top of the script.
+- **The still is the clip's own first frame.** A device frame that plays a clip shows that poster, not the separate screenshot, so the date and the cards don't jump when the clip starts. Both are cropped the same way (`object-fit: cover` from the top), and the clip has the shape of the frame's screen, so it covers it exactly.
+- **Only what the site shows is converted.** The names are in `SITE_CLIPS`: `capture` and `today-sort` (steps 1 and 4 of the scroll story), `search` (the search card, from 1000 px, beside the search box you can use), `recap`, `brief`, `garden-dark` and `trip-dark` (the dark panel), and `ipad-today` (the device lineup). A tool plays the recording of the screen it shows, so a language that shows the light Idea garden doesn't get the dark recording over it.
+- **Cuts.** `CUTS` holds the only edits: `search` starts at 4.4 s, when the Search tab is open and at rest (the master opens on Today), and `capture`, which loops, begins its loop at 8.9 s so that its first frame shows the typed note. Check them again when a master is re-recorded.
+- **`--prune`** removes converted clips whose master is gone or no longer marked clean. `KEPT` lists the exception: the `capture` file was made from a take the manifest marked clean; the master was later replaced by a take with a longer hitch, so the converted file stays and is not made again.
 - **Languages.** A recording shows the app's own text, so a page gets a clip only when its language has one. Other languages keep their translated screenshot. To add a language, record the same clips into `<language>/` and run the script again.
 - **How a clip plays** (`assets/js/clips.js`). Nothing is fetched until a clip is about to play. It plays muted and inline while its frame is on screen and its step is showing, and it pauses when it scrolls away or the tab is hidden. A round button beside the phone pauses and plays. A clip whose last frame doesn't match its first (`"loops": false` in the manifest) plays through, holds its last frame, fades back to the screenshot and starts again. If the browser refuses to play by itself (Low Power Mode), the screenshot stays and the button offers Play. With reduced motion or Save-Data nothing plays by itself: the screenshot stays and the button offers Play, which plays the clip once. Without JavaScript the frames show their screenshots.
 - **No scrubbing.** The clips are not tied to the scroll position. Scrubbing needs a keyframe on every frame, which makes a clip about five times heavier.

@@ -49,6 +49,7 @@ SITE_SHOTS = {
     'recap-2', 'recap-3', 'ask-dark', 'brief', 'garden-dark', 'trip-dark',     # the dark section
     'onboarding-1', 'onboarding-4',                                           # early access, privacy
     'ipad-today', 'ipad',                                                     # devices
+    'widgets',                                                                # the Home Screen, in Everywhere
 }
 # The light version of a tool's screen, used only for a language that has no dark one.
 STAND_INS = {'ask': 'ask-dark', 'garden': 'garden-dark', 'trip': 'trip-dark'}

@@ -52,8 +52,14 @@ OUT = os.path.join(ROOT, 'assets/video')
 INDEX = os.path.join(OUT, 'index.json')
 
 # The clips tools/build.py puts on a page. Anything else in --clips is left alone.
-SITE_CLIPS = {'today-sort', 'capture', 'search', 'library-themes', 'recap', 'brief',
-              'garden-dark', 'trip-dark', 'ipad-today'}
+SITE_CLIPS = {'today-sort', 'capture',                     # the scroll story
+              'search',                                    # the search card
+              'recap', 'brief', 'garden-dark', 'trip-dark',  # the dark panel
+              'ipad-today'}                                # the device lineup
+# A converted clip that stays although its master no longer qualifies. The capture master was
+# replaced by a take with a longer hitch (the manifest now marks it not clean); the file here was
+# made from the earlier take, which the manifest marked clean at the time. --prune leaves it.
+KEPT = {'en/capture'}
 
 # Where a clip is cut, in seconds of the master. Nothing else about a clip is edited.
 #   start:  the clip begins here instead of at 0 (the master opens on Today before it reaches
@@ -63,13 +69,13 @@ SITE_CLIPS = {'today-sort', 'capture', 'search', 'library-themes', 'recap', 'bri
 # Check these again when a master is re-recorded: pick a moment where the screen is at rest.
 CUTS = {
     'capture': {'rotate': 8.9},          # the note is typed, Save not yet tapped
-    'search': {'start': 1.3},            # the Search tab is open
-    'library-themes': {'start': 1.2},    # the Library tab is open
+    'search': {'start': 4.4},            # the Search tab is open and at rest, a second before typing
 }
 POSTER_WIDTHS = [400, 640, 960]      # the still under each clip, as AVIF and WebP
 
 WIDTH = 660          # pixels; the height follows the master's shape
 SMALL = 480          # for phones
+WIDE = {'ipad-today': 880}     # a landscape iPad recording is shown wider than a phone
 FPS = 30
 # -crf: lower is sharper and heavier. These were chosen by eye on the Today clip: text stays
 # crisp and photos keep their grain at about 60 KB a second (H.264) and 50 KB (AV1).
@@ -237,12 +243,13 @@ def main():
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             w, h, seconds = probe(ffmpeg, src)
             print('converting %s (%dx%d, %.1f s)' % (key, w, h, seconds), flush=True)
-            encode(ffmpeg, src, dst, H264, WIDTH, cut)
+            width = WIDE.get(name, WIDTH)
+            encode(ffmpeg, src, dst, H264, width, cut)
             encode(ffmpeg, src, small, H264, SMALL, cut)
             poster = posters(ffmpeg, src, os.path.join(OUT, lang, name), cut)
             made += 2 + 2 * len(POSTER_WIDTHS)
             if want_av1:
-                encode(ffmpeg, src, av1, AV1, WIDTH, cut)
+                encode(ffmpeg, src, av1, AV1, width, cut)
                 made += 1
                 if os.path.getsize(av1) > os.path.getsize(dst) * .9:   # under 10% smaller: keep one file
                     os.remove(av1)
@@ -256,7 +263,7 @@ def main():
     if a.prune:
         for lang in [l for l in index if l in langs and (not a.only or l in a.only)]:
             for name in list(index[lang]):
-                if '%s/%s' % (lang, name) not in seen:
+                if '%s/%s' % (lang, name) not in seen and '%s/%s' % (lang, name) not in KEPT:
                     for f in ([name + '.mp4', name + '.av1.mp4', '%s-%d.mp4' % (name, SMALL)]
                               + ['%s-poster-%d.%s' % (name, w, e) for w in POSTER_WIDTHS for e in ('webp', 'avif')]):
                         p = os.path.join(OUT, lang, f)
