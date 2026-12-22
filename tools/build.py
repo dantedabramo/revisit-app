@@ -376,11 +376,17 @@ class Page:
                 'inLanguage': self.lang, 'description': self.t['meta']['ld_description'],
                 'author': {'@type': 'Person', 'name': 'Dante D’Abramo'},
                 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}, ensure_ascii=False)
+            # The hero screenshot is preloaded. Its <picture> shows the dark capture when the system
+            # is dark, so each appearance preloads only the image it will show.
             code, meta = self.shot_meta('today')
-            widths = meta[2]
-            base = self.asset('img/shots/%s/today' % code)
-            ld += '\n<link rel="preload" as="image" type="image/avif" imagesrcset="%s" imagesizes="(min-width:1600px) 440px, (min-width:900px) 400px, 76vw" fetchpriority="high">' % (
-                ', '.join('%s-%d.avif %dw' % (base, x, x) for x in widths))
+            night = IMAGES['shots'][code].get('today-dark')
+            dark_media = 'screen and (prefers-color-scheme:dark)'      # the same query as picture()'s dark <source>
+            for name, m, media in [('today', meta, 'not ' + dark_media if night else ''), ('today-dark', night, dark_media)]:
+                if not m:
+                    continue
+                base = self.asset('img/shots/%s/%s' % (code, name))
+                ld += '\n<link rel="preload" as="image" type="image/avif"%s imagesrcset="%s" imagesizes="(min-width:1600px) 440px, (min-width:900px) 400px, 76vw" fetchpriority="high">' % (
+                    ' media="%s"' % media if media else '', ', '.join('%s-%d.avif %dw' % (base, x, x) for x in m[2]))
         og = 'og-%s.png' % self.code.lower()
         if not os.path.exists(os.path.join(ROOT, 'assets/img/og', og)):
             og = 'og-en.png'
