@@ -8,11 +8,13 @@ with a manifest.json beside the language folders. A clip is used only when the m
 marks it clean (pass --unchecked once you have watched the others yourself, and
 --skip lang/name for any that are broken). Each one becomes
 
-    assets/video/<language>/<name>.mp4       H.264, plays everywhere
-    assets/video/<language>/<name>.av1.mp4   AV1, smaller, for browsers that can play it
+    assets/video/<language>/<name>.mp4       H.264, 660 px wide, plays everywhere
+    assets/video/<language>/<name>.av1.mp4   AV1, 660 px, kept when it is at least 10% smaller
+    assets/video/<language>/<name>-480.mp4   H.264, 480 px, for screens up to 600 px wide
 
-at 660 px wide and 30 frames a second, without sound. The page shows the device at
-180 to 400 px, so 660 px is sharp on a phone without the weight of the 1206 px master.
+at 30 frames a second, without sound. The page shows the device at 180 to 400 px, so
+660 px is sharp on a desktop without the weight of the 1206 px master, and a phone, where
+the frame is at most 250 px wide, gets a file about half that size.
 The script then writes assets/video/index.json, which tools/build.py reads: a frame gets a
 clip only when its language has one, and keeps its screenshot otherwise. Run tools/build.py
 afterwards.
@@ -50,6 +52,7 @@ INDEX = os.path.join(OUT, 'index.json')
 SITE_CLIPS = {'today-sort', 'capture', 'search'}
 
 WIDTH = 660          # pixels; the height follows the master's shape
+SMALL = 480          # for phones
 FPS = 30
 # -crf: lower is sharper and heavier. These were chosen by eye on the Today clip: text stays
 # crisp and photos keep their grain at about 60 KB a second (H.264) and 50 KB (AV1).
@@ -119,10 +122,10 @@ def probe(ffmpeg, path):
     return int(size.group(1)), int(size.group(2)), round(int(h) * 3600 + int(m) * 60 + float(s), 2)
 
 
-def encode(ffmpeg, src, dst, codec):
+def encode(ffmpeg, src, dst, codec, width=WIDTH):
     tmp = dst + '.part.mp4'
     cmd = [ffmpeg, '-hide_banner', '-loglevel', 'error', '-y', '-i', src, '-an',
-           '-vf', 'fps=%d,scale=%d:-2:flags=lanczos' % (FPS, WIDTH)] + codec + ['-movflags', '+faststart', tmp]
+           '-vf', 'fps=%d,scale=%d:-2:flags=lanczos' % (FPS, width)] + codec + ['-movflags', '+faststart', tmp]
     r = subprocess.run(cmd, capture_output=True, text=True)      # the AV1 encoder is chatty
     if r.returncode != 0:
         if os.path.exists(tmp):
@@ -174,15 +177,17 @@ def main():
             old = index.get(lang, {}).get(name, {})
             dst = os.path.join(OUT, lang, name + '.mp4')
             av1 = os.path.join(OUT, lang, name + '.av1.mp4')
+            small = os.path.join(OUT, lang, '%s-%d.mp4' % (name, SMALL))
             want_av1 = not a.no_av1
-            if (not a.force and old.get('src') == digest and os.path.exists(dst)
-                    and (os.path.exists(av1) or not want_av1)):
+            if (not a.force and old.get('src') == digest and os.path.exists(dst) and os.path.exists(small)
+                    and (os.path.exists(av1) or not want_av1 or not old.get('av1'))):
                 continue
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             w, h, seconds = probe(ffmpeg, src)
             print('converting %s (%dx%d, %.1f s)' % (key, w, h, seconds), flush=True)
             encode(ffmpeg, src, dst, H264)
-            made += 1
+            encode(ffmpeg, src, small, H264, SMALL)
+            made += 2
             if want_av1:
                 encode(ffmpeg, src, av1, AV1)
                 made += 1
@@ -193,12 +198,13 @@ def main():
             ow, oh, _ = probe(ffmpeg, dst)
             index.setdefault(lang, {})[name] = {
                 'w': ow, 'h': oh, 's': seconds, 'src': digest,
-                'mp4': os.path.getsize(dst), 'av1': os.path.getsize(av1) if os.path.exists(av1) else 0}
+                'mp4': os.path.getsize(dst), 'av1': os.path.getsize(av1) if os.path.exists(av1) else 0,
+                'small': os.path.getsize(small), 'sw': SMALL}
     if a.prune:
         for lang in [l for l in index if l in langs and (not a.only or l in a.only)]:
             for name in list(index[lang]):
                 if '%s/%s' % (lang, name) not in seen:
-                    for f in (name + '.mp4', name + '.av1.mp4'):
+                    for f in (name + '.mp4', name + '.av1.mp4', '%s-%d.mp4' % (name, SMALL)):
                         p = os.path.join(OUT, lang, f)
                         if os.path.exists(p):
                             os.remove(p)

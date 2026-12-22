@@ -88,7 +88,7 @@ python3 tools/build.py
 ```
 
 - **`--clips`** is a folder of `<language>/<name>.mp4` masters with a `manifest.json`. A clip is used only when the manifest marks it clean. `--unchecked` takes clips the manifest doesn't list (watch them first), and `--skip en/search` leaves one out.
-- **What it writes.** `assets/video/<language>/<name>.mp4` (H.264, 660 px wide, 30 frames a second, no sound) and `<name>.av1.mp4` when AV1 comes out at least 10% smaller, plus `assets/video/index.json`, which the builder reads. The settings are at the top of the script.
+- **What it writes.** `assets/video/<language>/<name>.mp4` (H.264, 660 px wide, 30 frames a second, no sound), `<name>.av1.mp4` when AV1 comes out at least 10% smaller, and `<name>-480.mp4` for screens up to 600 px wide, plus `assets/video/index.json`, which the builder reads. The settings are at the top of the script.
 - **Only what the site shows is converted.** The names are in `SITE_CLIPS`. Today the scroll story uses `capture` (step 1) and `today-sort` (step 4).
 - **Languages.** A recording shows the app's own text, so a page gets a clip only when its language has one. Other languages keep their translated screenshot. To add a language, record the same clips into `<language>/` and run the script again.
 - **How a clip plays** (`assets/js/clips.js`). Nothing is fetched until a clip is about to play. It plays muted and inline while its frame is on screen and its step is showing, and it pauses when it scrolls away or the tab is hidden. A round button beside the phone pauses and plays. With reduced motion or Save-Data nothing plays by itself: the screenshot stays and the button offers Play, which plays the clip once. Without JavaScript the frames show their screenshots.

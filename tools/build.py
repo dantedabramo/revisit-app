@@ -319,9 +319,11 @@ class Page:
             return ''
         base = self.asset('video/%s/%s' % (self.code, name))
         av1 = '<source data-src="%s.av1.mp4" type=\'video/mp4; codecs="av01.0.08M.08"\'>' % base if m.get('av1') else ''
+        # A phone shows the frame at 250 px at most, so it gets the smaller file.
+        small = '<source media="(max-width:600px)" data-src="%s-%d.mp4" type="video/mp4">' % (base, m['sw']) if m.get('small') else ''
         return ('<video class="clip" data-clip muted playsinline loop preload="none" width="%d" height="%d" '
-                'disableremoteplayback disablepictureinpicture tabindex="-1" aria-hidden="true">%s<source data-src="%s.mp4" type="video/mp4"></video>'
-                % (m['w'], m['h'], av1, base))
+                'disableremoteplayback disablepictureinpicture tabindex="-1" aria-hidden="true">%s%s<source data-src="%s.mp4" type="video/mp4"></video>'
+                % (m['w'], m['h'], small, av1, base))
 
     def clip_button(self):
         """Pause and play for the clips in one frame. It appears only once clips.js is running."""
@@ -355,7 +357,7 @@ class Page:
             code, meta = self.shot_meta('today')
             widths = meta[2]
             base = self.asset('img/shots/%s/today' % code)
-            ld += '\n<link rel="preload" as="image" type="image/avif" imagesrcset="%s" imagesizes="(min-width:900px) 400px, 76vw" fetchpriority="high">' % (
+            ld += '\n<link rel="preload" as="image" type="image/avif" imagesrcset="%s" imagesizes="(min-width:1600px) 440px, (min-width:900px) 400px, 76vw" fetchpriority="high">' % (
                 ', '.join('%s-%d.avif %dw' % (base, x, x) for x in widths))
         og = 'og-%s.png' % self.code.lower()
         if not os.path.exists(os.path.join(ROOT, 'assets/img/og', og)):
@@ -556,7 +558,7 @@ class Page:
     </div>
     <div class="hero-stage" id="hero-stage">
       {floats}
-      <div class="hs-phone">{self.phone('today', h['alt']['today'], 'hero-phone', sizes='(min-width:900px) 400px, 76vw', lazy=False)}<ul class="chips" aria-hidden="true">{chips}</ul></div>
+      <div class="hs-phone">{self.phone('today', h['alt']['today'], 'hero-phone', sizes='(min-width:1600px) 440px, (min-width:900px) 400px, 76vw', lazy=False)}<ul class="chips" aria-hidden="true">{chips}</ul></div>
     </div>
     <ul class="facts wrap">{facts}</ul>
   </section>'''
