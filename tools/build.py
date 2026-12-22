@@ -47,7 +47,7 @@ PRICES = {
     'pack_250': 2.99, 'pack_1000': 7.99,
 }
 
-UPDATED = '2026-12-18'  # date shown on the privacy policy and terms
+UPDATED = '2026-12-21'  # date shown on the privacy policy and terms
 
 # code, folder, <html lang>, og:locale, native name, writing direction
 LANGS = [
@@ -183,6 +183,15 @@ ICONS = {
     'pause': svg('<path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="2.6"/>'),
     'play': svg('<path d="M7.5 5v14l11-7Z" fill="currentColor"/>'),
     'keyboard': svg('<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M8 14h8"/>'),
+    'help': svg('<circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.7 2.7 0 1 1 3.9 2.4c-.8.4-1.3 1-1.3 1.9"/><path d="M12 17h.01"/>'),
+    'doc': svg('<path d="M7 3h7l4.5 4.5V20a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4.5h4.5M9.5 12.5h5M9.5 16.5h5"/>'),
+    'printer': svg('<path d="M7 9V4h10v5"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><rect x="7" y="14" width="10" height="6.5" rx="1"/>'),
+    'link': svg('<path d="M10.5 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/>'),
+    'nope': svg('<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>'),
+    'alert': svg('<path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4.5M12 17.2h.01"/>'),
+    'tag': svg('<path d="M3.5 12.5v-8h8l9 9-8 8-9-9Z"/><circle cx="8" cy="9" r="1.3"/>'),
+    'devices': svg('<rect x="2.5" y="5" width="13" height="9.5" rx="1.6"/><path d="M1 17.5h11.5"/><rect x="15.5" y="9" width="6.5" height="12" rx="1.7"/>'),
+    'relay': svg('<path d="M4 8h13M13.5 4.5 17 8l-3.5 3.5"/><path d="M20 16H7M10.500 12.500 7 16l3.500 3.500"/>', ' class="flip"'),
 }
 
 INTENT_ICON = {'read': 'book', 'try': 'pin', 'buy': 'bag', 'idea': 'bulb', 'reference': 'bookmark'}
@@ -954,42 +963,135 @@ class Page:
         return self.head(m['home_title'], m['home_description']) + '\n' + body
 
     # ---------- documents ----------
+    # Support, the privacy policy and the terms are one family: the same hero with tabs between
+    # the three, plain-language cards first, then the full text beside a table of contents that
+    # follows the reader.
+    DOC_TABS = (('support.html', 'nav_support'), ('privacy.html', 'foot_privacy'), ('terms.html', 'foot_terms'))
+    DOC_ICON = {'support': 'help', 'privacy': 'wave', 'terms': 'doc'}
+
     def doc_hero(self, kind, title, lede, dated):
         c = self.t['common']
+        tabs = ''.join('<a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if href == self.page else '', esc(c[key]))
+                       for href, key in self.DOC_TABS)
         note = ''
         if dated and self.code != 'en':
             note = '<p class="legal-note">%s</p>' % self.fill(c['legal_note'])
-        up = '<p class="up">%s</p>' % esc(c['updated']) if dated else ''
+        meta = ''
+        if dated:
+            # The Print button only appears when the script that makes it work has run.
+            meta = ('<div class="dh-meta"><p class="up"><time datetime="%s">%s</time></p>'
+                    '<button class="dh-print" type="button" data-print hidden>%s<span>%s</span></button></div>'
+                    % (UPDATED, esc(c['updated']), self.icon('printer'), esc(c['print'])))
+        # A title with one very long word (Datenschutzerklärung) is sized to fit instead of being cut.
+        longest = max((len(w) for w in re.split(r'[\s\-\u00ad]+', re.sub(r'<[^>]+>', '', title))), default=0)
+        if self.code == 'ru':
+            longest = math.ceil(longest * 1.16)   # Cyrillic letters are wider
+        fit = ' style="--w:%d"' % longest if longest >= 11 and self.code not in ('ja', 'ko', 'zh-Hans', 'zh-Hant') else ''
         return f'''<main id="main" class="doc doc-{kind}">
-  <header class="doc-hero read">
-    <a class="back" href="index.html">{self.icon('back')}<span>{esc(c['back'])}</span></a>
-    <h1>{title}</h1>
-    <p class="lede">{lede}</p>
-    {up}{note}
+  <header class="dh">
+    <div class="wrap dh-in">
+      <nav class="dtabs" aria-label="{attr(c['docs'])}">{tabs}</nav>
+      <div class="dh-text">
+        <h1{fit}>{title}</h1>
+        <p class="lede">{lede}</p>
+        {meta}{note}
+      </div>
+      <div class="dh-art" aria-hidden="true"><i></i><i></i><span>{self.icon(self.DOC_ICON[kind])}</span></div>
+    </div>
   </header>'''
+
+    def toc(self, label, items):
+        """The contents list. On a wide screen it stays beside the text; on a phone the script
+        folds it into a slim strip under the bar that names the section being read."""
+        rows = ''.join('<li><a href="#%s"><span class="n">%s</span><span>%s</span></a></li>' % (i, n, h) for i, n, h in items)
+        return (f'<aside class="dside"><nav class="toc" aria-label="{attr(label)}" data-toc>'
+                f'<button class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-list" hidden>'
+                f'<span class="toc-cur">{esc(label)}</span>{self.icon("chev")}</button>'
+                f'<p class="toc-h">{esc(label)}</p><ol id="toc-list">{rows}</ol>'
+                f'<span class="toc-bar" aria-hidden="true"></span></nav></aside>')
+
+    def glance(self, d, icons):
+        cards = ''.join('<li class="gcard g%d" data-rv><span class="gi">%s</span><h3>%s</h3><p>%s</p></li>'
+                        % (i + 1, self.icon(ic), g['h'], self.fill(g['p'])) for i, (g, ic) in enumerate(zip(d['glance'], icons)))
+        return f'''
+  <section class="glance wrap" aria-labelledby="glance-h">
+    <h2 class="dsec-h" id="glance-h">{d['glance_h']}</h2>
+    <ul class="gcards n{len(icons)}">{cards}</ul>
+  </section>'''
+
+    def flow(self, f):
+        """Where data goes, as a picture made of text: one device, three ways out."""
+        def node(key, icon):
+            return ('<div class="fnode f-%s"><span class="fi">%s</span><p><b>%s</b><span>%s</span></p></div>'
+                    % (key, self.icon(icon), f[key]['h'], f[key]['p']))
+        wires = ('M0 43C55 43 45 16.667 100 16.667', 'M0 50H100', 'M0 57C55 57 45 83.333 100 83.333')
+        paths = ''.join('<path d="%s"/>' % w for w in wires) + ''.join('<path class="d" d="%s"/>' % w for w in wires)
+        return f'''
+  <section class="flow wrap" aria-labelledby="flow-h">
+    <div class="dsec-head"><h2 class="dsec-h" id="flow-h">{f['h']}</h2><p>{f['p']}</p></div>
+    <div class="fmap" data-flow data-rv>
+      {node('device', 'devices')}
+      <div class="fwires" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">{paths}</svg></div>
+      <ol class="flanes">
+        <li class="flane"><span class="flabel">{f['sync']}</span>{node('icloud', 'cloud')}</li>
+        <li class="flane"><span class="flabel">{f['ai']}</span>{node('relay', 'relay')}<i class="fhop" aria-hidden="true"></i>{node('gemini', 'spark')}</li>
+        <li class="flane"><span class="flabel">{f['buy']}</span>{node('store', 'bag')}</li>
+      </ol>
+    </div>
+  </section>'''
+
+    def table(self, t):
+        cols = t['cols']
+        head = ''.join('<th scope="col">%s</th>' % x for x in cols)
+        rows = ''.join('<tr><th scope="row">%s</th>%s</tr>' % (r[0], ''.join(
+            '<td data-th="%s">%s</td>' % (attr(cols[j + 1]), self.fill(x)) for j, x in enumerate(r[1:]))) for r in t['rows'])
+        # A table whose first column is whole phrases, not names, gives that column more room.
+        wide = ' wide' if len(cols) == 2 and max(len(r[0]) for r in t['rows']) > 48 else ''
+        return '<div class="tbl c%d%s"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (len(cols), wide, head, rows)
+
+    def also(self, kinds):
+        c = self.t['common']
+        cards = ''.join('<a class="acard" href="%s.html"><span class="gi">%s</span><span class="at"><b>%s</b><span>%s</span></span>%s</a>'
+                        % (k, self.icon(self.DOC_ICON[k]), self.t[k]['title'], self.t[k]['lede'], self.icon('arrow')) for k in kinds)
+        return '<nav class="also" aria-label="%s"><h2>%s</h2><div class="also-grid">%s</div></nav>' % (attr(c['related']), esc(c['related']), cards)
+
+    def heading(self, sid, n, text):
+        c = self.t['common']
+        return (f'<h3 id="{sid}-h"><span class="num">{n}</span><span class="ht">{text}</span>'
+                f'<a class="anchor" href="#{sid}" aria-label="{attr(c["copy_link"])}" data-copied="{attr(c["copied"])}">{self.icon("link")}</a></h3>')
 
     def legal(self, kind):
         d, c, m = self.t[kind], self.t['common'], self.t['meta']
-        toc = ''.join('<li><a href="#s%d">%s</a></li>' % (i + 1, s['h']) for i, s in enumerate(d['sections']))
         secs = []
         for i, s in enumerate(d['sections']):
-            parts = ['<h2>%s</h2>' % s['h']]
+            sid = 's%d' % (i + 1)
+            parts = [self.heading(sid, i + 1, s['h'])]
             parts += ['<p>%s</p>' % self.fill(p) for p in s.get('p', [])]
             if s.get('ul'):
                 parts.append('<ul>%s</ul>' % ''.join('<li>%s</li>' % self.fill(li) for li in s['ul']))
+            if s.get('table'):
+                parts.append(self.table(s['table']))
             parts += ['<p>%s</p>' % self.fill(p) for p in s.get('p2', [])]
-            secs.append('<section id="s%d">%s</section>' % (i + 1, ''.join(parts)))
-        summary = ''
-        if d.get('summary'):
-            summary = '<ul class="tldr">%s</ul>' % ''.join('<li>%s<span>%s</span></li>' % (self.icon('check'), self.fill(x)) for x in d['summary'])
+            secs.append('<section id="%s" aria-labelledby="%s-h">%s</section>' % (sid, sid, ''.join(parts)))
+        if kind == 'privacy':
+            top = self.glance(d, ('device', 'cloud', 'spark', 'nope')) + self.flow(d['flow'])
+        else:
+            top = self.glance(d, ('tag', 'loop', 'bolt', 'bookmark', 'alert'))
+        toc = self.toc(c['on_this_page'], [('s%d' % (i + 1), i + 1, s['h']) for i, s in enumerate(d['sections'])])
+        other = 'terms' if kind == 'privacy' else 'privacy'
         body = f'''<body data-page="{kind}" data-lang="{self.code}">
 {self.bar()}
 
-{self.doc_hero(kind, d['title'], d['lede'], True)}
-  <div class="doc-body read">
-    {summary}
-    <nav class="toc" aria-label="{attr(c['on_this_page'])}"><p>{esc(c['on_this_page'])}</p><ol>{toc}</ol></nav>
-    <article class="prose">{''.join(secs)}</article>
+{self.doc_hero(kind, d['title'], d['lede'], True)}{top}
+  <div class="dgrid wrap">
+    {toc}
+    <div class="dmain">
+      <article class="prose">
+        <h2 class="dsec-h" id="full">{d['full_h']}</h2>
+        {''.join(secs)}
+      </article>
+      {self.also((other, 'support'))}
+    </div>
   </div>
 </main>
 
@@ -997,34 +1099,39 @@ class Page:
         return self.head(m[kind + '_title'], m[kind + '_description']) + '\n' + body
 
     def support(self):
-        d, m = self.t['support'], self.t['meta']
-        jump = ''.join('<li><a href="#f%d">%s</a></li>' % (i + 1, f['q']) for i, f in enumerate(d['fixes']))
-        fixes = ''.join('<section class="fix" id="f%d"><h2>%s</h2><ol>%s</ol></section>'
-                        % (i + 1, f['q'], ''.join('<li>%s</li>' % self.fill(s) for s in f['steps'])) for i, f in enumerate(d['fixes']))
+        d, m, c = self.t['support'], self.t['meta'], self.t['common']
         F = d['form']
+        fixes = ''.join('<section class="fix" id="f%d" aria-labelledby="f%d-h">%s<ol class="steps">%s</ol></section>'
+                        % (i + 1, i + 1, self.heading('f%d' % (i + 1), i + 1, f['q']), ''.join('<li>%s</li>' % self.fill(s) for s in f['steps']))
+                        for i, f in enumerate(d['fixes']))
+        items = [('f%d' % (i + 1), i + 1, f['q']) for i, f in enumerate(d['fixes'])]
+        items.append(('contact', self.icon('mail'), F['title']))
         body = f'''<body data-page="support" data-lang="{self.code}">
 {self.bar()}
 
 {self.doc_hero('support', d['title'], d['lede'], False)}
-  <div class="doc-body read">
-    <nav class="jump" aria-label="{attr(d['topics'])}"><ul>{jump}</ul></nav>
-    <div class="fixes">{fixes}</div>
-    <section class="contact" id="contact" aria-labelledby="contact-h">
-      <h2 id="contact-h">{esc(F['title'])}</h2>
-      <p>{self.fill(F['lede'])}</p>
-      <form class="note-form" id="note-form" action="{FEEDBACK_URL}" method="post" data-sending="{attr(F['sending'])}" data-fail="{attr(F['fail'])}" data-local="{attr(F['local'])}">
-        <input type="hidden" name="app" value="website · support · {self.code}">
-        <label for="note-msg">{esc(F['message'])}</label>
-        <textarea id="note-msg" name="message" maxlength="4000" required rows="5"></textarea>
-        <label for="note-reply">{esc(F['reply'])}</label>
-        <input id="note-reply" name="reply" type="email" maxlength="200" autocomplete="email" inputmode="email">
-        <button class="btn btn-ink" type="submit"><span>{esc(F['button'])}</span></button>
-        <p class="form-msg" role="alert"></p>
-        <p class="fine">{self.fill(F['fine'])}</p>
-      </form>
-      <div class="note-done" id="note-done" tabindex="-1" hidden><span class="done-check">{self.icon('check')}</span><h3>{esc(F['done_title'])}</h3><p>{esc(F['done_text'])}</p></div>
-    </section>
-    <div class="more"><a class="btn btn-quiet" href="index.html#faq">{esc(d['more_faq'])}</a><a class="btn btn-quiet" href="privacy.html">{esc(d['more_privacy'])}</a><a class="btn btn-quiet" href="terms.html">{esc(d['more_terms'])}</a></div>
+  <div class="dgrid wrap">
+    {self.toc(d['topics'], items)}
+    <div class="dmain">
+      <div class="prose fixes">{fixes}</div>
+      <section class="contact" id="contact" aria-labelledby="contact-h">
+        <h2 id="contact-h">{esc(F['title'])}</h2>
+        <p>{self.fill(F['lede'])}</p>
+        <form class="note-form" id="note-form" action="{FEEDBACK_URL}" method="post" data-sending="{attr(F['sending'])}" data-fail="{attr(F['fail'])}" data-local="{attr(F['local'])}">
+          <input type="hidden" name="app" value="website · support · {self.code}">
+          <label for="note-msg">{esc(F['message'])}</label>
+          <textarea id="note-msg" name="message" maxlength="4000" required rows="5"></textarea>
+          <label for="note-reply">{esc(F['reply'])}</label>
+          <input id="note-reply" name="reply" type="email" maxlength="200" autocomplete="email" inputmode="email">
+          <button class="btn btn-ink" type="submit"><span>{esc(F['button'])}</span></button>
+          <p class="form-msg" role="alert"></p>
+          <p class="fine">{self.fill(F['fine'])}</p>
+        </form>
+        <div class="note-done" id="note-done" tabindex="-1" hidden><span class="done-check">{self.icon('check')}</span><h3>{esc(F['done_title'])}</h3><p>{esc(F['done_text'])}</p></div>
+      </section>
+      {self.also(('privacy', 'terms'))}
+      <div class="more"><a class="btn btn-quiet" href="index.html#faq">{esc(d['more_faq'])}{self.icon('arrow')}</a></div>
+    </div>
   </div>
 </main>
 

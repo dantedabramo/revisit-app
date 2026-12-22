@@ -24,6 +24,19 @@ What is a screenshot and what is drawn:
 
 The design comes from the app's design handoff: paper `#F2F2EF`, ink `#111`, and the lime marker `#E2F24A`, used like a highlighter. The icon is the Marker app icon.
 
+## Privacy, terms and support
+
+The three pages share one layout, built by `doc_hero`, `glance`, `flow`, `toc`, `table`, `legal` and `support` in `tools/build.py` and styled in the "Documents" part of `assets/css/site.css`.
+
+- **Top.** Tabs to move between the three pages, a large title, one sentence, the date, and a Print button. The button only appears when `assets/js/doc.js` has run, because it needs it.
+- **At a glance.** Large cards in plain words, before the legal text: four on the privacy policy, five on the terms. The text is in `privacy.glance` and `terms.glance`.
+- **Where your data goes.** A picture in HTML and SVG (`privacy.flow`): your devices, your private iCloud, Revisit's relay and Google Gemini, and the App Store. It is a tree on a phone, a wiring diagram from 900 px, and mirrored in Arabic. The dots move along the wires only while the picture is on screen and motion is allowed.
+- **The full text.** 17 px with numbered sections. A section can carry a `table` (`cols` and `rows`), used for the cloud AI features, what the relay holds, and the permissions. A table becomes a stack of cards under 700 px.
+- **Contents.** A sticky list beside the text from 1024 px, with the current section marked as you scroll. On a phone it folds into a strip under the bar that names the section you are in and opens the list. Without JavaScript it is a plain list above the text.
+- **Links.** Each section has an address (`privacy.html#s7`); the link button beside a heading copies it. Nothing is hidden or collapsed, so find-in-page and deep links work.
+- **Print.** The pages print as a clean document: no bar, no contents, no shadows, the diagram as an indented list, and the address after each outside link.
+- **Changing the text.** The text has to match what the app does. Change `i18n/en.json`, make the same change in the other 19 files, and set `UPDATED` in `tools/build.py` to the date of the change. Translations carry a note that the English version applies.
+
 ## Build
 
 Every page is generated. Don't edit the `.html` files by hand. Change the text or the builder, then rebuild:
@@ -98,7 +111,7 @@ All settings are at the top of `tools/build.py`. Rebuild after changing them.
 | `APP_ID` | empty | When Revisit is on the App Store, put its ID here. Every "Coming soon" / "Get early access" button then becomes an App Store link, and the early-access section can be dropped. |
 | `FEEDBACK_URL` | the relay's `/feedback` | Both forms post here (see below). |
 | `PRICES` | from `Product.storekit` | Update if the StoreKit prices change. |
-| `UPDATED` | 2026-12-18 | The date on the privacy policy and terms. |
+| `UPDATED` | 2026-12-21 | The date on the privacy policy and terms. Change it whenever their text changes. |
 
 - **Hosting.** GitHub Pages serves the site as is (from the root of the branch). `.nojekyll` is there so the folders are served untouched.
 - **The app's links.** In-app links to `https://revisit-relay.dantedabramo.workers.dev/privacy` (and terms or support) could point to this site's `privacy.html`, `terms.html` and `support.html` once it's live. The app wasn't changed.
