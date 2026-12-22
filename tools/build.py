@@ -287,7 +287,7 @@ class Page:
     def picture(self, folder, name, meta, alt, sizes, lazy=True, cls=''):
         """A <picture> with AVIF first and WebP behind it, at every width the image has."""
         w, h, widths = meta[:3]
-        base = self.asset('img/%s/%s' % (folder, name))
+        base = self.asset(('%s/%s' if folder.startswith('video/') else 'img/%s/%s') % (folder, name))
         srcset = lambda ext: ', '.join('%s-%d.%s %dw' % (base, x, ext, x) for x in widths)
         mid = widths[min(1, len(widths) - 1)]
         load = 'loading="lazy"' if lazy else 'fetchpriority="high"'
@@ -327,16 +327,30 @@ class Page:
                 'disableremoteplayback disablepictureinpicture tabindex="-1" aria-hidden="true">%s%s<source data-src="%s.mp4" type="video/mp4"></video>'
                 % (m['w'], m['h'], small, av1, base))
 
-    def clip_button(self):
-        """Pause and play for the clips in one frame. It appears only once clips.js is running."""
+    def clip_button(self, *clips):
+        """Pause and play for the clips beside it (those inside its parent element). It appears
+        only once clips.js is running. Returns nothing when none of the named clips exists."""
+        if clips and not any(self.has_clip(c) for c in clips):
+            return ''
         R = self.t['home']['recap_demo']
         return ('<button type="button" class="clip-btn" hidden data-pause="%s" data-play="%s" aria-label="%s">'
                 '<span class="cb-pause">%s</span><span class="cb-play">%s</span></button>'
                 % (attr(R['pause']), attr(R['play']), attr(R['pause']), self.icon('pause'), self.icon('play')))
 
-    def phone(self, name, alt, cls='', sizes='(min-width:900px) 320px, 70vw', lazy=True):
+    def has_clip(self, name):
+        return bool(name) and name in CLIPS.get(self.code, {})
+
+    def film(self, clip, shot, alt, sizes, lazy=True):
+        """What a device frame shows: the screenshot, or, when this language has the clip, the
+        clip's own first frame with the clip over it, so nothing jumps when the clip starts."""
+        if not self.has_clip(clip):
+            return self.shot(shot, alt, sizes, lazy)
+        m = CLIPS[self.code][clip]
+        return self.picture('video/' + self.code, clip + '-poster', m['poster'], alt, sizes, lazy) + self.clip(clip)
+
+    def phone(self, name, alt, cls='', sizes='(min-width:900px) 320px, 70vw', lazy=True, clip=None):
         return ('<figure class="phone %s"><div class="phone-screen">%s</div></figure>'
-                % (cls, self.shot(name, alt, sizes, lazy)))
+                % (cls, self.film(clip, name, alt, sizes, lazy)))
 
     def url(self, folder, page):
         return SITE + folder + pretty(page)
@@ -587,13 +601,12 @@ class Page:
             tag = esc(S['comes_back']) if i == 0 else esc(S['back']) + ('' if i == 3 else ' · <b>%s</b>' % esc(S['kept']))
             rows += '<li style="--i:%d"><span class="dot"></span><p><b>%s</b><span>%s</span></p></li>' % (i, esc(t), tag)
         wait = f'''<div class="wait"><div class="tl-card">{self.photo('winter', '80px')}<div>{self.intent_tag('read')}<b>{esc(card['title'])}</b></div></div><ol class="tl">{rows}</ol></div>'''
-        clips = [self.clip('capture'), self.clip('today-sort')]
-        button = self.clip_button() if any(clips) else ''
+        button = self.clip_button('capture', 'today-sort')
         screens = (
-            '<div class="sshot ss-0">%s%s</div>' % (self.shot('capture', '', sz), clips[0])
+            '<div class="sshot ss-0">%s</div>' % self.film('capture', 'capture', '', sz)
             + '<div class="sshot ss-1">%s</div>' % self.shot('item', '', sz)
             + '<div class="sshot ss-2">%s%s</div>' % (self.shot('item', '', sz), wait)
-            + '<div class="sshot ss-3">%s%s</div>' % (self.shot('today', '', sz), clips[1]))
+            + '<div class="sshot ss-3">%s</div>' % self.film('today-sort', 'today', '', sz))
         return f'''<section class="story" id="how" aria-labelledby="story-h">
     {self.sec_head(S['kicker'], S['title'], hid='story-h', cls='center wrap')}
     <div class="story-track" id="story">
@@ -681,7 +694,7 @@ class Page:
             <p class="mp-hint">{esc(M['hint'])}</p>
           </div>
         </div></div><div class="mac-base"></div></div>
-        <div class="tablet lu-ipad"><div class="tablet-screen">{self.shot(ipad, h['alt']['ipad'], '(min-width:1100px) 340px, 31vw')}</div></div>
+        <div class="tablet lu-ipad"><div class="tablet-screen">{self.film('ipad-today', ipad, h['alt']['ipad'], '(min-width:1100px) 340px, 31vw')}</div></div>{self.clip_button('ipad-today')}
         {self.phone('today', h['alt']['today'], 'lu-phone', sizes='(min-width:1100px) 170px, 16vw')}
         <figcaption class="sr">{esc(M['alt'])}</figcaption>
       </figure>'''
@@ -704,6 +717,13 @@ class Page:
         html = ''.join('<div class="rc-page rp-%d%s">%s</div>' % (i, ' on' if i == 0 else '', p) for i, p in enumerate(pages))
         bars = ''.join('<i><b></b></i>' for _ in pages)
         side = '(min-width:900px) 240px, 44vw'
+        if self.has_clip('recap'):
+            # The real recap, recorded, in place of the drawn one.
+            alt = re.sub(r'<[^>]+>', '', self.t['home']['recap']['title'])
+            return f'''<div class="recap-demo recap-film">
+        <div class="rc-sides" aria-hidden="true">{self.phone('recap-2', '', 'on-night rc-side rc-side-a', sizes=side)}{self.phone('recap-3', '', 'on-night rc-side rc-side-b', sizes=side)}</div>
+        {self.phone('recap-2', alt, 'on-night rc-phone', sizes='(min-width:900px) 300px, 66vw', clip='recap')}{self.clip_button('recap')}
+      </div>'''
         return f'''<div class="recap-demo" id="recap-demo">
         <div class="rc-sides" aria-hidden="true">{self.phone('recap-2', '', 'on-night rc-side rc-side-a', sizes=side)}{self.phone('recap-3', '', 'on-night rc-side rc-side-b', sizes=side)}</div>
         <figure class="phone mock on-night rc-phone"><div class="phone-screen rc-screen">
@@ -744,7 +764,8 @@ class Page:
         </div>'''
 
     def bento(self):
-        """The feature grid. Every card leads with a real screenshot, a photo or a working demo."""
+        """The feature grid: how saves are filed, search, and four smaller cards. Saving and when
+        things come back are told by the scroll story above, so they aren't repeated here."""
         h, I = self.t['home'], self.icon
         sv, so, se, de = h['save'], h['sorted'], h['search'], h['detail']
         sz = '(min-width:1000px) 300px, 62vw'
@@ -754,23 +775,15 @@ class Page:
             return ('<li class="bc %s" data-spot><div class="bc-copy">%s<%s>%s</%s><p>%s</p></div>%s</li>'
                     % (cls, k, tag, title, tag, self.fill(text), '<div class="bc-art">%s</div>' % art if art else ''))
 
-        methods = ''.join('<li>%s<span>%s</span></li>' % (I(ic), esc(p['title']))
-                          for p, ic in zip(sv['points'], ['share', 'plus', 'mic', 'photo', 'import']))
-        save = ('<li class="bc bc-save" data-spot><div class="bc-copy"><p class="bc-k">%s</p><h3>%s</h3><p>%s</p><ul class="bc-chips">%s</ul></div><div class="bc-art">%s</div></li>'
-                % (esc(sv['kicker']), sv['title'], sv['lede'], methods, self.phone('capture', h['alt']['capture'], sizes=sz)))
-
         intents = ''.join('<li class="intent intent-%s">%s<span>%s</span></li>' % (k, I(INTENT_ICON[k]), esc(h['intents'][k]))
                           for k in ('read', 'try', 'buy', 'idea', 'reference'))
-        sorted_ = ('<li class="bc bc-sorted" data-spot><div class="bc-copy"><p class="bc-k">%s</p><h3>%s</h3><p>%s</p><ul class="intents">%s</ul></div><div class="bc-art">%s</div></li>'
-                   % (esc(so['kicker']), so['title'], so['lede'], intents, self.phone('library', h['alt']['library'], sizes=sz)))
+        sorted_ = ('<li class="bc bc-sorted" data-spot><div class="bc-copy"><p class="bc-k">%s</p><h3>%s</h3><p>%s</p><ul class="intents">%s</ul></div><div class="bc-art">%s</div>%s</li>'
+                   % (esc(so['kicker']), so['title'], so['lede'], intents,
+                      self.phone('library', h['alt']['library'], sizes=sz, clip='library-themes'), self.clip_button('library-themes')))
 
-        when = ''.join('<li><span class="intent intent-%s">%s<span>%s</span></span><span class="when-arrow">%s</span><b>%s</b></li>'
-                       % (w['intent'], I(INTENT_ICON[w['intent']]), esc(w['what']), I('arrow'), esc(w['when'])) for w in so['when'])
-        when_card = ('<li class="bc bc-when" data-spot><div class="bc-copy"><h3>%s</h3><p>%s</p></div><ul class="when">%s</ul></li>'
-                     % (esc(so['when_title']), so['when_note'], when))
-
-        search = ('<li class="bc bc-search" data-spot><div class="bc-copy"><p class="bc-k">%s</p><h3>%s</h3><p>%s</p></div><div class="bc-art">%s%s</div></li>'
-                  % (esc(se['kicker']), se['title'], se['lede'], self.phone('search', h['search_demo']['placeholder'], 'sd-phone', sizes=sz), self.search_demo()))
+        search = ('<li class="bc bc-search" data-spot><div class="bc-copy"><p class="bc-k">%s</p><h3>%s</h3><p>%s</p></div><div class="bc-art">%s%s</div>%s</li>'
+                  % (esc(se['kicker']), se['title'], se['lede'],
+                     self.phone('search', h['search_demo']['placeholder'], 'sd-phone', sizes=sz, clip='search'), self.search_demo(), self.clip_button('search')))
 
         bars = ''.join('<i style="--h:%d"></i>' % v for v in (30, 62, 44, 88, 52, 70, 36, 80, 58, 40, 66, 28, 50, 74, 34, 60, 42, 78, 54, 32))
         voice_art = ('<div class="voice"><span class="fv-mic">%s</span><span class="wave">%s</span><p>“%s”</p></div>'
@@ -778,18 +791,15 @@ class Page:
         ph = lambda n: self.photo(n, '(min-width:1000px) 220px, 44vw')
         fan = '<div class="fan">%s%s%s</div>' % (ph('trail'), ph('pasta'), ph('headphones'))
         extras = (
-            card('bc-themes', so['points'][2]['title'], so['points'][2]['text'], self.phone('themes', h['alt']['themes'], sizes=sz))
-            + card('bc-item', de['points'][0]['title'], de['points'][0]['text'], self.phone('item', h['alt']['item'], sizes=sz))
+            card('bc-item', de['points'][0]['title'], de['points'][0]['text'], self.phone('item', h['alt']['item'], sizes=sz))
             + card('bc-place', de['points'][2]['title'], de['points'][2]['text'], self.phone('item-place', h['deck']['cards'][1]['title'], sizes=sz))
             + card('bc-voice', sv['points'][2]['title'], sv['points'][2]['text'], voice_art)
-            + card('bc-photos', sv['points'][3]['title'], sv['points'][3]['text'], fan)
-            + card('bc-keep', de['points'][1]['title'], de['points'][1]['text'], '<span class="bc-ico">%s</span>' % I('copy'))
-            + card('bc-remind', de['points'][3]['title'], de['points'][3]['text'], '<span class="bc-ico">%s</span>' % I('bell')))
+            + card('bc-photos', sv['points'][3]['title'], sv['points'][3]['text'], fan))
         return f'''<section class="bento-sec" id="features" aria-labelledby="feat-h">
     <div class="wrap">
       {self.sec_head(self.t['common']['nav_features'], de['title'], hid='feat-h')}
       <div class="bento">
-        <ul class="bento-main">{save}{sorted_}{search}{when_card}</ul>
+        <ul class="bento-main">{sorted_}{search}</ul>
         <ul class="bento-more snap" tabindex="0" aria-label="{attr(self.t['common']['nav_features'])}">{extras}</ul>
       </div>
     </div>
@@ -820,16 +830,21 @@ class Page:
             '<div class="tv tv-cc" aria-hidden="true">%s</div>' % ''.join('<span>%s</span>' % I(x) for x in ('plus', 'mic', 'copy', 'arrow')),
             '<div class="tv tv-siri" aria-hidden="true"><i></i><i></i><i></i></div>',
         ]
-        tiles = [tile(ev['items'][0], 'widget', widget_visual)] + [tile(t, ic, v) for t, ic, v in zip(ev['items'][1:], ['lock', 'island', 'bell', 'switch', 'siri'], visuals)]
+        # The Lock Screen and the Dynamic Island are shown by the working demo in the middle, so
+        # they have no tile of their own.
+        tiles = [tile(ev['items'][0], 'widget', widget_visual)] + [tile(t, ic, v) for t, ic, v in list(zip(ev['items'][1:], ['lock', 'island', 'bell', 'switch', 'siri'], visuals))[2:]]
 
+        def tool_clip(key):
+            return next((c for c in (key + '-dark', key) if self.has_clip(c)), None)
         tools = ''.join(f'''<li class="tool">
-            {self.phone(self.tool_shot(t['shot']), t['alt'], 'on-night', sizes='(min-width:1060px) 240px, 58vw')}
+            {self.phone(self.tool_shot(t['shot']), t['alt'], 'on-night', sizes='(min-width:1060px) 240px, 58vw', clip=tool_clip(t['shot']))}{self.clip_button(tool_clip(t['shot'])) if tool_clip(t['shot']) else ''}
             <div class="tool-copy"><p class="tool-k"><span class="pill pill-{t['plan'].lower()}">{esc(t['plan_label'])}</span>{I(t['icon'])}</p><h3>{t['title']}</h3><p>{t['text']}</p></div>
           </li>''' for t in h['tools']['items'])
 
-        devices = points(h['devices']['points'], ['device', 'menu_bar', 'keyboard', 'cloud'])
-        privacy = points(h['privacy']['points'], ['people', 'device', 'cloud', 'trash'])
-        today_pts = points(h['today']['points'], ['clock', 'bookmark', 'zz', 'check'])
+        # Each of these lists is shorter than its text in i18n: what the section's heading, the
+        # story or the privacy page already says is left out.
+        devices = points(h['devices']['points'][:3], ['device', 'menu_bar', 'keyboard'])
+        today_pts = points(h['today']['points'][1:3], ['bookmark', 'zz'])
 
         P = h['pricing']
 
@@ -890,7 +905,7 @@ class Page:
     <div class="wrap today-grid">
       <div class="today-copy">
         {self.sec_head(h['today']['kicker'], h['today']['title'], h['today']['lede'], hid='today-h', cls='')}
-        <ul class="points today-pts snap" tabindex="0" aria-label="{attr(h['today']['kicker'])}">{today_pts}</ul>
+        <ul class="points today-pts">{today_pts}</ul>
       </div>
       <div class="deck-wrap">{self.deck()}</div>
     </div>
@@ -924,12 +939,12 @@ class Page:
     <div class="wrap">
       {self.sec_head(h['devices']['kicker'], h['devices']['title'], h['devices']['lede'], hid='dev-h')}
       {self.lineup()}
-      <ul class="points cols4 snap" tabindex="0" aria-label="{attr(h['devices']['kicker'])}">{devices}</ul>
+      <ul class="points cols4 cols3 snap" tabindex="0" aria-label="{attr(h['devices']['kicker'])}">{devices}</ul>
     </div>
   </section>
 
   <section class="privacy wrap" id="privacy" aria-labelledby="priv-h">
-    <div class="priv-card">
+    <div class="priv-card priv-short">
       <div class="priv-head">
         <span class="priv-icon">{I('shield')}</span>
         <p class="kicker">{esc(pv['kicker'])}</p>
@@ -938,7 +953,6 @@ class Page:
         <a class="btn btn-quiet" href="privacy.html">{esc(pv['link'])}{I('arrow')}</a>
       </div>
       <div class="priv-art">{self.phone('onboarding-4', h['hero_facts'][2], sizes='(min-width:900px) 300px, 60vw')}</div>
-      <ul class="points priv-pts">{privacy}</ul>
     </div>
   </section>
 

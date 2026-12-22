@@ -29,7 +29,7 @@
     var on=wants();
     buttons.forEach(function(b){
       /* The button shows only while its frame is on a step that has a clip. */
-      b.hidden=!vids.some(function(v){return v.closest('.phone')===b.parentElement&&showing(v)});
+      b.hidden=!vids.some(function(v){return b.parentElement.contains(v)&&showing(v)});
       b.classList.toggle('is-paused',!on);
       b.setAttribute('aria-label',on?b.dataset.pause:b.dataset.play);
     });

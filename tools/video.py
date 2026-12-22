@@ -12,7 +12,10 @@ marks it clean (pass --unchecked once you have watched the others yourself, and
     assets/video/<language>/<name>.av1.mp4   AV1, 660 px, kept when it is at least 10% smaller
     assets/video/<language>/<name>-480.mp4   H.264, 480 px, for screens up to 600 px wide
 
-at 30 frames a second, without sound. The page shows the device at 180 to 400 px, so
+    assets/video/<language>/<name>-poster-<width>.avif and .webp   the clip's first frame
+
+at 30 frames a second, without sound. The poster is the still the page shows under the
+clip, so nothing jumps when the clip starts. The page shows the device at 180 to 400 px, so
 660 px is sharp on a desktop without the weight of the 1206 px master, and a phone, where
 the frame is at most 250 px wide, gets a file about half that size.
 The script then writes assets/video/index.json, which tools/build.py reads: a frame gets a
@@ -49,7 +52,21 @@ OUT = os.path.join(ROOT, 'assets/video')
 INDEX = os.path.join(OUT, 'index.json')
 
 # The clips tools/build.py puts on a page. Anything else in --clips is left alone.
-SITE_CLIPS = {'today-sort', 'capture'}
+SITE_CLIPS = {'today-sort', 'capture', 'search', 'library-themes', 'recap', 'brief', 'garden', 'trip',
+              'garden-dark', 'trip-dark', 'ipad-today'}
+
+# Where a clip is cut, in seconds of the master. Nothing else about a clip is edited.
+#   start:  the clip begins here instead of at 0 (the master opens on Today before it reaches
+#           the screen the section is about).
+#   rotate: for a clip that loops (its last frame matches its first), the loop begins here
+#           instead of at 0, so its first frame, which is also its still, shows the feature.
+# Check these again when a master is re-recorded: pick a moment where the screen is at rest.
+CUTS = {
+    'capture': {'rotate': 8.9},          # the note is typed, Save not yet tapped
+    'search': {'start': 1.3},            # the Search tab is open
+    'library-themes': {'start': 1.2},    # the Library tab is open
+}
+POSTER_WIDTHS = [400, 640, 960]      # the still under each clip, as AVIF and WebP
 
 WIDTH = 660          # pixels; the height follows the master's shape
 SMALL = 480          # for phones
@@ -127,16 +144,45 @@ def probe(ffmpeg, path):
     return int(size.group(1)), int(size.group(2)), round(int(h) * 3600 + int(m) * 60 + float(s), 2)
 
 
-def encode(ffmpeg, src, dst, codec, width=WIDTH):
+def encode(ffmpeg, src, dst, codec, width=WIDTH, cut=None):
     tmp = dst + '.part.mp4'
-    cmd = [ffmpeg, '-hide_banner', '-loglevel', 'error', '-y', '-i', src, '-an',
-           '-vf', 'fps=%d,scale=%d:-2:flags=lanczos' % (FPS, width)] + codec + ['-movflags', '+faststart', tmp]
+    cut = cut or {}
+    size = 'fps=%d,scale=%d:-2:flags=lanczos' % (FPS, width)
+    cmd = [ffmpeg, '-hide_banner', '-loglevel', 'error', '-y']
+    if cut.get('start'):
+        cmd += ['-ss', str(cut['start'])]
+    cmd += ['-i', src, '-an']
+    if cut.get('rotate'):
+        t = cut['rotate']
+        cmd += ['-filter_complex',
+                '[0:v]%s,split[x][y];[x]trim=start=%s,setpts=PTS-STARTPTS[a];[y]trim=end=%s,setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1'
+                % (size, t, t)]
+    else:
+        cmd += ['-vf', size]
+    cmd += codec + ['-movflags', '+faststart', tmp]
     r = subprocess.run(cmd, capture_output=True, text=True)      # the AV1 encoder is chatty
     if r.returncode != 0:
         if os.path.exists(tmp):
             os.remove(tmp)
         sys.exit('ffmpeg failed on %s\n%s' % (src, r.stderr[-2000:]))
     os.replace(tmp, dst)
+
+
+def posters(ffmpeg, src, base, cut):
+    """The clip's first frame as a still, sharp enough for a 3x phone. Returns [w, h, widths]."""
+    at = (cut or {}).get('start') or (cut or {}).get('rotate') or 0
+    w = h = 0
+    for width in POSTER_WIDTHS:
+        for ext, opts in (('webp', ['-c:v', 'libwebp', '-quality', '82', '-compression_level', '6']),
+                          ('avif', ['-c:v', 'libaom-av1', '-still-picture', '1', '-crf', '30', '-cpu-used', '4'])):
+            dst = '%s-poster-%d.%s' % (base, width, ext)
+            r = subprocess.run([ffmpeg, '-hide_banner', '-loglevel', 'error', '-y', '-ss', str(at), '-i', src, '-frames:v', '1',
+                                '-vf', 'scale=%d:-2:flags=lanczos' % width, '-pix_fmt', 'yuv420p'] + opts + [dst],
+                               capture_output=True, text=True)
+            if r.returncode != 0:
+                sys.exit('ffmpeg failed on the poster of %s\n%s' % (src, r.stderr[-1500:]))
+    sw, sh, _ = probe(ffmpeg, src)
+    return [sw, sh, POSTER_WIDTHS]
 
 
 def main():
@@ -178,7 +224,8 @@ def main():
                 continue
             seen.add(key)
             src = os.path.join(folder, lang, fn)
-            digest = sha(src)
+            cut = CUTS.get(name)
+            digest = sha(src) + ('+' + json.dumps(cut, sort_keys=True) if cut else '') + '+p'
             old = index.get(lang, {}).get(name, {})
             dst = os.path.join(OUT, lang, name + '.mp4')
             av1 = os.path.join(OUT, lang, name + '.av1.mp4')
@@ -190,26 +237,28 @@ def main():
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             w, h, seconds = probe(ffmpeg, src)
             print('converting %s (%dx%d, %.1f s)' % (key, w, h, seconds), flush=True)
-            encode(ffmpeg, src, dst, H264)
-            encode(ffmpeg, src, small, H264, SMALL)
-            made += 2
+            encode(ffmpeg, src, dst, H264, WIDTH, cut)
+            encode(ffmpeg, src, small, H264, SMALL, cut)
+            poster = posters(ffmpeg, src, os.path.join(OUT, lang, name), cut)
+            made += 2 + 2 * len(POSTER_WIDTHS)
             if want_av1:
-                encode(ffmpeg, src, av1, AV1)
+                encode(ffmpeg, src, av1, AV1, WIDTH, cut)
                 made += 1
                 if os.path.getsize(av1) > os.path.getsize(dst) * .9:   # under 10% smaller: keep one file
                     os.remove(av1)
             elif os.path.exists(av1):
                 os.remove(av1)
-            ow, oh, _ = probe(ffmpeg, dst)
+            ow, oh, seconds = probe(ffmpeg, dst)
             index.setdefault(lang, {})[name] = {
                 'w': ow, 'h': oh, 's': seconds, 'src': digest,
                 'mp4': os.path.getsize(dst), 'av1': os.path.getsize(av1) if os.path.exists(av1) else 0,
-                'small': os.path.getsize(small), 'sw': SMALL, 'loop': LOOPS.get((lang, name), True)}
+                'small': os.path.getsize(small), 'sw': SMALL, 'loop': LOOPS.get((lang, name), True), 'poster': poster}
     if a.prune:
         for lang in [l for l in index if l in langs and (not a.only or l in a.only)]:
             for name in list(index[lang]):
                 if '%s/%s' % (lang, name) not in seen:
-                    for f in (name + '.mp4', name + '.av1.mp4', '%s-%d.mp4' % (name, SMALL)):
+                    for f in ([name + '.mp4', name + '.av1.mp4', '%s-%d.mp4' % (name, SMALL)]
+                              + ['%s-poster-%d.%s' % (name, w, e) for w in POSTER_WIDTHS for e in ('webp', 'avif')]):
                         p = os.path.join(OUT, lang, f)
                         if os.path.exists(p):
                             os.remove(p)
