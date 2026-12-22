@@ -50,6 +50,7 @@ SITE_SHOTS = {
     'onboarding-1', 'onboarding-4',                                           # early access, privacy
     'ipad-today', 'ipad',                                                     # devices
     'widgets',                                                                # the Home Screen, in Everywhere
+    'today-dark', 'ipad-today-dark', 'widgets-dark',                          # the same, when the visitor's system is dark
 }
 # The light version of a tool's screen, used only for a language that has no dark one.
 STAND_INS = {'ask': 'ask-dark', 'garden': 'garden-dark', 'trip': 'trip-dark'}

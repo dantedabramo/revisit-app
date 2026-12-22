@@ -284,16 +284,20 @@ class Page:
         names = TOOL_SHOTS[key]
         return next((n for n in names if self.own_shot(n)), names[0])
 
-    def picture(self, folder, name, meta, alt, sizes, lazy=True, cls=''):
-        """A <picture> with AVIF first and WebP behind it, at every width the image has."""
+    def picture(self, folder, name, meta, alt, sizes, lazy=True, cls='', dark=None):
+        """A <picture> with AVIF first and WebP behind it, at every width the image has. dark is
+        (name, meta) of the same picture in the dark appearance, shown when the system is dark."""
         w, h, widths = meta[:3]
-        base = self.asset(('%s/%s' if folder.startswith('video/') else 'img/%s/%s') % (folder, name))
-        srcset = lambda ext: ', '.join('%s-%d.%s %dw' % (base, x, ext, x) for x in widths)
+        path = lambda n: self.asset(('%s/%s' if folder.startswith('video/') else 'img/%s/%s') % (folder, n))
+        srcset = lambda n, ws, ext: ', '.join('%s-%d.%s %dw' % (path(n), x, ext, x) for x in ws)
         mid = widths[min(1, len(widths) - 1)]
         load = 'loading="lazy"' if lazy else 'fetchpriority="high"'
-        return ('<picture%s><source type="image/avif" srcset="%s" sizes="%s">'
+        night = ''.join('<source media="screen and (prefers-color-scheme:dark)" type="image/%s" srcset="%s" sizes="%s">'
+                        % (ext, srcset(dark[0], dark[1][2], ext), sizes) for ext in ('avif', 'webp')) if dark else ''
+        return ('<picture%s>%s<source type="image/avif" srcset="%s" sizes="%s">'
                 '<img src="%s-%d.webp" srcset="%s" sizes="%s" alt="%s" width="%d" height="%d" %s decoding="async"></picture>'
-                % (' class="%s"' % cls if cls else '', srcset('avif'), sizes, base, mid, srcset('webp'), sizes, attr(alt), w, h, load))
+                % (' class="%s"' % cls if cls else '', night, srcset(name, widths, 'avif'), sizes, path(name), mid,
+                   srcset(name, widths, 'webp'), sizes, attr(alt), w, h, load))
 
     def shot_meta(self, name):
         code = self.code if self.own_shot(name) else 'en'
@@ -301,10 +305,12 @@ class Page:
             sys.exit('No "%s" screenshot in assets/img/shots/en/. Add it to SITE_SHOTS in tools/images.py and run that script.' % name)
         return code, IMAGES['shots'][code][name]
 
-    def shot(self, name, alt, sizes, lazy=True, cls=''):
-        """A real app screenshot. A language without its own copy shows the English one."""
+    def shot(self, name, alt, sizes, lazy=True, cls='', dark=None):
+        """A real app screenshot. A language without its own copy shows the English one. dark names
+        the same screen in the dark appearance; it is used only when that language has it too."""
         code, meta = self.shot_meta(name)
-        return self.picture('shots/' + code, name, meta, alt, sizes, lazy, cls)
+        night = IMAGES['shots'][code].get(dark) if dark else None
+        return self.picture('shots/' + code, name, meta, alt, sizes, lazy, cls, dark=(dark, night) if night else None)
 
     def photo(self, name, sizes, alt='', lazy=True):
         return self.picture('photos', name, IMAGES['photos'][name], alt, sizes, lazy)
@@ -340,17 +346,17 @@ class Page:
     def has_clip(self, name):
         return bool(name) and name in CLIPS.get(self.code, {})
 
-    def film(self, clip, shot, alt, sizes, lazy=True):
+    def film(self, clip, shot, alt, sizes, lazy=True, dark=None):
         """What a device frame shows: the screenshot, or, when this language has the clip, the
         clip's own first frame with the clip over it, so nothing jumps when the clip starts."""
         if not self.has_clip(clip):
-            return self.shot(shot, alt, sizes, lazy)
+            return self.shot(shot, alt, sizes, lazy, dark=dark)
         m = CLIPS[self.code][clip]
         return self.picture('video/' + self.code, clip + '-poster', m['poster'], alt, sizes, lazy) + self.clip(clip)
 
-    def phone(self, name, alt, cls='', sizes='(min-width:900px) 320px, 70vw', lazy=True, clip=None):
+    def phone(self, name, alt, cls='', sizes='(min-width:900px) 320px, 70vw', lazy=True, clip=None, dark=None):
         return ('<figure class="phone %s"><div class="phone-screen">%s</div></figure>'
-                % (cls, self.film(clip, name, alt, sizes, lazy)))
+                % (cls, self.film(clip, name, alt, sizes, lazy, dark)))
 
     def url(self, folder, page):
         return SITE + folder + pretty(page)
@@ -383,8 +389,9 @@ class Page:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F2F2EF">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F2EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0B" media="(prefers-color-scheme: dark)">
 <title>{esc(title)}</title>
 <meta name="description" content="{attr(desc)}">
 <link rel="canonical" href="{self.url(self.folder, self.page)}">
@@ -574,7 +581,7 @@ class Page:
     </div>
     <div class="hero-stage" id="hero-stage">
       {floats}
-      <div class="hs-phone">{self.phone('today', h['alt']['today'], 'hero-phone', sizes='(min-width:1600px) 440px, (min-width:900px) 400px, 76vw', lazy=False)}<ul class="chips" aria-hidden="true">{chips}</ul></div>
+      <div class="hs-phone">{self.phone('today', h['alt']['today'], 'hero-phone', sizes='(min-width:1600px) 440px, (min-width:900px) 400px, 76vw', lazy=False, dark='today-dark')}<ul class="chips" aria-hidden="true">{chips}</ul></div>
     </div>
     <ul class="facts wrap">{facts}</ul>
   </section>'''
@@ -684,7 +691,10 @@ class Page:
         M, dk = h['mac'], h['deck']
         cards = ''.join(f'''<li><span class="mc-t">{self.thumb(c.get('img', ''), c['intent'])}</span><div><b>{esc(c['title'])}</b><p><span>{esc(dk['keep'])}</span><span>{esc(dk['snooze'])}</span><span>{esc(dk['letgo'])}</span></p></div></li>''' for c in dk['cards'])
         ipad = 'ipad-today' if self.has_shot('ipad-today') else 'ipad'
-        return f'''<figure class="lineup" id="lineup">
+        # In the dark appearance the three devices go dark together. A clip is recorded in light, so
+        # where the iPad plays one, the lineup stays light in both appearances.
+        night = not self.has_clip('ipad-today')
+        return f'''<figure class="lineup{' can-dark' if night else ''}" id="lineup">
         <div class="mac" aria-hidden="true"><div class="mac-lid"><div class="mac-screen">
           <div class="mb"><span class="mb-l"><b>Revisit</b></span><span class="mb-r"><span class="mb-app">{I('loop')}</span>{I('search')}<span class="mb-time">{esc(DATES[self.code][3])}</span></span></div>
           <div class="mpop">
@@ -694,8 +704,8 @@ class Page:
             <p class="mp-hint">{esc(M['hint'])}</p>
           </div>
         </div></div><div class="mac-base"></div></div>
-        <div class="tablet lu-ipad"><div class="tablet-screen">{self.film('ipad-today', ipad, h['alt']['ipad'], '(min-width:1100px) 340px, 31vw')}</div></div>{self.clip_button('ipad-today')}
-        {self.phone('today', h['alt']['today'], 'lu-phone', sizes='(min-width:1100px) 170px, 16vw')}
+        <div class="tablet lu-ipad"><div class="tablet-screen">{self.film('ipad-today', ipad, h['alt']['ipad'], '(min-width:1100px) 340px, 31vw', dark=ipad + '-dark' if night else None)}</div></div>{self.clip_button('ipad-today')}
+        {self.phone('today', h['alt']['today'], 'lu-phone', sizes='(min-width:1100px) 170px, 16vw', dark='today-dark' if night else None)}
         <figcaption class="sr">{esc(M['alt'])}</figcaption>
       </figure>'''
 
@@ -821,7 +831,7 @@ class Page:
 
         if self.own_shot('widgets'):
             # A real Home Screen, where this language has the capture: the part with the two widgets.
-            widget_visual = '<div class="w-real">%s</div>' % self.shot('widgets', '', '264px')
+            widget_visual = '<div class="w-real">%s</div>' % self.shot('widgets', '', '264px', dark='widgets-dark')
 
         def tile(t, ic, visual=''):
             return '<li class="tile" data-spot><span class="pi">%s</span><h3>%s</h3><p>%s</p>%s</li>' % (I(ic), t['title'], self.fill(t['text']), visual)
@@ -1236,7 +1246,9 @@ def not_found(all_text):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#F2F2EF">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F2EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0B" media="(prefers-color-scheme: dark)">
 <title>Revisit</title>
 <link rel="icon" href="{SITE}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{SITE}assets/css/site.css">
