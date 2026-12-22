@@ -38,17 +38,43 @@
   var easeOut=function(t){return 1-Math.pow(1-t,3)};
 
   /* ---------- Hero ---------- */
-  /* As the hero scrolls away, the phone lags behind and grows a little, and the saves around it
-     each drift at their own speed, so the scene has depth. */
+  /* The signature moment. As the hero scrolls away, the saves around the phone leave their
+     places one after another, curve in and slip behind the phone's glass, as if it had taken
+     them in: save anything, and it goes into Revisit. The phone lags behind the scroll and
+     grows a little. Everything is tied to the scroll position, so scrolling back up lets them out again. */
   var hero=$('.hero');
   if(hero&&motion){
-    var floats=$$('.fl',hero).map(function(el){return {el:el,speed:+el.dataset.speed||0}}),hp=$('.hs-phone',hero),glow=$('.hero-glow',hero);
-    ST.create({trigger:hero,start:'top top',end:'bottom top',scrub:true,onUpdate:function(self){
+    var floats=$$('.fl',hero).map(function(el,i){return {el:el,speed:+el.dataset.speed||0,dx:0,dy:0,at:0}}),hp=$('.hs-phone',hero),glow=$('.hero-glow',hero),screen=$('.phone-screen',hp);
+    var inOut=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+    /* Where each save has to travel: from its own centre to a point inside the screen. */
+    var measure=function(){
+      var keep=hp.style.transform;hp.style.transform='';
+      var s=screen.getBoundingClientRect(),cx=s.left+s.width/2,cy=s.top+s.height*.42,shown=[];
+      floats.forEach(function(f){
+        var was=f.el.style.transform;f.el.style.transform='';
+        var r=f.el.getBoundingClientRect();
+        f.el.style.transform=was;
+        f.on=r.width>0;
+        if(f.on){f.dx=cx-(r.left+r.width/2);f.dy=cy-(r.top+r.height/2);shown.push(f)}
+      });
+      /* The nearest leave first. */
+      shown.sort(function(a,b){return Math.abs(a.dy)-Math.abs(b.dy)}).forEach(function(f,i){f.at=.04+i*.07});
+      hp.style.transform=keep;
+    };
+    var draw=function(self){
       var p=self.progress,d=Math.min(innerHeight,900);
-      floats.forEach(function(f){f.el.style.transform='translate3d(0,'+(f.speed*p*d*.42).toFixed(1)+'px,0)'});
+      floats.forEach(function(f){
+        if(!f.on)return;
+        var t=inOut(clamp((p-f.at)/.46,0,1)),drift=f.speed*p*d*.42*(1-t);
+        /* A shallow arc on the way in, shrinking to a fifth, gone just as it reaches the glass. */
+        var x=f.dx*t,y=f.dy*t+drift-Math.sin(Math.PI*t)*36;
+        f.el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+(1-.8*t).toFixed(4)+')';
+        f.el.style.opacity=t>.8?(1-(t-.8)/.2).toFixed(3):'';
+      });
       hp.style.transform='translate3d(0,'+(p*d*.07).toFixed(1)+'px,0) scale('+(1+p*.04).toFixed(4)+')';
       glow.style.transform='translate3d(0,'+(p*d*.22).toFixed(1)+'px,0)';
-    }});
+    };
+    ST.create({trigger:hero,start:'top top',end:'bottom top',scrub:true,onUpdate:draw,onRefresh:function(self){measure();draw(self)}});
   }
 
   /* ---------- Entrances ---------- */

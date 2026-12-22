@@ -63,6 +63,8 @@ mark{color:inherit;background:linear-gradient(var(--mark),var(--mark)) no-repeat
 [data-split].pre mark{background-size:0 82%}
 [data-split].pre.in mark{background-size:100% 82%;transition:background-size .9s var(--ease) .3s}
 .split-line{display:block}
+/* Room under each line's clip, so the tails of g, p and y aren't cut while the line settles. */
+.split-line-mask{padding-bottom:.16em;margin-bottom:-.16em}
 
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:8px 26px;border-radius:999px;border:0;font-weight:700;font-size:17px;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background-color .2s,box-shadow .2s}
@@ -333,6 +335,18 @@ h2{font-size:clamp(36px,5.6vw,76px)}
 .ss p{margin-top:8px;color:var(--ink2);font-size:clamp(16px,1.3vw,18px)}
 .sshot{position:absolute;inset:0;opacity:0}
 .sshot>picture>img{width:100%;height:100%;object-fit:cover;object-position:top}
+/* A screen recording over its screenshot. The screenshot is the poster: the clip fades in once
+   it is really playing. */
+.clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .35s var(--ease);pointer-events:none;background:transparent}
+.clip.on{opacity:1}
+.clip-btn{position:absolute;z-index:3;inset-inline-end:-54px;bottom:calc(var(--pw)*.16);width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.86);color:var(--ink);font-size:18px;cursor:pointer;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 8px 20px -8px rgba(30,30,10,.3);transition:transform .2s var(--ease),background-color .2s}
+.clip-btn::after{content:"";position:absolute;inset:-4px}
+.clip-btn:hover{background:#fff;transform:scale(1.06)}
+.clip-btn:active{transform:scale(.94)}
+.clip-btn .cb-play,.clip-btn.is-paused .cb-pause{display:none}
+.clip-btn.is-paused .cb-play{display:grid}
+.clip-btn span{display:grid;place-items:center}
+.clip-btn[hidden]{display:none}
 .story-phone[data-s="0"] .ss-0,.story-phone[data-s="1"] .ss-1,.story-phone[data-s="2"] .ss-2,.story-phone[data-s="3"] .ss-3{opacity:1}
 .ss-2>picture>img{filter:brightness(.5) saturate(.8)}
 .wait{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:12cqw 5cqw 6cqw;container-type:inline-size}
@@ -1291,6 +1305,41 @@ button[aria-busy=true]{opacity:.6;pointer-events:none}
   .rv .gcard:nth-child(4){transition-delay:.21s}
   .rv .gcard:nth-child(5){transition-delay:.28s}
 }
+
+/* ---------- Wide screens ---------- */
+/* On a large display the page takes a wider column and bigger type and devices, so a section
+   still fills the screen instead of sitting small in the middle of it. */
+@media (min-width:1600px){
+  :root{--wrap:1360px}
+  h2{font-size:84px}
+  .hero-title{font-size:120px}
+  .lede{font-size:23px}
+  .sec-head.center.wrap{max-width:calc(1040px + 2*var(--pad))}
+  .points h3{font-size:21px}.points p{font-size:17px}
+  .tile h3{font-size:24px}.tile p{font-size:17px}
+  .tool h3{font-size:26px}.tool p{font-size:17px}
+  .tool .phone{--pw:250px}
+  .bc-sorted .phone{--pw:320px}.bc-save .phone{--pw:330px}
+  .deck{width:min(460px,100%)}
+  .lineup{width:min(1280px,100%);aspect-ratio:1100/640}
+  .ss h3{font-size:34px}.ss p{font-size:19px}
+  .story-inner{grid-template-columns:minmax(0,580px) auto}
+  .plan li{font-size:16px}
+}
+@media (min-width:1600px) and (min-height:900px){.hero-phone{--pw:440px}}
+
+/* ---------- Moving between pages ---------- */
+/* Going from one page of the site to another cross-fades, and the bar holds still while the
+   page changes under it. Browsers without cross-document view transitions just load the page. */
+@view-transition{navigation:auto}
+.bar{view-transition-name:bar}
+.dtabs{view-transition-name:dtabs}
+::view-transition-group(bar),::view-transition-group(dtabs){animation-duration:.3s;z-index:2}
+::view-transition-old(root){animation:vt-out .16s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .34s cubic-bezier(.2,.7,.2,1) .08s both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 
 /* ---------- 404 ---------- */
 .lost{min-height:100vh;display:grid;place-content:center;justify-items:center;text-align:center;gap:18px;padding:40px 24px}

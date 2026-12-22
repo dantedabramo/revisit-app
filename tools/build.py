@@ -118,6 +118,17 @@ DATES = {
 with open(os.path.join(ROOT, 'assets/img/index.json'), encoding='utf-8') as _f:
     IMAGES = json.load(_f)
 
+# The clips tools/video.py made: {language: {name: {w, h, s, mp4, av1}}}.
+CLIPS = {}
+if os.path.exists(os.path.join(ROOT, 'assets/video/index.json')):
+    with open(os.path.join(ROOT, 'assets/video/index.json'), encoding='utf-8') as _f:
+        CLIPS = json.load(_f)
+
+# Pages of this site are fetched ahead when a link is hovered or touched, so the next page
+# opens at once. Browsers that don't know speculation rules ignore the block.
+SPECULATION = json.dumps({'prefetch': [{'where': {'and': [
+    {'href_matches': '/*'}, {'not': {'selector_matches': '[href^="#"]'}}]}, 'eagerness': 'moderate'}]}, separators=(',', ':'))
+
 # The photo on each of the search demo's saves, in the order of home.search_demo.items.
 SD_PHOTOS = ['pourover', 'ramen', 'winter', '', 'nata', 'pasta', '', '', '']
 
@@ -298,6 +309,27 @@ class Page:
     def photo(self, name, sizes, alt='', lazy=True):
         return self.picture('photos', name, IMAGES['photos'][name], alt, sizes, lazy)
 
+    def clip(self, name):
+        """A real screen recording that plays over its screenshot, when this language has one.
+        A recording shows the app's own text, so a language without its own clip keeps its
+        translated screenshot rather than showing the English recording. Nothing is fetched
+        until assets/js/clips.js decides the clip should play."""
+        m = CLIPS.get(self.code, {}).get(name)
+        if not m:
+            return ''
+        base = self.asset('video/%s/%s' % (self.code, name))
+        av1 = '<source data-src="%s.av1.mp4" type=\'video/mp4; codecs="av01.0.08M.08"\'>' % base if m.get('av1') else ''
+        return ('<video class="clip" data-clip muted playsinline loop preload="none" width="%d" height="%d" '
+                'disableremoteplayback disablepictureinpicture tabindex="-1" aria-hidden="true">%s<source data-src="%s.mp4" type="video/mp4"></video>'
+                % (m['w'], m['h'], av1, base))
+
+    def clip_button(self):
+        """Pause and play for the clips in one frame. It appears only once clips.js is running."""
+        R = self.t['home']['recap_demo']
+        return ('<button type="button" class="clip-btn" hidden data-pause="%s" data-play="%s" aria-label="%s">'
+                '<span class="cb-pause">%s</span><span class="cb-play">%s</span></button>'
+                % (attr(R['pause']), attr(R['play']), attr(R['pause']), self.icon('pause'), self.icon('play')))
+
     def phone(self, name, alt, cls='', sizes='(min-width:900px) 320px, 70vw', lazy=True):
         return ('<figure class="phone %s"><div class="phone-screen">%s</div></figure>'
                 % (cls, self.shot(name, alt, sizes, lazy)))
@@ -354,7 +386,8 @@ class Page:
 <link rel="icon" href="{self.asset('img/favicon-64.png')}" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="{self.asset('img/touch-icon.png')}">
 <link rel="stylesheet" href="{self.asset('css/site.css')}">
-<script>document.documentElement.classList.add('js')</script>{ld}
+<script>document.documentElement.classList.add('js')</script>
+<script type="speculationrules">{SPECULATION}</script>{ld}
 </head>'''
 
     def lang_links(self):
@@ -550,11 +583,13 @@ class Page:
             tag = esc(S['comes_back']) if i == 0 else esc(S['back']) + ('' if i == 3 else ' · <b>%s</b>' % esc(S['kept']))
             rows += '<li style="--i:%d"><span class="dot"></span><p><b>%s</b><span>%s</span></p></li>' % (i, esc(t), tag)
         wait = f'''<div class="wait"><div class="tl-card">{self.photo('winter', '80px')}<div>{self.intent_tag('read')}<b>{esc(card['title'])}</b></div></div><ol class="tl">{rows}</ol></div>'''
+        clips = [self.clip('capture'), self.clip('today-sort')]
+        button = self.clip_button() if any(clips) else ''
         screens = (
-            '<div class="sshot ss-0">%s</div>' % self.shot('capture', '', sz)
+            '<div class="sshot ss-0">%s%s</div>' % (self.shot('capture', '', sz), clips[0])
             + '<div class="sshot ss-1">%s</div>' % self.shot('item', '', sz)
             + '<div class="sshot ss-2">%s%s</div>' % (self.shot('item', '', sz), wait)
-            + '<div class="sshot ss-3">%s</div>' % self.shot('today', '', sz))
+            + '<div class="sshot ss-3">%s%s</div>' % (self.shot('today', '', sz), clips[1]))
         return f'''<section class="story" id="how" aria-labelledby="story-h">
     {self.sec_head(S['kicker'], S['title'], hid='story-h', cls='center wrap')}
     <div class="story-track" id="story">
@@ -562,7 +597,7 @@ class Page:
         <div class="story-inner wrap">
           <ol class="story-steps">{items}</ol>
           <div class="story-stage" aria-hidden="true">
-            <figure class="phone story-phone" data-s="3"><div class="phone-screen">{screens}</div></figure>
+            <figure class="phone story-phone" data-s="3"><div class="phone-screen">{screens}</div>{button}</figure>
             <div class="story-bar"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div>
           </div>
         </div>
@@ -959,7 +994,7 @@ class Page:
     </div>
   </section>
 </main>
-{self.foot(['vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'vendor/SplitText.min.js', 'core.js', 'bits.js', 'home.js'])}'''
+{self.foot(['vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'vendor/SplitText.min.js', 'core.js', 'bits.js', 'home.js'] + (['clips.js'] if CLIPS.get(self.code) else []))}'''
         return self.head(m['home_title'], m['home_description']) + '\n' + body
 
     # ---------- documents ----------
