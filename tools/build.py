@@ -835,7 +835,9 @@ class Page:
         tiles = [tile(ev['items'][0], 'widget', widget_visual)] + [tile(t, ic, v) for t, ic, v in list(zip(ev['items'][1:], ['lock', 'island', 'bell', 'switch', 'siri'], visuals))[2:]]
 
         def tool_clip(key):
-            return next((c for c in (key + '-dark', key) if self.has_clip(c)), None)
+            # Only the recording of the screen this language shows, so the still and the clip match.
+            shot = self.tool_shot(key)
+            return shot if self.has_clip(shot) else None
         tools = ''.join(f'''<li class="tool">
             {self.phone(self.tool_shot(t['shot']), t['alt'], 'on-night', sizes='(min-width:1060px) 240px, 58vw', clip=tool_clip(t['shot']))}{self.clip_button(tool_clip(t['shot'])) if tool_clip(t['shot']) else ''}
             <div class="tool-copy"><p class="tool-k"><span class="pill pill-{t['plan'].lower()}">{esc(t['plan_label'])}</span>{I(t['icon'])}</p><h3>{t['title']}</h3><p>{t['text']}</p></div>
@@ -844,7 +846,6 @@ class Page:
         # Each of these lists is shorter than its text in i18n: what the section's heading, the
         # story or the privacy page already says is left out.
         devices = points(h['devices']['points'][:3], ['device', 'menu_bar', 'keyboard'])
-        today_pts = points(h['today']['points'][1:3], ['bookmark', 'zz'])
 
         P = h['pricing']
 
@@ -905,7 +906,6 @@ class Page:
     <div class="wrap today-grid">
       <div class="today-copy">
         {self.sec_head(h['today']['kicker'], h['today']['title'], h['today']['lede'], hid='today-h', cls='')}
-        <ul class="points today-pts">{today_pts}</ul>
       </div>
       <div class="deck-wrap">{self.deck()}</div>
     </div>

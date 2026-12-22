@@ -52,7 +52,7 @@ OUT = os.path.join(ROOT, 'assets/video')
 INDEX = os.path.join(OUT, 'index.json')
 
 # The clips tools/build.py puts on a page. Anything else in --clips is left alone.
-SITE_CLIPS = {'today-sort', 'capture', 'search', 'library-themes', 'recap', 'brief', 'garden', 'trip',
+SITE_CLIPS = {'today-sort', 'capture', 'search', 'library-themes', 'recap', 'brief',
               'garden-dark', 'trip-dark', 'ipad-today'}
 
 # Where a clip is cut, in seconds of the master. Nothing else about a clip is edited.
