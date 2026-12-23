@@ -47,7 +47,7 @@ PRICES = {
     'pack_250': 2.99, 'pack_1000': 7.99,
 }
 
-UPDATED = '2026-12-21'  # date shown on the privacy policy and terms
+UPDATED = '2026-12-22'  # date shown on the privacy policy and terms
 
 # code, folder, <html lang>, og:locale, native name, writing direction
 LANGS = [
